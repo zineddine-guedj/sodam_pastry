@@ -13,7 +13,7 @@
     const article = el('article', 'gallery-card');
     const detailHref = `creation-detail.html?id=${encodeURIComponent(item.id)}`;
     const media = el('a', 'gallery-card__media'); media.href = detailHref;
-    const img = el('img'); img.src = item.photos?.[0] || 'assets/logo/sodam-logo.png'; img.alt = item.title || 'Pastry'; img.width = 640; img.height = 480; img.loading = 'lazy';
+    const img = el('img'); img.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg'; img.alt = item.title || 'Pastry'; img.width = 640; img.height = 480; img.loading = 'lazy';
     media.append(img);
     const category = el('p', 'gallery-card__category', labels[item.category] || item.category || 'Creation');
     const heading = el('h2', 'gallery-card__title'); const title = el('a', '', item.title); title.href = detailHref; heading.append(title);
@@ -26,7 +26,7 @@
   function polaroid(item) {
     const li = el('li', 'polaroid polaroid--small');
     const link = el('a'); link.href = `creation-detail.html?id=${encodeURIComponent(item.id)}`;
-    const image = el('img'); image.src = item.photos?.[0] || 'assets/logo/sodam-logo.png'; image.alt = item.title || 'Pastry'; image.loading = 'lazy';
+    const image = el('img'); image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg'; image.alt = item.title || 'Pastry'; image.loading = 'lazy';
     const caption = el('span', 'polaroid__caption', item.title || 'Creation');
     link.append(image, caption); li.append(link); return li;
   }
@@ -34,7 +34,7 @@
     const listItem = el('li');
     const article = el('article', 'pastry-card');
     const image = el('img', 'pastry-card__img');
-    image.src = item.photos?.[0] || 'assets/logo/sodam-logo.png';
+    image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg';
     image.alt = item.title || 'Pastry';
     image.loading = 'lazy';
     const heading = el('h3', 'pastry-card__title', item.title || 'Creation');

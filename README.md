@@ -110,7 +110,7 @@ The reservation form keeps its answers between the 4 steps in `js/utils/reservat
 
 - [ ] Replace the placeholders in `data/config.json` (phone, WhatsApp number, email, address, hours).
 - [ ] Add the logo and favicon to `assets/logo/`.
-- [ ] Export the photos from Figma or from her Instagram into `assets/images/creations/`.
+- [ ] Export the photos from Figma or from her Instagram into `assets/images/`.
 - [ ] Export the icons (flower, cloud, wheat, cake, calendar, gift) into `assets/icons/`.
 - [ ] Confirm with the client whether French and Arabic (RTL) versions are needed.
 - [ ] Connect a real database and authentication (for example Supabase or Firebase).

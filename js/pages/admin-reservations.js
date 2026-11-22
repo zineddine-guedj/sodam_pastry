@@ -88,7 +88,7 @@
       const name = document.createElement('h2'); name.className = 'reservation-card__name'; name.textContent = record.name || 'Customer';
       const pastry = document.createElement('div'); pastry.className = 'reservation-card__pastry';
       const creation = record.creationId ? window.CreationsStore?.find(record.creationId) : null;
-      const img = document.createElement('img'); img.className = 'reservation-card__img'; img.src = record.pastryPhoto || creation?.photos?.[0] || '../assets/logo/sodam-logo.png'; img.alt = '';
+      const img = document.createElement('img'); img.className = 'reservation-card__img'; img.src = record.pastryPhoto || creation?.photos?.[0] || '../assets/icons/sodam_logo.svg'; img.alt = '';
       const pastryInfo = document.createElement('div');
       const pastryName = document.createElement('p'); pastryName.className = 'reservation-card__title'; pastryName.textContent = record.pastryName || 'Pastry';
       const size = document.createElement('p'); size.className = 'reservation-card__size'; size.textContent = record.size || '';

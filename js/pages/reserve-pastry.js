@@ -26,7 +26,7 @@
     const card = document.createElement('span');
     card.className = 'pastry-option__card';
     const image = document.createElement('img');
-    image.src = item.photos?.[0] || 'assets/logo/sodam-logo.png';
+    image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg';
     image.alt = item.title;
     image.width = 640;
     image.height = 360;

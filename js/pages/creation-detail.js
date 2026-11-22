@@ -39,7 +39,7 @@
   const track = document.getElementById('carousel-track');
   const thumbs = document.querySelector('.carousel__thumbs');
   const dots = document.querySelector('.carousel__dots');
-  const photos = item.photos?.length ? item.photos : ['assets/logo/sodam-logo.png'];
+  const photos = item.photos?.length ? item.photos : ['assets/icons/sodam_logo.svg'];
   track.replaceChildren();
   thumbs.replaceChildren();
   dots.replaceChildren();

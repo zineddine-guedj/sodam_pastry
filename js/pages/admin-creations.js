@@ -61,7 +61,7 @@
       row.dataset.id = item.id;
       const image = document.createElement('img');
       image.className = 'creation-row__img';
-      image.src = item.photos?.[0] || '../assets/logo/sodam-logo.png';
+      image.src = item.photos?.[0] || '../assets/icons/sodam_logo.svg';
       image.alt = '';
       image.width = 72;
       image.height = 72;

@@ -12,7 +12,7 @@
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     if (hero) hero.hidden = items.length === 0;
     if (items.length && heroImage) {
-      heroImage.src = items[0].photos?.[0] || 'assets/logo/sodam-logo.png';
+      heroImage.src = items[0].photos?.[0] || 'assets/icons/sodam_logo.svg';
       heroImage.alt = items[0].title || 'Latest Sodam Pastry creation';
       if (heroCaption) heroCaption.textContent = items[0].title || 'Fresh from our little kitchen';
     }
