@@ -151,6 +151,20 @@
   flex: none;
 }
 
+/* Keep the notice centered during the reservation flow; the CTA is redundant there. */
+.page-reserve .sticky-reserve {
+  justify-content: center;
+}
+
+.page-reserve .sticky-reserve__text {
+  align-items: center;
+  text-align: center;
+}
+
+.page-reserve .sticky-reserve .btn {
+  display: none;
+}
+
 /* Keep the footer text clear of the bar */
 body:has(.sticky-reserve) .site-footer {
   padding-bottom: calc(var(--sticky-bar-height) + var(--space-6) + env(safe-area-inset-bottom, 0px));
