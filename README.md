@@ -2,133 +2,97 @@
 
 *A Quiet Abundance of Joy*
 
-Front-end website for **Sodam Pastry**, a small home-based pastry kitchen in Algiers, Algeria. The design is inspired by Korean cafés and cozy K-drama bakery scenes: soft beige and white tones, polaroid-style photo cards, gingham patterns and little handwritten notes.
+A responsive front-end website for Sodam Pastry, a home-based pastry kitchen in Algiers, Algeria. The visual style uses warm neutrals, polaroid-style product photos, gingham details, and handwritten accents inspired by Korean cafés.
 
-Built with plain **HTML, CSS and JavaScript**. No framework, no build tools, no backend yet.
-
----
-
-## Features
-
-- **Portfolio:** a gallery of creations, each with a photo and a short description.
-- **Reservations:** a 4-step order flow (Pastry, Details, Contact, Review) that ends with a thank-you page.
-- **Contact:** phone/WhatsApp, Instagram, email, location and hours.
-- **Owner area:** the owner can log in, add, edit and delete creations, and manage reservations.
-- **Responsive:** designed for desktop (1440px), tablet (768px) and mobile (390px).
+Built with plain HTML, CSS, and JavaScript. There is no build step or production backend yet.
 
 ## Pages
 
 | Page | File |
 |---|---|
 | Home | `index.html` |
-| Creations | `creations.html` |
-| Creation detail | `creation-detail.html` |
-| Reserve · Pastry | `reserve-pastry.html` |
-| Reserve · Details | `reserve-details.html` |
-| Reserve · Contact | `reserve-contact.html` |
-| Reserve · Review | `reserve-review.html` |
-| Thank you | `thank-you.html` |
+| Creations gallery | `creations.html` |
+| Creation details | `creation-detail.html` |
+| Reservation: pastry | `reserve-pastry.html` |
+| Reservation: details | `reserve-details.html` |
+| Reservation: contact | `reserve-contact.html` |
+| Reservation: review | `reserve-review.html` |
+| Reservation confirmation | `thank-you.html` |
 | Contact | `contact.html` |
-| Owner login | `admin/login.html` |
-| Manage creations | `admin/creations.html` |
-| Manage reservations | `admin/reservations.html` |
+| Admin login | `admin/login.html` |
+| Admin creations | `admin/creations.html` |
+| Admin reservations | `admin/reservations.html` |
 
-## Getting started
+## Run locally with MAMP
 
-1. Clone or download the project.
-2. Open the folder in **VS Code**.
-3. Install the **Live Server** extension.
-4. Right-click `index.html` and choose **Open with Live Server**.
+1. Open **MAMP → Settings → Server** and set the document root to this project folder.
+2. Start the MAMP servers. The default web server port is `8888`.
+3. Open `http://localhost:8888/` in your browser.
+4. The admin login page is at `http://localhost:8888/admin/login.html`.
 
-> Don't open the HTML files by double-clicking them. Browsers block `fetch()` on the JSON files when a page is opened as `file://`, so the pages need a local server.
+This project is front-end only, so MySQL is not required. You can also use VS Code Live Server instead. Serve the project through a local web server rather than opening the HTML files with `file://`.
 
 ## Project structure
 
-```
-sodam-pastry/
+```text
 ├── index.html, creations.html, ...   # public pages
-├── admin/                            # owner pages
-├── assets/                           # logo, images, icons, patterns
+├── admin/                            # owner interface pages
+├── assets/
+│   ├── fonts/                        # optional self-hosted web fonts
+│   ├── icons/                        # SVG icons and logo
+│   ├── images/                       # pastry photos
+│   └── patterns/                     # optional decorative patterns
 ├── css/
-│   ├── base/                         # variables, reset, typography
-│   ├── components/                   # buttons, navbar, cards, forms...
-│   ├── pages/                        # one stylesheet per page
-│   └── responsive.css                # tablet and mobile rules
+│   ├── base/                         # reset, variables, typography
+│   ├── components/                   # shared component styles
+│   ├── pages/                        # page-specific styles
+│   └── responsive.css                # responsive adjustments
 ├── js/
-│   ├── main.js                       # runs on every page
-│   ├── components/                   # navbar, footer, carousel, modal
-│   ├── pages/                        # one script per page
-│   └── utils/                        # storage, validators, WhatsApp link...
-└── data/                             # creations, pastries, reservations, config
+│   ├── components/                   # shared UI components
+│   ├── pages/                        # page behavior
+│   ├── services/                     # data, auth, and config services
+│   ├── templates/                    # rendered UI templates
+│   └── utils/                        # storage, validation, formatting
+└── data/                             # optional JSON configuration/data
 ```
 
 ## Design system
 
-**Colors**
-
-| Name | Hex | Use |
+| Token | Value | Use |
 |---|---|---|
-| White | `#FFFFFF` | Cards, surfaces |
-| Canvas | `#F9F9F7` | Page background |
-| Cream | `#F5EFE6` | Alternate sections, footer |
-| Linen | `#EADFCF` | Top bars, modal backdrop |
-| Beige | `#D9C7AE` | Borders, buttons |
+| White | `#FFFFFF` | Cards and surfaces |
+| Canvas | `#F9F9F7` | Main page background |
+| Cream | `#F5EFE6` | Alternate sections and footer |
+| Linen | `#EADFCF` | Soft surfaces |
+| Beige | `#D9C7AE` | Borders and buttons |
 | Taupe | `#A89479` | Secondary text |
 | Ink | `#2B2B2B` | Main text |
-| Gold | `#C9A96E` | Thin lines and dividers only |
-| Dusty rose | `#E0B4B4` | Tiny details, hover states |
-| Rosewood | `#9B5A63` | Korean text, small highlights |
+| Gold | `#C9A96E` | Fine accents and dividers |
+| Dusty rose | `#E0B4B4` | Small details and hover states |
+| Rosewood | `#9B5A63` | Highlights |
 
-**Fonts** (loaded from Google Fonts)
+Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings, Montserrat for labels and navigation, Inter for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
 
-| Role | Font |
-|---|---|
-| Headings | Cormorant Garamond |
-| Labels, nav, buttons | Montserrat (uppercase, wide letter-spacing) |
-| Body | Inter |
-| Korean text | Noto Serif KR |
-| Handwritten notes | Gaegu |
+## Data and prototype limitations
 
-**Style rules:** rounded corners (16–24px), very light shadows, 1px gold lines, photos framed like polaroids, and a minimum tap area of 44px on mobile.
+The admin interface and reservation flow currently use browser `localStorage`. Creation and reservation data stay in the current browser profile; they are not shared with the business or with customers on other devices. Uploaded photos are resized in the browser before being stored.
 
-## Responsive breakpoints
+The admin login is a demo gate, not real authentication: any valid email and non-empty password can pass. Do not use it to protect real customer or business data. A production site needs server-side authentication and shared database/file storage.
 
-The Figma frames are 1440px, 768px and 390px. In CSS, write desktop first, then adjust in `css/responsive.css`:
+The configuration service can load `data/config.json` if one is added, then falls back to built-in defaults and browser storage. No `data/config.json` is currently included, so the default contact details are placeholders.
 
-- **Tablet:** `max-width: 1024px`
-- **Mobile:** `max-width: 600px`
+## Before client handoff / launch
 
-## Data and storage (temporary)
-
-There is no backend yet. Creations start empty and are added in **Owner Studio → Creations**. Published creations appear in the public gallery; drafts stay hidden. Changes are saved in this browser's `localStorage` under `sodam:creations`, so they do not sync to another device or to visitors. Uploaded photos are resized in the browser before saving.
-
-The reservation form keeps its answers between the 4 steps in `js/utils/reservation-draft.js`.
-
-> **Owner Studio and browser storage are a prototype, not secure multi-user publishing.** Connect a backend and real authentication before using this for a live client website.
-
-## Before launch
-
-- [ ] Replace the placeholders in `data/config.json` (phone, WhatsApp number, email, address, hours).
-- [ ] Add the logo and favicon to `assets/logo/`.
-- [ ] Export the photos from Figma or from her Instagram into `assets/images/`.
-- [ ] Export the icons (flower, cloud, wheat, cake, calendar, gift) into `assets/icons/`.
-- [ ] Confirm with the client whether French and Arabic (RTL) versions are needed.
-- [ ] Connect a real database and authentication (for example Supabase or Firebase).
-
-## Progress
-
-- [x] Folder structure
-- [x] Home page HTML
-- [ ] Base CSS (`variables.css`, `reset.css`, `typography.css`)
-- [ ] Home page CSS
-- [ ] Creations and Creation detail
-- [ ] Reservation flow (4 steps) and Thank you
-- [ ] Contact
-- [ ] Owner area
-- [ ] Responsive pass (tablet and mobile)
-- [ ] Accessibility and performance check
+- [ ] Replace the default phone, WhatsApp number, email, address, and hours with client-approved details.
+- [ ] Add the missing photos referenced by the pages: `dome-cake.jpg`, `fruit-cake-2.jpg`, and `fruit-cake-3.jpg` under `assets/images/`.
+- [ ] Confirm the reservation confirmation wording and how the business will receive each request.
+- [ ] Review all pages at mobile, tablet, and desktop widths, including keyboard navigation and form error states.
+- [ ] Confirm whether the client wants French and Arabic. Arabic requires right-to-left layout support.
+- [ ] Add server-side authentication, database storage, and image storage before using the admin interface in production.
+- [ ] Optionally self-host the Google Fonts in `assets/fonts/` if offline font loading is required.
 
 ## Credits
 
 Design: Sodam Pastry UI kit and layouts (Figma).
+
 Instagram: [@sodam_pastry](https://www.instagram.com/sodam_pastry)
