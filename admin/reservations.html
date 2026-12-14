@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="../css/components/cards.css">
   <link rel="stylesheet" href="../css/components/tables.css">
   <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
   <link rel="stylesheet" href="../css/pages/admin-reservations.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
@@ -80,6 +81,14 @@
           <span class="stat__label">Confirmed</span>
         </li>
         <li class="stat">
+          <span class="stat__number" id="count-deposit-paid">00</span>
+          <span class="stat__label">Deposit paid</span>
+        </li>
+        <li class="stat">
+          <span class="stat__number" id="count-ready">00</span>
+          <span class="stat__label">Ready</span>
+        </li>
+        <li class="stat">
           <span class="stat__number" id="count-completed">01</span>
           <span class="stat__label">Completed</span>
         </li>
@@ -94,6 +103,8 @@
         <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All · <span data-count="all">5</span></button>
         <button class="chip" type="button" data-filter="new" aria-pressed="false">New · <span data-count="new">2</span></button>
         <button class="chip" type="button" data-filter="confirmed" aria-pressed="false">Confirmed · <span data-count="confirmed">1</span></button>
+        <button class="chip" type="button" data-filter="deposit-paid" aria-pressed="false">Deposit paid · <span data-count="deposit-paid">0</span></button>
+        <button class="chip" type="button" data-filter="ready" aria-pressed="false">Ready · <span data-count="ready">0</span></button>
         <button class="chip" type="button" data-filter="completed" aria-pressed="false">Completed · <span data-count="completed">1</span></button>
         <button class="chip" type="button" data-filter="cancelled" aria-pressed="false">Cancelled · <span data-count="cancelled">1</span></button>
       </div>
@@ -243,10 +254,36 @@
         <div class="closer-look__actions">
           <!-- admin-reservations.js sets the href with whatsapp.js (client's number + request number) -->
           <a class="btn btn--primary" id="look-whatsapp" href="https://wa.me/213555010107" target="_blank" rel="noopener">Message on WhatsApp <span class="btn__arrow" aria-hidden="true">↗</span></a>
-          <button class="btn btn--secondary" type="button" data-action="confirm">Mark confirmed <span class="btn__arrow" aria-hidden="true">↗</span></button>
-          <button class="btn btn--ghost" type="button" data-action="complete">Mark completed</button>
+          <!-- admin-reservations.js names this button after the next status -->
+          <button class="btn btn--secondary" type="button" data-action="advance"><span id="advance-label">Mark confirmed</span> <span class="btn__arrow" aria-hidden="true">↗</span></button>
           <button class="btn btn--ghost" type="button" data-action="cancel">Cancel request</button>
         </div>
+      </section>
+
+      <!-- ============ RESERVATION RULES ============ -->
+      <section class="form-card" aria-labelledby="rules-title">
+        <h2 class="form-card__title" id="rules-title">Your reservation rules</h2>
+        <form id="rules-form">
+          <div class="rules">
+            <div class="field">
+              <label class="field__label" for="rule-limit">Orders per day</label>
+              <input class="field__input" type="number" id="rule-limit" name="dailyLimit" min="1" max="50" required aria-describedby="rule-limit-help">
+              <p class="field__help" id="rule-limit-help">Full days close in the calendar.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rule-custom">Custom cake notice, in days</label>
+              <input class="field__input" type="number" id="rule-custom" name="customCakeNoticeDays" min="2" max="60" required aria-describedby="rule-custom-help">
+              <p class="field__help" id="rule-custom-help">Everything else needs 48 hours.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rule-deposit">Deposit, in %</label>
+              <input class="field__input" type="number" id="rule-deposit" name="depositPercent" min="1" max="100" required aria-describedby="rule-deposit-help">
+              <p class="field__help" id="rule-deposit-help">Asked for after you confirm.</p>
+            </div>
+          </div>
+          <button class="btn btn--secondary" type="submit">Save rules</button>
+          <p class="form-success" id="rules-status" role="status" hidden></p>
+        </form>
       </section>
 
     </div>

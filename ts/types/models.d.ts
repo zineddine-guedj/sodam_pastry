@@ -20,7 +20,7 @@ interface Creation {
   updatedAt: string;
 }
 
-type ReservationStatus = 'new' | 'confirmed' | 'completed' | 'cancelled';
+type ReservationStatus = 'new' | 'confirmed' | 'deposit-paid' | 'ready' | 'completed' | 'cancelled';
 type Fulfilment = 'delivery' | 'pickup';
 
 /** Filled in step by step by the reserve-*.html pages, so every field can be missing. */
@@ -29,6 +29,8 @@ interface ReservationDraftData {
   pastry?: string;
   pastryName?: string;
   pastryPhoto?: string;
+  /** Decides the notice period. */
+  category?: CreationCategory;
   creationId?: string;
   size?: string;
   servings?: string;
@@ -90,4 +92,10 @@ interface SiteConfig {
   address: string;
   hours: string[];
   noticeHours: number;
+  /** Custom cakes need longer than noticeHours. */
+  customCakeNoticeDays: number;
+  /** Reservations accepted per day, cancelled ones not counted. */
+  dailyLimit: number;
+  /** Asked for once the owner has confirmed the order and its price. */
+  depositPercent: number;
 }

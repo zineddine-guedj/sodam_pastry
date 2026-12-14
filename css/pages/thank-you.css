@@ -99,6 +99,63 @@
 }
 
 
+/* ---------- Progress of the order ---------- */
+.tracker {
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+.tracker__list {
+  display: grid;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+/* A dot per step, joined by a line: down on phones, across from 768px */
+.tracker__step {
+  position: relative;
+  padding: 0 0 var(--space-5) var(--space-8);
+  font-size: var(--fs-body);
+  text-align: left;
+  color: var(--color-text-label);
+}
+
+.tracker__step::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  z-index: 1;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+}
+
+.tracker__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: -0.35rem;
+  left: 0.4rem;
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.tracker__step.is-done {
+  color: var(--color-text);
+}
+
+.tracker__step.is-done::before {
+  background: var(--color-rosewood);
+  border-color: var(--color-rosewood);
+}
+
+.tracker__step[aria-current] {
+  color: var(--color-text-accent);
+}
+
+
 /* ---------- Add a little detail ---------- */
 .thanks__more {
   display: flex;
@@ -160,6 +217,28 @@
 
   .thanks__notice {
     padding: var(--space-6);
+  }
+
+  .tracker__list {
+    grid-template-columns: repeat(5, 1fr);
+    justify-content: stretch;
+  }
+
+  .tracker__step {
+    padding: var(--space-8) var(--space-1) 0;
+    text-align: center;
+  }
+
+  .tracker__step::before {
+    left: calc(50% - 0.4375rem);
+  }
+
+  .tracker__step:not(:last-child)::after {
+    bottom: auto;
+    left: 50%;
+    width: 100%;
+    border-top: 1px solid var(--color-border-strong);
+    border-left: 0;
   }
 }
 

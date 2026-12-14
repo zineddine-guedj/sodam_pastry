@@ -1,7 +1,6 @@
 "use strict";
 (function () {
     const KEY = window.SodamConstants?.keys.reservationDraft || 'sodam:reservation-draft';
-    const NOTICE_HOURS = 48;
     function get() {
         if (window.SodamStorage) {
             const value = window.SodamStorage.read(KEY, {});
@@ -28,22 +27,24 @@
         else
             localStorage.removeItem(KEY);
     }
-    /** Earliest moment a reservation can be requested for. */
-    function earliestStart() { return new Date(Date.now() + NOTICE_HOURS * 60 * 60 * 1000); }
-    /** True when the chosen date and start time respect the notice period. */
-    function hasValidDate(draft) {
+    function earliestStart(draft) {
+        return new Date(Date.now() + window.SodamConfig.noticeFor(draft.category).hours * 60 * 60 * 1000);
+    }
+    function dateProblem(draft) {
         if (!draft.date || !draft.time)
-            return false;
-        return new Date(`${draft.date}T${draft.time.slice(0, 5)}:00`) >= earliestStart();
+            return 'missing';
+        if (new Date(`${draft.date}T${draft.time.slice(0, 5)}:00`) < earliestStart(draft))
+            return 'notice';
+        return window.ReservationsStore?.isFull(draft.date) ? 'full' : null;
     }
     /** Page of the first step that still needs attention, or null when the draft is complete. */
     function firstIncompletePage(draft) {
         if (!draft.pastry || !draft.pastryName)
             return 'reserve-pastry.html';
-        if (!draft.fulfilment || !hasValidDate(draft))
+        if (!draft.fulfilment || dateProblem(draft))
             return 'reserve-details.html';
         const needsAddress = draft.fulfilment === 'delivery' && (!draft.street || !draft.area || !draft.city);
         return !draft.name || !draft.phone || needsAddress ? 'reserve-contact.html' : null;
     }
-    window.ReservationDraft = { get, update, clear, earliestStart, hasValidDate, firstIncompletePage, key: KEY };
+    window.ReservationDraft = { get, update, clear, earliestStart, dateProblem, firstIncompletePage, key: KEY };
 })();

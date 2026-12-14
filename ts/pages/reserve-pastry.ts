@@ -22,6 +22,7 @@
     input.value = item.id;
     input.dataset.name = item.title;
     input.dataset.creationId = item.id;
+    input.dataset.category = item.category;
     input.setAttribute('aria-label', item.title);
     const card = document.createElement('span');
     card.className = 'pastry-option__card';
@@ -93,6 +94,8 @@
       const creation = window.CreationsStore?.find(selected.value);
       const byPiece = Boolean(creation && window.SodamConstants.categoriesByPiece.includes(creation.category));
       updateSizes(byPiece);
+      const notice = window.SodamConfig.noticeFor(selected.dataset.category as CreationCategory);
+      document.getElementById('notice-note')!.textContent = `Please reserve at least ${notice.label} ahead.`;
       if (selectionCopy) selectionCopy.textContent = byPiece
         ? 'Choose how many pieces you would like in each box; Sodam will confirm the final details.'
         : creation?.servings
@@ -127,6 +130,7 @@
         pastryName: selected.dataset.name || selected.value,
         pastryPhoto: selected.closest('.pastry-option')?.querySelector('img')?.src || '',
         creationId: selected.dataset.creationId || (window.CreationsStore?.find(selected.value) ? selected.value : ''),
+        category: selected.dataset.category as CreationCategory,
         size: size.value,
         servings: size.dataset.servings,
         quantity: Number(qty.value) || 1

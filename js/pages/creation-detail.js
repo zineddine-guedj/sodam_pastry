@@ -36,7 +36,7 @@
     const reserveLink = document.getElementById('reserve-link');
     reserveLink.href = `reserve-pastry.html?creation=${encodeURIComponent(item.id)}`;
     const preselect = document.getElementById('preselect-text');
-    preselect.textContent = `${item.title}. You can change your selection at step 1. Please reserve at least 48 hours ahead.`;
+    preselect.textContent = `${item.title}. You can change your selection at step 1. Please reserve at least ${window.SodamConfig.noticeFor(item.category).label} ahead.`;
     const track = document.getElementById('carousel-track');
     const thumbs = document.querySelector('.carousel__thumbs');
     const dots = document.querySelector('.carousel__dots');

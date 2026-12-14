@@ -13,11 +13,15 @@
     const calendarBody = document.getElementById('cal-body');
     const selectedDate = document.getElementById('selected-date');
     const dateValue = document.getElementById('date-value');
-    const minBookingAt = draftStore.earliestStart();
+    const notice = window.SodamConfig.noticeFor(draft.category).label;
+    const note = document.querySelector('.calendar__note');
+    const noteText = `Please allow at least ${notice}. Dates remain subject to availability.`;
+    const isFull = (date) => Boolean(window.ReservationsStore?.isFull(date));
+    const minBookingAt = draftStore.earliestStart(draft);
     const minDate = new Date(minBookingAt.getFullYear(), minBookingAt.getMonth(), minBookingAt.getDate());
     let month = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
     let chosen = draft.date ? new Date(`${draft.date}T12:00:00`) : null;
-    if (chosen && chosen < minDate)
+    if (chosen && (chosen < minDate || isFull(draft.date)))
         chosen = null;
     if (chosen)
         month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
@@ -53,12 +57,14 @@
             button.type = 'button';
             button.dataset.date = toYmd(date);
             button.textContent = String(day);
-            button.setAttribute('aria-label', date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+            const full = isFull(toYmd(date));
+            button.classList.toggle('is-full', full);
+            button.setAttribute('aria-label', `${formatDate(date)}${full ? ', fully booked' : ''}`);
             const today = new Date();
             if (toYmd(today) === button.dataset.date)
                 button.classList.add('is-today');
             const latestSlot = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 16);
-            button.disabled = latestSlot < minBookingAt;
+            button.disabled = full || latestSlot < minBookingAt;
             if (chosen && toYmd(chosen) === button.dataset.date) {
                 button.classList.add('is-selected');
                 button.setAttribute('aria-pressed', 'true');
@@ -87,13 +93,14 @@
         if (!button || button.disabled)
             return;
         chosen = new Date(`${button.dataset.date}T12:00:00`);
-        document.querySelector('.calendar__note').textContent = '48h notice · dates remain subject to availability.';
+        note.textContent = noteText;
         paintChosen();
         renderCalendar();
     });
-    if (draft.date && !draftStore.hasValidDate(draft)) {
-        document.querySelector('.calendar__note').textContent = 'Your earlier date is now too soon. Please choose a new date or time, at least 48 hours from now.';
-    }
+    const problem = draft.date ? draftStore.dateProblem(draft) : null;
+    note.textContent = problem === 'full' ? 'That day has just filled up. Please choose another one.'
+        : problem === 'notice' ? `Your earlier date is now too soon. Please choose a new date or time, at least ${notice} from now.`
+            : noteText;
     if (chosen)
         paintChosen();
     else {
@@ -120,7 +127,7 @@
     };
     form.querySelectorAll('[name="fulfilment"]').forEach(input => input.addEventListener('change', updateFulfilment));
     form.querySelectorAll('[name="time"]').forEach(input => input.addEventListener('change', () => {
-        document.querySelector('.calendar__note').textContent = '48h notice · dates remain subject to availability.';
+        note.textContent = noteText;
     }));
     updateFulfilment();
     const uploadInput = document.getElementById('inspiration');
@@ -171,12 +178,14 @@
         renderPhotos();
     });
     renderPhotos();
+    document.addEventListener('sodam:data-changed', event => {
+        if (event.detail.key === window.ReservationsStore?.key)
+            renderCalendar();
+    });
     form.addEventListener('submit', event => {
         event.preventDefault();
         if (!chosen) {
-            const note = document.querySelector('.calendar__note');
-            if (note)
-                note.textContent = 'Choose a preferred date to continue.';
+            note.textContent = 'Choose a preferred date to continue.';
             document.getElementById('cal-month').focus();
             return;
         }
@@ -187,18 +196,14 @@
         const startHour = Number(timeValue.slice(0, 2));
         const requestedAt = new Date(chosen.getFullYear(), chosen.getMonth(), chosen.getDate(), startHour);
         if (requestedAt < minBookingAt) {
-            const note = document.querySelector('.calendar__note');
-            if (note)
-                note.textContent = 'Please choose a time at least 48 hours from now, subject to availability.';
+            note.textContent = 'Please choose a time at least ' + notice + ' from now, subject to availability.';
             return;
         }
         try {
             draftStore?.update({ date: toYmd(chosen), dateLabel: formatDate(chosen), time: timeValue, fulfilment: fulfilmentValue, message: message.value.trim(), allergies: allergies.value.trim(), inspiration: photos });
         }
         catch (error) {
-            const note = document.querySelector('.calendar__note');
-            if (note)
-                note.textContent = 'This browser could not save your details. Remove some inspiration photos and try again.';
+            note.textContent = 'This browser could not save your details. Remove some inspiration photos and try again.';
             return;
         }
         location.href = 'reserve-contact.html';

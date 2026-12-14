@@ -72,10 +72,16 @@
       <aside class="notice thanks__notice" aria-label="Request status">
         <img class="notice__icon" src="assets/icons/heart.svg" alt="" width="20" height="20">
         <div>
-          <p class="notice__title">Request received · not yet confirmed</p>
-          <p><span id="thanks-summary">Fruit &amp; Flower Cream Cake · 6–8 servings · Sat, 7 Nov 2026 · Delivery.</span> We’ll contact <span id="thanks-name">Yasmine</span> on WhatsApp to confirm availability and your quote. Please wait for our personal confirmation.</p>
+          <p class="notice__title" id="thanks-status">Request received · not yet confirmed</p>
+          <p><span id="thanks-summary">Fruit &amp; Flower Cream Cake · 6–8 servings · Sat, 7 Nov 2026 · Delivery.</span> <span id="thanks-next">We’ll contact you to confirm availability and your quote. Please wait for our personal confirmation.</span></p>
         </div>
       </aside>
+
+      <!-- thank-you.js marks the steps from the status of the reservation -->
+      <section class="tracker" aria-labelledby="tracker-title">
+        <h2 class="eyebrow" id="tracker-title">The road to your little joy</h2>
+        <ol class="tracker__list" id="tracker-list"></ol>
+      </section>
 
       <hr class="thanks__divider">
 

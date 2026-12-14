@@ -375,6 +375,37 @@ fieldset.field {
   cursor: not-allowed;
 }
 
+.calendar__day.is-full {
+  position: relative;
+  text-decoration: line-through;
+}
+
+.calendar__day.is-full::after,
+.calendar__legend-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--color-rosewood);
+  border-radius: 50%;
+}
+
+.calendar__day.is-full::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+}
+
+.calendar__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+}
+
+.calendar__legend + .calendar__note {
+  margin-top: var(--space-1);
+}
+
 .calendar__note {
   margin-top: var(--space-4);
   font-size: var(--fs-small);

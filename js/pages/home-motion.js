@@ -1,5 +1,6 @@
 "use strict";
-/* Motion for the home page: scroll reveals, floating pastries, the cake made while you scroll, petals.
+/* Motion for the home page: scroll reveals, floating pastries, the cake made while you scroll, petals,
+   and the little creme chantilly that follows the visitor.
    Does nothing when the visitor prefers reduced motion: the page is complete without it. */
 (function () {
     const root = document.documentElement;
@@ -87,31 +88,41 @@
     const making = document.querySelector('.making');
     const stage = document.querySelector('.making__stage');
     const captions = [...document.querySelectorAll('.making__caption')];
-    const captionStarts = [0, 0.35, 0.56, 0.78];
+    const captionStarts = [0, 0.42, 0.62];
     const pieces = [...document.querySelectorAll('.piece')].map(node => ({
         node, from: Number(node.dataset.from), to: Number(node.dataset.to),
+        drops: node.classList.contains('piece--drop'),
         ease: node.classList.contains('piece--pop') ? easeOutBack : easeOut
     }));
+    // Falls for the first 65% of its time, then flattens and springs back
+    const fall = (t) => Math.min(1, (t / 0.65) ** 2);
+    const squash = (t) => t > 0.65 ? Math.sin((t - 0.65) / 0.35 * Math.PI) * 0.16 : 0;
     const pointer = { x: 0, y: 0 };
     // "now" follows "goal" a little behind, so wheel steps feel soft
-    const now = { scroll: window.scrollY, cake: 0, x: 0, y: 0 };
+    const now = { scroll: window.scrollY, cake: 0, page: 0, x: 0, y: 0 };
     let frame = 0;
+    // Starts while the section is still coming up, so the cake is under way when the stage stops
     const cakeGoal = () => {
         if (!making || !stage || !making.classList.contains('is-live'))
             return 1;
+        const lead = window.innerHeight * 0.45;
         const travel = making.offsetHeight - stage.offsetHeight;
-        // How far the sticky stage has slid down inside its section
-        const slid = stage.getBoundingClientRect().top - making.getBoundingClientRect().top;
-        return travel > 0 ? clamp(slid / travel) : 1;
+        const passed = parseFloat(getComputedStyle(stage).top) - making.getBoundingClientRect().top;
+        return clamp((lead + passed) / (lead + travel));
     };
     function paintCake(progress) {
-        pieces.forEach(({ node, from, to, ease }) => node.style.setProperty('--t', ease(clamp((progress - from) / (to - from))).toFixed(4)));
+        pieces.forEach(({ node, from, to, ease, drops }) => {
+            const t = clamp((progress - from) / (to - from));
+            node.style.setProperty('--t', (drops ? fall(t) : ease(t)).toFixed(4));
+            if (drops)
+                node.style.setProperty('--squash', squash(t).toFixed(4));
+        });
         const current = captionStarts.filter(start => progress >= start).length - 1;
         captions.forEach((caption, index) => {
             caption.classList.toggle('is-current', index === current);
             caption.classList.toggle('is-past', index < current);
         });
-        stage?.style.setProperty('--party', clamp((progress - 0.86) / 0.08).toFixed(3));
+        stage?.style.setProperty('--party', clamp((progress - 0.82) / 0.08).toFixed(3));
     }
     function paintTreats() {
         treats.forEach(({ node, depth }) => {
@@ -120,8 +131,30 @@
             node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
         });
     }
+    /* ---------- Little creme chantilly: travels down with the page and gets dressed on the way ---------- */
+    const chantilly = document.querySelector('.chantilly');
+    const says = document.querySelector('.chantilly__says');
+    const pageGoal = () => clamp(window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight));
+    function paintChantilly(progress, gap) {
+        if (!chantilly || !says)
+            return;
+        const room = window.innerHeight - chantilly.offsetTop - chantilly.offsetWidth * 1.17 - 32;
+        const hurry = Math.max(-1, Math.min(1, gap * 12)); // how far behind the scroll it is
+        chantilly.style.setProperty('--y', `${(16 + progress * room).toFixed(1)}px`);
+        chantilly.style.setProperty('--trail', clamp((progress * room - 40) / 60).toFixed(2));
+        chantilly.style.setProperty('--lean', `${(hurry * -14).toFixed(2)}deg`);
+        chantilly.style.setProperty('--stretch', (1 + Math.abs(hurry) * 0.16).toFixed(3));
+        [0.3, 0.6, 0.88].forEach((at, index) => chantilly.classList.toggle(`has-${index + 1}`, progress >= at));
+        const home = progress > 0.985;
+        chantilly.classList.toggle('is-home', home);
+        chantilly.classList.toggle('is-talking', home || progress < 0.04);
+        if (home)
+            says.textContent = 'see you soon ♡';
+        else if (progress < 0.04)
+            says.textContent = 'follow me ♡';
+    }
     function tick() {
-        const goal = { scroll: window.scrollY, cake: cakeGoal(), x: pointer.x, y: pointer.y };
+        const goal = { scroll: window.scrollY, cake: cakeGoal(), page: pageGoal(), x: pointer.x, y: pointer.y };
         let moving = false;
         Object.keys(goal).forEach(key => {
             const gap = goal[key] - now[key];
@@ -132,6 +165,7 @@
         });
         paintTreats();
         paintCake(now.cake);
+        paintChantilly(now.page, goal.page - now.page);
         frame = moving ? requestAnimationFrame(tick) : 0;
     }
     const wake = () => { if (!frame)
@@ -142,6 +176,9 @@
     tallEnough.addEventListener('change', setLive);
     setLive();
     now.cake = cakeGoal();
+    now.page = pageGoal();
+    if (chantilly)
+        chantilly.hidden = false;
     paintCake(now.cake);
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('resize', wake);

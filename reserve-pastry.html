@@ -103,7 +103,7 @@
             <legend class="visually-hidden">Choose a pastry</legend>
 
             <label class="pastry-option">
-              <input class="pastry-option__input" type="radio" name="pastry" value="pavlova" data-name="Individual Pavlova">
+              <input class="pastry-option__input" type="radio" name="pastry" value="pavlova" data-category="pavlova" data-name="Individual Pavlova">
               <span class="pastry-option__card">
                 <img src="assets/images/pavlova.jpg" alt="Individual pavlova with berries on a speckled plate" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Individual Pavlova</span>
@@ -113,7 +113,7 @@
             </label>
 
             <label class="pastry-option">
-              <input class="pastry-option__input" type="radio" name="pastry" value="dome-cake" data-name="Dome Cake">
+              <input class="pastry-option__input" type="radio" name="pastry" value="dome-cake" data-category="dome-cakes" data-name="Dome Cake">
               <span class="pastry-option__card">
                 <img src="assets/images/ribbon-cake.jpg" alt="Pale pink dome cake with raspberries on a cake stand" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Dome Cake</span>
@@ -123,7 +123,7 @@
             </label>
 
             <label class="pastry-option">
-              <input class="pastry-option__input" type="radio" name="pastry" value="custom-cake" data-name="Custom Cake">
+              <input class="pastry-option__input" type="radio" name="pastry" value="custom-cake" data-category="custom-cakes" data-name="Custom Cake">
               <span class="pastry-option__card">
                 <img src="assets/images/custom-cake.jpg" alt="Small white cake decorated with pink piped ribbons and tiny flowers" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Custom Cake</span>
@@ -133,7 +133,7 @@
             </label>
 
             <label class="pastry-option">
-              <input class="pastry-option__input" type="radio" name="pastry" value="fruit-cream-cake" data-name="Fruit &amp; Flower Cream Cake" checked>
+              <input class="pastry-option__input" type="radio" name="pastry" value="fruit-cream-cake" data-category="fruit-cakes" data-name="Fruit &amp; Flower Cream Cake" checked>
               <span class="pastry-option__card">
                 <img src="assets/images/fruit-cake.jpg" alt="Whipped cream cake topped with strawberries, peaches and small flowers" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Fruit Cream Cake</span>
@@ -143,7 +143,7 @@
             </label>
 
             <label class="pastry-option">
-              <input class="pastry-option__input" type="radio" name="pastry" value="dessert-box" data-name="Dessert Box">
+              <input class="pastry-option__input" type="radio" name="pastry" value="dessert-box" data-category="dessert-boxes" data-name="Dessert Box">
               <span class="pastry-option__card">
                 <img src="assets/images/dessert-box.jpg" alt="Kraft dessert box of mini pavlovas and fruit tarts tied with a gingham ribbon" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Dessert Box</span>
@@ -158,6 +158,7 @@
             <p class="eyebrow">Your selected creation</p>
             <h2 class="selection__title" id="selection-title">Fruit &amp; Flower Cream Cake</h2>
             <p class="selection__text" id="selection-copy">Choose a size for your gathering. Serving guides are approximate; we’ll confirm the details together.</p>
+            <p class="field__help" id="notice-note" aria-live="polite">Please reserve at least 48 hours ahead.</p>
 
             <fieldset class="size-options">
               <legend class="visually-hidden">Size</legend>

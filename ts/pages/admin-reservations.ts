@@ -4,7 +4,11 @@
   if (!window.SodamAuth?.requireLogin('login.html')) return;
   const store = window.ReservationsStore!;
   if (!store) return;
-  const labels: Record<ReservationStatus, string> = { new: 'New', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
+  const labels = window.SodamConstants.reservationStatuses;
+  // The one sensible next step from each status
+  const nextStatus: Partial<Record<ReservationStatus, ReservationStatus>> = {
+    new: 'confirmed', confirmed: 'deposit-paid', 'deposit-paid': 'ready', ready: 'completed', cancelled: 'new'
+  };
   let filter: ReservationStatus | 'all' = 'all';
   let selectedId: string | null = null;
   const actionStatus = document.createElement('p');
@@ -76,6 +80,11 @@
     const badge = document.getElementById('look-status')!;
     badge.textContent = labels[record.status] || 'New';
     badge.className = `chip chip--status chip--${record.status}`;
+    const next = nextStatus[record.status];
+    const advance = panel.querySelector<HTMLElement>('[data-action="advance"]')!;
+    advance.hidden = !next;
+    if (next) set('advance-label', record.status === 'cancelled' ? 'Reopen request' : `Mark ${labels[next].toLowerCase()}`);
+    panel.querySelector<HTMLElement>('[data-action="cancel"]')!.hidden = ['completed', 'cancelled'].includes(record.status);
     const digits = (record.phone || '').replace(/\D/g, '');
     const whatsapp = document.getElementById('look-whatsapp') as HTMLAnchorElement;
     const message = `Hello ${record.name || 'there'}, I’m contacting you from Sodam Pastry about your reservation ${record.id}.`;
@@ -83,7 +92,7 @@
   }
   function render() {
     const records = store.all().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-    const counts: Record<ReservationStatus | 'all', number> = { all: records.length, new: 0, confirmed: 0, completed: 0, cancelled: 0 };
+    const counts: Record<ReservationStatus | 'all', number> = { all: records.length, new: 0, confirmed: 0, 'deposit-paid': 0, ready: 0, completed: 0, cancelled: 0 };
     records.forEach(record => { counts[record.status] = (counts[record.status] || 0) + 1; });
     Object.entries(counts).forEach(([key, value]) => {
       const node = document.querySelector(`[data-count="${key}"]`);
@@ -140,8 +149,9 @@
   });
   document.getElementById('closer-look')!.addEventListener('click', event => {
     const action = (event.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action;
-    if (!['confirm', 'complete', 'cancel'].includes(action!)) return;
-    const next = ({ confirm: 'confirmed', complete: 'completed', cancel: 'cancelled' } as const)[action as 'confirm' | 'complete' | 'cancel'];
+    const status = store.find(selectedId)?.status;
+    const next = action === 'cancel' ? 'cancelled' : action === 'advance' && status ? nextStatus[status] : undefined;
+    if (!next) return;
     try {
       store.update(selectedId, { status: next });
       render();
@@ -156,6 +166,22 @@
     all?.click();
   });
   document.addEventListener('sodam:data-changed', event => { if (event.detail?.key === store.key) render(); });
+
+  const rules = document.getElementById('rules-form') as HTMLFormElement;
+  const ruleInputs = [...rules.querySelectorAll<HTMLInputElement>('input')];
+  const rulesStatus = document.getElementById('rules-status')!;
+  ruleInputs.forEach(input => { input.value = String(window.SodamConfig.get(input.name as 'dailyLimit')); });
+  rules.addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      window.SodamConfig.set(Object.fromEntries(ruleInputs.map(input => [input.name, Number(input.value)])));
+      rulesStatus.textContent = 'Saved. New reservations follow these rules.';
+    } catch (error) {
+      rulesStatus.textContent = (error as Error).message;
+    }
+    rulesStatus.hidden = false;
+  });
+
   seedDemoRows();
   render();
 })();

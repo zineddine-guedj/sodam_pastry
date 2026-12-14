@@ -145,10 +145,18 @@
 }
 
 /* Confirmed: cream with taupe text */
-.chip--confirmed {
+.chip--confirmed,
+.chip--deposit-paid {
   color: var(--color-text-label);
   background: var(--color-surface-soft);
   border-color: var(--color-border-strong);
+}
+
+/* Ready: linen, the one to act on */
+.chip--ready {
+  color: var(--color-text-accent);
+  background: var(--color-surface-strong);
+  border-color: var(--color-line);
 }
 
 /* Completed: white with soft text */

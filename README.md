@@ -91,15 +91,15 @@ Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings an
 
 ## Home page motion
 
-The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. There is no animation library.
+The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. A little cup of crème chantilly follows the visitor down the page and collects toppings. There is no animation library.
 
 | Part | Where |
 |---|---|
 | Pastry drawings and cake | Inline SVG in `index.html`, coloured only with the design tokens |
 | Styles and entrance animations | `css/pages/home.css` |
-| Scroll, petals, and mouse movement | `ts/pages/home-motion.ts` |
+| Scroll, petals, mouse movement, and the little chantilly | `ts/pages/home-motion.ts` |
 
-- Each cake `.piece` moves between its `data-from` and `data-to` (0 is the start of the section, 1 the end).
+- Each cake `.piece` moves between its `data-from` and `data-to` (0 is when the section comes into view, 1 its end). The length of the scene is the height of `.making.is-live`.
 - Add `data-reveal` to an element, or `data-reveal-group` to a list, to make it appear on scroll.
 - With reduced motion or without JavaScript, the page shows the finished cake and all the text. Keep it that way when adding effects.
 
@@ -108,6 +108,7 @@ The home page is built like a cake: a centred hero with floating pastries, then 
 There is no backend. Everything is stored in the visitor's own browser, so:
 
 - **Creations** published in the admin are visible only in that same browser. Every other visitor sees an empty gallery and no creations on the home page.
+- **The daily limit** only counts reservations made in the same browser. The backend must count them for everyone.
 - **Reservations** and **contact messages** never reach the business. Contact messages have no admin page either.
 - **Photos** are resized and stored as text in `localStorage`, which typically holds about 5 MB per site.
 - **The admin login is a demo.** Any valid email and any non-empty password are accepted. Do not use it to protect real data.
@@ -121,6 +122,21 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 | Contact messages | `sodam:messages` |
 | Business settings | `sodam:config` |
 | Admin session, last reservation | `sodam:admin-session`, `sodam:last-reservation` (`sessionStorage`) |
+
+### Reservation rules
+
+| Setting | Default | Effect |
+|---|---|---|
+| `dailyLimit` | 3 | Orders per day, cancelled ones not counted. Full days close in the calendar. |
+| `customCakeNoticeDays` | 5 | Notice for the custom cakes category |
+| `noticeHours` | 48 | Notice for everything else. "48h" is also written in the page text. |
+| `depositPercent` | 30 | Shown to the customer, and asked for after the owner confirms. No payment is taken on the site. |
+
+The owner edits the first, second and fourth at the bottom of the admin reservations page. The defaults need the client's approval.
+
+An order goes through `new` → `confirmed` → `deposit-paid` → `ready` → `completed`, or `cancelled`. The admin moves it one step at a time, and `thank-you.html?ref=…` shows the customer where it is.
+
+For the backend: `isFull()` in `ts/services/reservations-service.ts` and the checks in `ts/utils/reservation-draft.ts` run in the browser only. Repeat the daily limit and notice checks on the server when a reservation is created.
 
 ### Categories
 
@@ -141,7 +157,7 @@ Defaults are in `ts/services/config-service.ts`. Saved browser settings override
 }
 ```
 
-Only the contact and thank-you pages read these values. Without `whatsappNumber`, the thank-you WhatsApp button opens with no recipient. `address` and `noticeHours` are not used yet: the 48-hour notice is fixed in `ts/utils/reservation-draft.ts` and in the page text.
+Only the contact and thank-you pages read these values. Without `whatsappNumber`, the thank-you WhatsApp button opens with no recipient. `address` is not used yet.
 
 ## Roadmap
 

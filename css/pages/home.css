@@ -31,6 +31,7 @@
 .s-linen    { stroke: var(--color-linen); }
 .s-taupe    { stroke: var(--color-taupe); }
 .s-rose     { stroke: var(--color-dusty-rose); }
+.s-gold     { stroke: var(--color-gold); }
 .s-rosewood { stroke: var(--color-rosewood); }
 .s-edge     { stroke: var(--color-beige); stroke-width: 1.5; }
 .s-dots     { stroke-width: 2.5; stroke-dasharray: 0.1 4.5; }
@@ -250,7 +251,11 @@
   transform-box: fill-box;
 }
 
-.piece--drop   { transform: translateY(calc((1 - var(--t)) * -150px)); }
+.piece--drop {
+  --squash: 0; /* flattens for a moment as it lands */
+  transform: translateY(calc((1 - var(--t)) * -150px)) scale(calc(1 + var(--squash) * 0.4), calc(1 - var(--squash)));
+  transform-origin: center bottom;
+}
 .piece--fall   { transform: translateY(calc((1 - var(--t)) * -95px)) rotate(calc((1 - var(--t)) * -100deg)); transform-origin: center; }
 .piece--spread { transform: scaleX(var(--t)); transform-origin: center; }
 .piece--pour   { transform: scaleY(var(--t)); transform-origin: top; }
@@ -258,11 +263,13 @@
 .piece--drop,
 .piece--fall   { opacity: calc(var(--t) * 2.5); }
 
+.piece--burst  { transform: scale(var(--t)); transform-origin: center; opacity: calc((1 - var(--t)) * 3); }
+
 .flame__glow { opacity: 0.22; }
 
 /* Live version: the stage sticks while the section scrolls by */
 .making.is-live {
-  height: 420vh;
+  height: 175vh;
 }
 
 .making.is-live .making__stage {
@@ -289,8 +296,8 @@
   opacity: 0;
   transform: translateY(1.25rem);
   transition:
-    opacity 400ms var(--ease),
-    transform 600ms var(--ease);
+    opacity 250ms var(--ease),
+    transform 450ms var(--ease);
 }
 
 .making.is-live .making__caption.is-past {
@@ -300,7 +307,7 @@
 .making.is-live .making__caption.is-current {
   opacity: 1;
   transform: none;
-  transition-delay: 120ms;
+  transition-delay: 60ms;
 }
 
 .making.is-live .making__cake {
@@ -313,6 +320,106 @@
 
 .making.is-live .petals {
   opacity: var(--party, 0);
+}
+
+
+/* ---------- Little creme chantilly that follows the visitor ---------- */
+.chantilly {
+  --cream: 2.75rem;
+  position: fixed;
+  top: var(--header-height);
+  right: 0.25rem;
+  z-index: calc(var(--z-sticky) - 1);
+  width: var(--cream);
+  pointer-events: none;
+}
+
+/* A short trail of piped dots, fading out behind it */
+.chantilly__trail {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 5rem;
+  background: radial-gradient(circle, var(--color-dusty-rose) 2.5px, transparent 3px) bottom center / 6px 13px repeat-y;
+  -webkit-mask: linear-gradient(transparent, black);
+  mask: linear-gradient(transparent, black);
+  opacity: var(--trail, 0);
+}
+
+.chantilly__edge {
+  fill: none;
+  stroke: var(--color-beige);
+  stroke-width: 3;
+}
+
+.chantilly__body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(var(--y, 0)) rotate(var(--lean, 0deg)) scale(calc(2 - var(--stretch, 1)), var(--stretch, 1));
+  transform-origin: center bottom;
+}
+
+.chantilly__cream {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px var(--color-beige));
+}
+
+.chantilly__eye {
+  fill: var(--color-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chantilly__topping {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 600ms cubic-bezier(.3, 1.8, .5, 1);
+}
+
+.chantilly.has-1 .chantilly__topping--1,
+.chantilly.has-2 .chantilly__topping--2,
+.chantilly.has-3 .chantilly__topping--3 {
+  transform: none;
+}
+
+.chantilly__says {
+  position: absolute;
+  right: calc(100% + 0.25rem);
+  bottom: 30%;
+  padding: 0.15rem 0.75rem;
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-text-accent);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: right center;
+  transition:
+    opacity 250ms var(--ease),
+    transform 450ms cubic-bezier(.3, 1.6, .5, 1);
+}
+
+/* Phones: the goodbye goes above, clear of the footer text */
+@media (max-width: 767px) {
+  .chantilly.is-home .chantilly__says {
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    transform-origin: right bottom;
+  }
+}
+
+.chantilly.is-talking .chantilly__says {
+  opacity: 1;
+  transform: none;
 }
 
 
@@ -519,7 +626,7 @@
   .hero__treat--e { --x: 91%; --y: 14%; --size: 6rem; }
   .hero__treat--f { --x: 85%; --y: 46%; --size: 4.25rem; }
   .hero__treat--g { --x: 74%; --y: 85%; --size: 2.5rem; --turn: 10deg; display: block; }
-  .hero__treat--h { --x: 92%; --y: 72%; --size: 5rem;   --turn: 6deg; display: block; }
+  .hero__treat--h { --x: 92%; --y: 72%; --size: 5rem;   --turn: 24deg; display: block; }
 
   .icing {
     height: 6rem;
@@ -528,7 +635,7 @@
   }
 
   .making__captions {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .making.is-live .making__captions {
@@ -541,6 +648,11 @@
 }
 
 @media (min-width: 1024px) {
+  .chantilly {
+    --cream: 3.5rem;
+    right: 0.5rem;
+  }
+
   .hero__treat--a { --x: 12%; --size: 6.5rem; }
   .hero__treat--b { --x: 19%; --size: 5rem; }
   .hero__treat--c { --x: 11%; --size: 6.5rem; }
@@ -593,6 +705,19 @@
   .is-asleep,
   .is-asleep * {
     animation-play-state: paused !important;
+  }
+
+  .chantilly__cream {
+    animation: treat-pop 700ms cubic-bezier(.3, 1.5, .5, 1) both;
+  }
+
+  .chantilly__eye {
+    animation: blink 4.5s infinite;
+  }
+
+  .chantilly.is-home .chantilly__cream {
+    transform-origin: center bottom;
+    animation: hop 700ms ease-in-out 2;
   }
 
   .flame {
@@ -703,6 +828,18 @@
 @keyframes treat-bob {
   from { translate: 0 -0.5rem; rotate: -5deg; }
   to   { translate: 0 0.6rem;  rotate: 6deg; }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.1); }
+}
+
+@keyframes hop {
+  0%, 100% { transform: none; }
+  20% { transform: scale(1.12, 0.85); }
+  55% { transform: translateY(-35%) scale(0.94, 1.08); }
+  85% { transform: scale(1.08, 0.92); }
 }
 
 @keyframes nudge {

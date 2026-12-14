@@ -4,7 +4,7 @@
         businessName: 'Sodam Pastry', phone: '+213 555 000 000', whatsappNumber: '',
         email: 'hello@sodam.example', address: 'Algiers, Algeria',
         hours: ['Sunday–Thursday · 10:00–18:00', 'Friday–Saturday · By arrangement'],
-        noticeHours: 48
+        noticeHours: 48, customCakeNoticeDays: 5, dailyLimit: 3, depositPercent: 30
     });
     let current = { ...defaults };
     try {
@@ -31,5 +31,9 @@
         }
         return get();
     }
-    window.SodamConfig = { defaults, load, get, set };
+    function noticeFor(category) {
+        const hours = category === 'custom-cakes' ? Math.max(current.noticeHours, current.customCakeNoticeDays * 24) : current.noticeHours;
+        return { hours, label: hours > 48 && hours % 24 === 0 ? `${hours / 24} days` : `${hours} hours` };
+    }
+    window.SodamConfig = { defaults, load, get, set, noticeFor };
 })();

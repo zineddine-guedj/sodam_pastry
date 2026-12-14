@@ -11,7 +11,8 @@ interface SodamConstantsApi {
   readonly categories: Readonly<Record<CreationCategory, string>>;
   /** Reserved in boxes of pieces instead of cake sizes. */
   readonly categoriesByPiece: readonly CreationCategory[];
-  readonly reservationStatuses: readonly ReservationStatus[];
+  /** In the order an order goes through them. */
+  readonly reservationStatuses: Readonly<Record<ReservationStatus, string>>;
 }
 
 interface SodamDOMApi {
@@ -75,6 +76,8 @@ interface SodamConfigApi {
   get(): SiteConfig;
   get<K extends keyof SiteConfig>(key: K): SiteConfig[K];
   set(values: Partial<SiteConfig>): SiteConfig;
+  /** Notice needed for a category, as hours and as text ("48 hours", "5 days"). */
+  noticeFor(category?: CreationCategory): { hours: number; label: string };
 }
 
 interface SodamAuthApi {
@@ -100,6 +103,8 @@ interface ReservationsStoreApi {
   update(id: string | null, changes: Partial<Reservation>): Reservation | null;
   find(id: string | null | undefined): Reservation | null;
   saveAll(items: Reservation[]): Reservation[];
+  /** True when the day (YYYY-MM-DD) has reached the daily limit. */
+  isFull(date: string): boolean;
   readonly key: string;
 }
 
@@ -116,8 +121,10 @@ interface ReservationDraftApi {
   get(): ReservationDraftData;
   update(values: ReservationDraftData): ReservationDraftData;
   clear(): void;
-  earliestStart(): Date;
-  hasValidDate(draft: ReservationDraftData): boolean;
+  /** Earliest moment this draft can be made for, from its pastry's notice period. */
+  earliestStart(draft: ReservationDraftData): Date;
+  /** Why the chosen date cannot be used, or null when it is fine. */
+  dateProblem(draft: ReservationDraftData): 'missing' | 'notice' | 'full' | null;
   firstIncompletePage(draft: ReservationDraftData): ReservationStepPage | null;
   readonly key: string;
 }

@@ -13,6 +13,8 @@
       cookies: 'Cookies & brownies', 'dessert-boxes': 'Dessert boxes', seasonal: 'Seasonal'
     }),
     categoriesByPiece: Object.freeze<CreationCategory[]>(['choux', 'macarons', 'cookies']),
-    reservationStatuses: Object.freeze(['new', 'confirmed', 'completed', 'cancelled'])
+    reservationStatuses: Object.freeze({
+      new: 'New', confirmed: 'Confirmed', 'deposit-paid': 'Deposit paid', ready: 'Ready', completed: 'Completed', cancelled: 'Cancelled'
+    })
   });
 })();

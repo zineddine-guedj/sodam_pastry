@@ -38,5 +38,9 @@
         return items[index];
     }
     function find(id) { return all().find(item => item.id === id) || null; }
-    window.ReservationsStore = { all, create, update, find, saveAll, key: KEY };
+    // Only sees reservations made in this browser. The backend has to answer this for all customers.
+    function isFull(date) {
+        return all().filter(item => item.date === date && item.status !== 'cancelled').length >= window.SodamConfig.get('dailyLimit');
+    }
+    window.ReservationsStore = { all, create, update, find, saveAll, isFull, key: KEY };
 })();

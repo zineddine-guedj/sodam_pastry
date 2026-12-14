@@ -19,6 +19,8 @@
   set('receipt-photo', `Inspiration photos: ${draft.inspiration?.length || 0}`);
   set('contact-check', `${draft.name || 'Customer'} · WhatsApp ${draft.phone || ''}${draft.email ? ` · ${draft.email}` : ' · Optional email omitted.'}`);
 
+  set('deposit-percent', String(window.SodamConfig.get('depositPercent')));
+
   const problem = document.createElement('p');
   problem.className = 'form-error';
   problem.setAttribute('role', 'alert');
