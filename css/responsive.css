@@ -26,6 +26,7 @@
     --fs-h2: 3rem;                     /* 48px */
     --fs-h3: 1.875rem;                 /* 30px */
     --fs-lead: 1.125rem;               /* 18px */
+    --fs-intro: 1.5rem;                /* 24px */
     --section-space: var(--space-30);  /* 120px */
     --header-height: 6.75rem;          /* 108px */
   }

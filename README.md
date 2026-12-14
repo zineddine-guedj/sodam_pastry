@@ -87,7 +87,7 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 | Dusty rose | `#E0B4B4` | Small details and hover states |
 | Rosewood | `#9B5A63` | Highlights |
 
-Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings, Montserrat for labels and navigation, Inter for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
+Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings and intro lines, Montserrat for labels and navigation, Nunito for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
 
 ## Home page motion
 

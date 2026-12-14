@@ -53,7 +53,7 @@
   /* ---------- 3. TYPOGRAPHY ---------- */
   --font-serif:  "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;  /* headings */
   --font-label:  "Montserrat", "Helvetica Neue", Arial, sans-serif;                    /* nav, buttons, labels */
-  --font-sans:   "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;     /* body */
+  --font-sans:   "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;    /* body, soft and rounded */
   --font-korean: "Noto Serif KR", "Cormorant Garamond", serif;                          /* 소담 */
   --font-hand:   "Gaegu", "Nanum Pen Script", "Comic Sans MS", cursive;                /* handwritten notes */
 
@@ -62,14 +62,15 @@
   --fw-semibold: 600;
 
   /* Sizes. Kit: Cormorant 88 / 54 / 38 (desktop / tablet / mobile),
-     Montserrat 10 / 11, Inter 14 / 1.75 */
+     Montserrat 10 / 11, body 15 / 1.75 (Nunito looks smaller than the kit's Inter 14) */
   --fs-display: 2.375rem;  /* 38px  h1                      (tablet 54, desktop 88) */
   --fs-h2:      2rem;      /* 32px  section titles          (tablet 40, desktop 48) */
   --fs-h3:      1.75rem;   /* 28px  card titles             (desktop 30) */
   --fs-h4:      1.25rem;   /* 20px  small headings */
   --fs-lead:    1rem;      /* 16px  intro paragraphs        (desktop 18) */
-  --fs-body:    0.875rem;  /* 14px  body text */
-  --fs-small:   0.75rem;   /* 12px  help text, dates */
+  --fs-intro:   1.3125rem; /* 21px  serif line under a title (desktop 24) */
+  --fs-body:    0.9375rem; /* 15px  body text */
+  --fs-small:   0.8125rem; /* 13px  help text, dates */
   --fs-label:   0.625rem;  /* 10px  uppercase labels, eyebrows */
   --fs-button:  0.6875rem; /* 11px  buttons, chips, nav */
   --fs-script:  1.25rem;   /* 20px  handwritten notes */
