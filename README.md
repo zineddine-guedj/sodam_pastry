@@ -41,7 +41,7 @@ Built with plain HTML, CSS, and TypeScript. The TypeScript in `ts/` compiles to 
 
 This project is front-end only, so MySQL is not required. You can also use VS Code Live Server instead. Serve the project through a local web server rather than opening the HTML files with `file://`.
 
-`.htaccess` tells Apache (MAMP and many hosts) to show `404.html` for a wrong address. Other servers need their own setting. `404.html` expects the site at the root of its domain: if it moves into a folder, change `<base href="/">` and the path in `.htaccess`.
+`.htaccess` tells Apache (MAMP and many hosts) to show `404.html` for a wrong address. Other servers need their own setting. `404.html` expects the site at the root of its domain: if it moves into a folder, change its links and the path in `.htaccess`.
 
 ## Edit the TypeScript
 
@@ -53,8 +53,14 @@ Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
 | `npm run watch` | Recompile on every save |
 | `npm run typecheck` | Type-check only |
 | `npm run check:i18n` | Build, then list every text without a French or Arabic translation |
+| `npm test` | Build, then try the site in Chrome and Safari's engine, at computer and phone sizes |
+| `npm run serve` | Open the site at `http://localhost:8790/` without MAMP |
 
 Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committed so the site can be served without a build, so run `npm run build` before committing.
+
+### Tests
+
+`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. The tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's status changes, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
 
 ## Project structure
 
@@ -82,9 +88,11 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 │   ├── types/                        # shared data and window.* types
 │   └── utils/                        # storage, validation, formatting
 ├── data/                             # empty, not used yet
-├── tools/                            # translation checker
+├── tests/                            # browser tests
+├── tools/                            # translation checker, small web server
 ├── CHECKLIST.md                      # what is left to finish the public pages
 ├── package.json                      # build scripts
+├── playwright.config.ts              # browsers used by the tests
 └── tsconfig.json                     # TypeScript settings
 ```
 
@@ -202,6 +210,10 @@ For the backend: `fullDays()` in `ts/services/reservations-service.ts` and the c
 The category list lives in `ts/utils/constant.ts`, with its type in `ts/types/models.d.ts`. The gallery filters and the owner's form are built from it, so add, rename, or remove a category there only. Do not remove a category that saved creations still use.
 
 Éclairs & choux, macarons, and cookies & brownies are reserved in boxes of 6, 12, or 24 (`categoriesByPiece`). Everything else uses small, medium, and large. The box sizes are set in `ts/pages/reserve-pastry.ts` and need the client's approval.
+
+### Signature creations
+
+"Our signatures" on the home page shows up to three creations chosen by the owner with ☆ in the admin collection. While none is chosen, it shows the three newest.
 
 ### Business settings
 

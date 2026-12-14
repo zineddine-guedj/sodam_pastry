@@ -559,5 +559,6 @@
         'Inspiration photos ready: {count} of {max}': 'صور الإلهام الجاهزة: {count} من {max}',
         'You can add up to {max} photos. Remove one to add another.': 'يمكنكم إضافة {max} صور كحد أقصى. احذفوا واحدة لإضافة أخرى.',
         'Change my idea': 'تعديل فكرتي',
+        'Skip to content': 'انتقلوا إلى المحتوى',
     });
 })();

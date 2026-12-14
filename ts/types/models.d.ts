@@ -17,6 +17,8 @@ interface Creation {
   status: CreationStatus;
   /** Data URLs; the first one is the cover. */
   photos: string[];
+  /** Chosen by the owner for "Our signatures" on the home page. */
+  signature?: boolean;
   updatedAt: string;
 }
 

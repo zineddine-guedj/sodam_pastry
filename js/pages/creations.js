@@ -23,8 +23,7 @@
     row.append(...filters);
     let activeFilter = 'all';
     function render() {
-        const published = window.CreationsStore.all().filter(item => item.status === 'published')
-            .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const published = window.CreationsStore.published();
         filters.forEach(chip => {
             const inside = published.filter(item => item.category === chip.dataset.filter).length;
             chip.querySelector('.chip__count').textContent = inside ? String(inside) : '';

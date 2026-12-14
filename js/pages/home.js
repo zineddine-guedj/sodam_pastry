@@ -5,15 +5,14 @@
     const signatures = document.getElementById('signature-list');
     const signaturesEmpty = document.getElementById('signatures-empty');
     function render() {
-        const items = window.CreationsStore.all().filter(item => item.status === 'published')
-            .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const items = window.CreationsStore.published();
         if (list && section) {
             const latest = items.slice(0, 4);
             list.replaceChildren(...latest.map(item => window.CreationTemplate.polaroid(item)));
             section.hidden = latest.length === 0;
         }
         if (signatures) {
-            const featured = items.slice(0, 3);
+            const featured = window.CreationsStore.signatures();
             signatures.replaceChildren(...featured.map(item => window.CreationTemplate.signatureCard(item)));
             if (signaturesEmpty)
                 signaturesEmpty.hidden = featured.length > 0;

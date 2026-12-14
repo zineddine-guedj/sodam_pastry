@@ -1,0 +1,59 @@
+import { readdirSync } from 'node:fs';
+import { creation, draft, expect, reservation, save, test } from './helpers.ts';
+
+const pages = readdirSync('.').filter(name => name.endsWith('.html'));
+const address: Record<string, string> = { 'creation-detail.html': 'creation-detail.html?id=a', 'thank-you.html': 'thank-you.html?ref=SD-123456' };
+
+for (const language of ['en', 'fr', 'ar']) {
+  test(`every page opens and fits the screen (${language})`, async ({ page }) => {
+    test.slow();
+    for (const name of pages) {
+      // Again for each page: the confirmation page clears the reservation in progress
+      await save(page, { language, creations: [creation('a', '2026-01-01')], reservations: [reservation('SD-123456')], 'reservation-draft': draft() });
+      await page.goto(`/${address[name] ?? name}`);
+      await expect(page, name).toHaveURL(new RegExp(name));
+      await expect(page.locator('html'), name).toHaveAttribute('lang', language);
+      await expect(page.locator('h1'), name).toBeVisible();
+      const tooWide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(tooWide, name).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test('the skip link goes to the content', async ({ page, browserName, isMobile }) => {
+  test.skip(isMobile, 'for a keyboard');
+  for (const name of ['/index.html', '/a/wrong/address.html']) {
+    await page.goto(name);
+    const link = page.locator('.skip-link');
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab'); // Safari reaches links with Option + Tab
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+    expect(new URL(page.url()).pathname).toBe(name);
+  }
+});
+
+test('changing the language keeps the typed text', async ({ page }) => {
+  await page.goto('/custom-request.html');
+  await page.locator('#custom-idea').fill('A blue cake with white ribbons');
+  if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
+  await page.locator('.nav [data-language="fr"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('#custom-idea')).toHaveValue('A blue cake with white ribbons');
+});
+
+test('pausing the animations is remembered', async ({ page }) => {
+  await page.goto('/about.html');
+  await page.locator('[data-motion-toggle]').click();
+  await page.goto('/index.html');
+  await expect(page.locator('[data-motion-toggle]')).toHaveText('Play animations');
+  expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
+});
+
+test('a wrong address shows the "page not found" page', async ({ page }) => {
+  const response = await page.goto('/a/wrong/address.html');
+  expect(response?.status()).toBe(404);
+  await page.locator('main a', { hasText: 'See creations' }).click();
+  await expect(page).toHaveURL(/\/creations\.html$/);
+});

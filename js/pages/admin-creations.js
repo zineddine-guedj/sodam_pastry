@@ -58,6 +58,27 @@
             ? `${photos.length} photo${photos.length === 1 ? '' : 's'} · First image is the cover.`
             : 'No photos yet · The first image will be your cover. Add more views to tell the whole little story.';
     }
+    const signatureStatus = $('#signature-status');
+    const chosenSignatures = () => store.published().filter(item => item.signature);
+    function toggleSignature(id) {
+        const item = store.find(id);
+        if (!item)
+            return;
+        const chosen = chosenSignatures();
+        if (!item.signature && chosen.length >= store.maxSignatures) {
+            signatureStatus.textContent = `You already have ${store.maxSignatures} signatures: ${chosen.map(one => one.title).join(', ')}. Turn one off first.`;
+            return;
+        }
+        try {
+            store.upsert({ ...item, signature: !item.signature });
+        }
+        catch (error) {
+            signatureStatus.textContent = error.message;
+            return;
+        }
+        // The rows were drawn again: give the keyboard back its place
+        list.querySelector(`[data-id="${CSS.escape(id)}"] [data-action="signature"]`)?.focus();
+    }
     function renderCollection() {
         const items = store.all().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         list.replaceChildren();
@@ -101,12 +122,24 @@
             remove.dataset.action = 'delete';
             remove.setAttribute('aria-label', `Delete ${item.title}`);
             remove.textContent = 'Delete';
-            actions.append(badge, edit, remove);
+            const signature = document.createElement('button');
+            signature.className = 'link-button';
+            signature.type = 'button';
+            signature.dataset.action = 'signature';
+            signature.setAttribute('aria-pressed', String(Boolean(item.signature)));
+            signature.setAttribute('aria-label', `${item.title}: signature on the home page`);
+            signature.textContent = item.signature ? '★ Signature' : '☆ Signature';
+            signature.hidden = item.status !== 'published';
+            actions.append(badge, signature, edit, remove);
             row.append(image, info, time, actions);
             list.append(row);
         });
         count.textContent = `${items.length} ${items.length === 1 ? 'creation' : 'creations'}`;
         empty.hidden = items.length > 0;
+        const chosen = chosenSignatures().length;
+        signatureStatus.textContent = !items.length ? '' : chosen
+            ? `Signatures on the home page: ${chosen} of ${store.maxSignatures} chosen.`
+            : 'The home page shows your newest creations as signatures. Press ☆ to choose them yourself, up to three.';
     }
     // Keeps the quick-pick chips and the publish sentence in step with the real fields
     function syncCategory() {
@@ -250,6 +283,8 @@
             date: date.value,
             status: publishStatus,
             photos,
+            // A creation that leaves the gallery also leaves the signatures
+            signature: Boolean(existing?.signature) && publishStatus === 'published',
             updatedAt: new Date().toISOString()
         };
         try {
@@ -269,6 +304,8 @@
         if (!button)
             return;
         const row = button.closest('[data-id]');
+        if (button.dataset.action === 'signature')
+            toggleSignature(row.dataset.id);
         if (button.dataset.action === 'edit')
             editCreation(row.dataset.id);
         if (button.dataset.action === 'delete') {

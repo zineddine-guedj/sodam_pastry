@@ -93,6 +93,11 @@ interface SodamAuthApi {
 }
 
 interface CreationsStoreApi {
+  readonly maxSignatures: number;
+  /** For the home page: the ones the owner chose, or the newest while none is chosen. */
+  signatures(): Creation[];
+  /** Published creations, newest first. */
+  published(): Creation[];
   all(): Creation[];
   upsert(creation: Creation): void;
   remove(id: string): void;

@@ -46,8 +46,8 @@ What is left before the public pages are complete. Tick a box by changing `[ ]` 
 
 ## 3. Finish the pages
 
-- [ ] "Skip to content" link for keyboard users
-- [ ] Let the owner choose the signature creations (they are the three newest)
+- [x] "Skip to content" link for keyboard users
+- [x] Let the owner choose the signature creations
 
 ## 4. Get found and shared
 
@@ -58,6 +58,8 @@ What is left before the public pages are complete. Tick a box by changing `[ ]` 
 
 ## 5. Test
 
+`npm test` already checks Chrome and Safari's engine, at computer and phone sizes. It does not replace real devices.
+
 On each device: send a reservation, track it, change the language, pause the animations.
 
 - [ ] Safari on a Mac
@@ -66,13 +68,13 @@ On each device: send a reservation, track it, change the language, pause the ani
 - [ ] With a screen reader (VoiceOver)
 - [ ] French and Arabic read by someone fluent
 - [ ] Privacy page checked against Algerian data protection law
-- [ ] Automatic tests of the reservation steps, kept in this project
+- [x] Automatic tests of the reservation steps, kept in this project: `npm test`
 
 ## Finished when
 
 - [ ] No placeholder is left on any page
 - [ ] The client has approved the texts, rules and photos
-- [ ] `npm run check:i18n` reports nothing missing
+- [ ] `npm run check:i18n` reports nothing missing, and `npm test` passes
 - [ ] Every test above passes
 
 **Do not open the site to customers yet at this point.** Without the backend, their orders do not reach you. The backend steps are in the [README](README.md#roadmap).

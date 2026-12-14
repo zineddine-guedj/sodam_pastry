@@ -180,6 +180,23 @@ dialog {
   border-bottom: var(--border-gold);
 }
 
+/* First stop of the keyboard: jumps over the menu */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-modal);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-gold);
+  border-radius: var(--radius-pill);
+}
+
+.skip-link:not(:focus) { opacity: 0; transform: translateY(-200%); pointer-events: none; }
+main:focus { outline: none; }
+
 /* A soft wash of colour at the top of every page */
 main {
   position: relative;

@@ -559,5 +559,6 @@
         'Inspiration photos ready: {count} of {max}': 'Photos d’inspiration prêtes : {count} sur {max}',
         'You can add up to {max} photos. Remove one to add another.': 'Vous pouvez ajouter jusqu’à {max} photos. Retirez-en une pour en ajouter une autre.',
         'Change my idea': 'Modifier mon idée',
+        'Skip to content': 'Aller au contenu',
     });
 })();

@@ -29,6 +29,8 @@
 </head>
 <body class="page-admin page-admin-creations">
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- ============ HEADER (owner studio) ============ -->
   <header class="site-header site-header--admin">
     <div class="container site-header__inner">
@@ -55,7 +57,7 @@
 
   <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="container admin">
 
       <!-- Studio tabs -->
@@ -179,6 +181,7 @@
           <p class="collection__count" id="collection-count" aria-live="polite">0 creations</p>
         </header>
 
+        <p class="field__help" id="signature-status" role="status"></p>
         <ul class="collection__list" id="collection-list" aria-live="polite"></ul>
         <p class="gallery__empty" id="collection-empty">No creations yet. Add your first one above.</p>
       </section>

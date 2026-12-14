@@ -8,9 +8,12 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
-    "check:i18n": "npm run build && node tools/check-translations.ts"
+    "check:i18n": "npm run build && node tools/check-translations.ts",
+    "serve": "node tools/serve.ts",
+    "test": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "typescript": "^7.0.2"
   }
 }
