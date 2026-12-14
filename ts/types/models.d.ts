@@ -1,0 +1,90 @@
+/* Data shapes shared by the whole site. */
+
+type CreationCategory = 'pavlova' | 'dome-cakes' | 'custom-cakes' | 'fruit-cakes' | 'seasonal';
+type CreationStatus = 'draft' | 'published';
+
+interface Creation {
+  id: string;
+  title: string;
+  description: string;
+  servings: string;
+  category: CreationCategory;
+  /** YYYY-MM-DD */
+  date: string;
+  status: CreationStatus;
+  /** Data URLs; the first one is the cover. */
+  photos: string[];
+  updatedAt: string;
+}
+
+type ReservationStatus = 'new' | 'confirmed' | 'completed' | 'cancelled';
+type Fulfilment = 'delivery' | 'pickup';
+
+/** Filled in step by step by the reserve-*.html pages, so every field can be missing. */
+interface ReservationDraftData {
+  // Step 1: pastry
+  pastry?: string;
+  pastryName?: string;
+  pastryPhoto?: string;
+  creationId?: string;
+  size?: string;
+  servings?: string;
+  quantity?: number;
+  // Step 2: details
+  /** YYYY-MM-DD */
+  date?: string;
+  dateLabel?: string;
+  /** For example "14:00-16:00" */
+  time?: string;
+  fulfilment?: Fulfilment;
+  message?: string;
+  allergies?: string;
+  /** Data URLs */
+  inspiration?: string[];
+  // Step 3: contact
+  name?: string;
+  phone?: string;
+  email?: string;
+  street?: string;
+  area?: string;
+  city?: string;
+
+  updatedAt?: string;
+}
+
+interface Reservation extends ReservationDraftData {
+  id: string;
+  status: ReservationStatus;
+  /** Missing on the demo rows. */
+  createdAt?: string;
+}
+
+interface ReservationSummary {
+  pastry: string;
+  size: string;
+  date: string;
+  time: string;
+  fulfilment: string;
+  address: string;
+}
+
+interface ContactMessageInput {
+  name: string;
+  email: string;
+  message: string;
+}
+
+interface ContactMessage extends ContactMessageInput {
+  id: string;
+  createdAt: string;
+}
+
+interface SiteConfig {
+  businessName: string;
+  phone: string;
+  whatsappNumber: string;
+  email: string;
+  address: string;
+  hours: string[];
+  noticeHours: number;
+}

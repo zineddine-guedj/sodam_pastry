@@ -4,7 +4,7 @@
 
 A responsive front-end website for Sodam Pastry, a home-based pastry kitchen in Algiers, Algeria. The visual style uses warm neutrals, polaroid-style product photos, gingham details, and handwritten accents inspired by Korean cafés.
 
-Built with plain HTML, CSS, and JavaScript. There is no build step or production backend yet.
+Built with plain HTML, CSS, and TypeScript. The TypeScript in `ts/` compiles to the `js/` files the pages load. There is no production backend yet.
 
 ## Pages
 
@@ -32,6 +32,18 @@ Built with plain HTML, CSS, and JavaScript. There is no build step or production
 
 This project is front-end only, so MySQL is not required. You can also use VS Code Live Server instead. Serve the project through a local web server rather than opening the HTML files with `file://`.
 
+## Edit the TypeScript
+
+Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
+
+| Command | Use |
+|---|---|
+| `npm run build` | Type-check and compile `ts/` into `js/` |
+| `npm run watch` | Recompile on every save |
+| `npm run typecheck` | Type-check only |
+
+Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committed so the site can be served without a build, so run `npm run build` before committing.
+
 ## Project structure
 
 ```text
@@ -47,13 +59,17 @@ This project is front-end only, so MySQL is not required. You can also use VS Co
 │   ├── components/                   # shared component styles
 │   ├── pages/                        # page-specific styles
 │   └── responsive.css                # responsive adjustments
-├── js/
+├── js/                               # compiled output, do not edit
+├── ts/
 │   ├── components/                   # shared UI components
 │   ├── pages/                        # page behavior
 │   ├── services/                     # data, auth, and config services
 │   ├── templates/                    # rendered UI templates
+│   ├── types/                        # shared data and window.* types
 │   └── utils/                        # storage, validation, formatting
-└── data/                             # optional JSON configuration/data
+├── data/                             # optional JSON configuration/data
+├── package.json                      # build scripts
+└── tsconfig.json                     # TypeScript settings
 ```
 
 ## Design system

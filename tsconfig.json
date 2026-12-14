@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "rootDir": "ts",
+    "outDir": "js",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+
+    // The pages load classic <script> files that share window.* objects,
+    // so each file is a script, not an ES module.
+    "module": "ESNext",
+    "moduleDetection": "legacy",
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true,
+    "noEmitOnError": true,
+    "newLine": "lf"
+  },
+  "include": ["ts"]
+}

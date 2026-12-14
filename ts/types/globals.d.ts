@@ -1,0 +1,164 @@
+/* The window.* objects the scripts use to talk to each other. */
+
+interface SodamConstantsApi {
+  readonly storagePrefix: string;
+  readonly events: { readonly dataChanged: 'sodam:data-changed' };
+  readonly keys: Readonly<Record<
+    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config',
+    string
+  >>;
+  readonly categories: Readonly<Record<CreationCategory, string>>;
+  readonly reservationStatuses: readonly ReservationStatus[];
+}
+
+interface SodamDOMApi {
+  one<T extends Element = HTMLElement>(selector: string, root?: ParentNode): T | null;
+  all<T extends Element = HTMLElement>(selector: string, root?: ParentNode): T[];
+  element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: unknown): HTMLElementTagNameMap[K];
+  setText(target: string | HTMLElement | null, value: unknown, fallback?: string): HTMLElement | null;
+  /** With a selector the handler also receives the matched element. Returns a function that removes the listener. */
+  on(target: string | Element | null, event: string, selector: string, handler: (event: Event, match: Element) => void): () => void;
+  on(target: string | Element | null, event: string, selector: null | undefined, handler: (event: Event) => void): () => void;
+}
+
+interface SodamStorageApi {
+  read<T>(key: string, fallback: T): T;
+  write<T>(key: string, value: T): T;
+  remove(key: string): void;
+  available(): boolean;
+}
+
+interface SodamFormatApi {
+  date(value: string | Date | null | undefined, options?: Intl.DateTimeFormatOptions): string;
+  timeRange(value: string | null | undefined): string;
+  capitalize(value: string | null | undefined): string;
+  digits(value: string | null | undefined): string;
+  firstName(value: string | null | undefined): string;
+  reference(): string;
+}
+
+type TextField = HTMLInputElement | HTMLTextAreaElement;
+
+interface SodamValidatorApi {
+  email(value: string | null | undefined): boolean;
+  phone(value: string | null | undefined): boolean;
+  required(value: string | null | undefined): boolean;
+  length(value: string | null | undefined, min?: number, max?: number): boolean;
+  /** Shows or clears the message under a field. Returns true when there is no error. */
+  message(input: TextField, errorText?: string, successText?: string): boolean;
+}
+
+interface SodamWhatsAppApi {
+  normalize(value: string | null | undefined): string;
+  link(number: string, text?: string): string;
+  messageLink(text?: string): string;
+}
+
+interface ImageReadOptions {
+  maxBytes?: number;
+  maxDimension?: number;
+  quality?: number;
+}
+
+interface SodamImagesApi {
+  /** Resizes a JPG or PNG and returns it as a JPEG data URL. */
+  read(file: File, options?: ImageReadOptions): Promise<string>;
+}
+
+interface SodamConfigApi {
+  readonly defaults: Readonly<SiteConfig>;
+  load(url?: string): Promise<SiteConfig>;
+  get(): SiteConfig;
+  get<K extends keyof SiteConfig>(key: K): SiteConfig[K];
+  set(values: Partial<SiteConfig>): SiteConfig;
+}
+
+interface SodamAuthApi {
+  isAuthenticated(): boolean;
+  signIn(email: string, password: string): boolean;
+  signOut(): void;
+  requireLogin(loginPath?: string): boolean;
+  readonly key: string;
+}
+
+interface CreationsStoreApi {
+  all(): Creation[];
+  upsert(creation: Creation): void;
+  remove(id: string): void;
+  find(id: string | null | undefined): Creation | null;
+  slugify(value: string): string;
+  readonly key: string;
+}
+
+interface ReservationsStoreApi {
+  all(): Reservation[];
+  create(record: ReservationDraftData): Reservation;
+  update(id: string | null, changes: Partial<Reservation>): Reservation | null;
+  find(id: string | null | undefined): Reservation | null;
+  saveAll(items: Reservation[]): Reservation[];
+  readonly key: string;
+}
+
+interface MessagesStoreApi {
+  all(): ContactMessage[];
+  create(message: ContactMessageInput): ContactMessage;
+  remove(id: string): void;
+  readonly key: string;
+}
+
+interface ReservationDraftApi {
+  get(): ReservationDraftData;
+  update(values: ReservationDraftData): ReservationDraftData;
+  clear(): void;
+  readonly key: string;
+}
+
+interface CreationTemplateApi {
+  galleryCard(item: Creation): HTMLLIElement;
+  polaroid(item: Creation): HTMLLIElement;
+  signatureCard(item: Creation): HTMLLIElement;
+}
+
+interface ReservationTemplatesApi {
+  summary(draft?: ReservationDraftData): ReservationSummary;
+  setText(id: string, value?: string | null, fallback?: string): void;
+}
+
+interface CarouselOptions {
+  track: HTMLElement | null;
+  thumbs?: HTMLElement | null;
+  dots?: HTMLElement | null;
+  previous?: HTMLButtonElement | null;
+  next?: HTMLButtonElement | null;
+}
+
+interface SodamCarouselApi {
+  init(options: CarouselOptions): { show(index: number, smooth?: boolean): void };
+}
+
+interface Window {
+  // Loaded on every page
+  SodamConstants: SodamConstantsApi;
+  SodamDOM: SodamDOMApi;
+  SodamStorage: SodamStorageApi;
+  SodamFormat: SodamFormatApi;
+  SodamValidator: SodamValidatorApi;
+  SodamWhatsApp: SodamWhatsAppApi;
+  SodamImages: SodamImagesApi;
+  SodamConfig: SodamConfigApi;
+
+  // Loaded only on the pages that need them
+  SodamAuth?: SodamAuthApi;
+  SodamCarousel?: SodamCarouselApi;
+  CreationsStore?: CreationsStoreApi;
+  ReservationsStore?: ReservationsStoreApi;
+  MessagesStore?: MessagesStoreApi;
+  ReservationDraft?: ReservationDraftApi;
+  CreationTemplate?: CreationTemplateApi;
+  ReservationTemplates?: ReservationTemplatesApi;
+}
+
+interface DocumentEventMap {
+  /** key is null when everything may have changed. */
+  'sodam:data-changed': CustomEvent<{ key: string | null }>;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "sodam-pastry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end website for Sodam Pastry",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

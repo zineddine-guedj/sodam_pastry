@@ -1,0 +1,2 @@
+# js/ is compiled from ts/ (npm run build)
+js/** linguist-generated
