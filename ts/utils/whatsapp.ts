@@ -1,5 +1,11 @@
 (function () {
-  function normalize(value: string | null | undefined) { return String(value || '').replace(/\D/g, ''); }
+  function normalize(value: string | null | undefined) {
+    const digits = String(value || '').replace(/\D/g, '').replace(/^00/, '');
+    // wa.me needs the country code: 0555… and +213 (0)555… both become 213555…
+    if (/^2130\d{8,9}$/.test(digits)) return `213${digits.slice(4)}`;
+    if (/^0\d{8,9}$/.test(digits)) return `213${digits.slice(1)}`;
+    return digits;
+  }
   function link(number: string, text = '') {
     const recipient = normalize(number);
     return `https://wa.me/${recipient}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

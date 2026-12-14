@@ -37,7 +37,7 @@ interface SodamFormatApi {
   reference(): string;
 }
 
-type TextField = HTMLInputElement | HTMLTextAreaElement;
+type TextField = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 interface SodamValidatorApi {
   email(value: string | null | undefined): boolean;
@@ -49,6 +49,7 @@ interface SodamValidatorApi {
 }
 
 interface SodamWhatsAppApi {
+  /** Digits only, with the country code. Local Algerian numbers (0555…) become 213555… */
   normalize(value: string | null | undefined): string;
   link(number: string, text?: string): string;
   messageLink(text?: string): string;
@@ -106,10 +107,15 @@ interface MessagesStoreApi {
   readonly key: string;
 }
 
+type ReservationStepPage = 'reserve-pastry.html' | 'reserve-details.html' | 'reserve-contact.html';
+
 interface ReservationDraftApi {
   get(): ReservationDraftData;
   update(values: ReservationDraftData): ReservationDraftData;
   clear(): void;
+  earliestStart(): Date;
+  hasValidDate(draft: ReservationDraftData): boolean;
+  firstIncompletePage(draft: ReservationDraftData): ReservationStepPage | null;
   readonly key: string;
 }
 

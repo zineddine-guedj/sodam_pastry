@@ -176,15 +176,6 @@
   text-wrap: balance;
 }
 
-.detail__text {
-  margin-top: var(--space-6);
-}
-
-.detail__text p {
-  font-size: 1rem;
-  line-height: 1.75;
-}
-
 /* Created / To share */
 .detail__meta {
   display: grid;

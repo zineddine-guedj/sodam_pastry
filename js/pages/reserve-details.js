@@ -13,7 +13,7 @@
     const calendarBody = document.getElementById('cal-body');
     const selectedDate = document.getElementById('selected-date');
     const dateValue = document.getElementById('date-value');
-    const minBookingAt = new Date(Date.now() + 48 * 60 * 60 * 1000);
+    const minBookingAt = draftStore.earliestStart();
     const minDate = new Date(minBookingAt.getFullYear(), minBookingAt.getMonth(), minBookingAt.getDate());
     let month = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
     let chosen = draft.date ? new Date(`${draft.date}T12:00:00`) : null;
@@ -91,6 +91,9 @@
         paintChosen();
         renderCalendar();
     });
+    if (draft.date && !draftStore.hasValidDate(draft)) {
+        document.querySelector('.calendar__note').textContent = 'Your earlier date is now too soon. Please choose a new date or time, at least 48 hours from now.';
+    }
     if (chosen)
         paintChosen();
     else {

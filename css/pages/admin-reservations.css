@@ -239,6 +239,24 @@
   overflow-wrap: anywhere;
 }
 
+.closer-look__photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.closer-look__photos:empty {
+  display: none;
+}
+
+.closer-look__photos img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
 .closer-look .notice {
   margin-block: var(--space-6);
 }

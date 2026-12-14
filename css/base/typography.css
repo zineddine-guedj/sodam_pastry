@@ -111,8 +111,7 @@ h2.section-heading__title { font-size: var(--fs-h2);      line-height: var(--lh-
 
 /* Paragraphs that follow each other inside a text block */
 .prose p + p,
-.about__text p + p,
-.detail__text p + p {
+.about__text p + p {
   margin-top: var(--space-5);
 }
 

@@ -91,21 +91,63 @@ Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings, M
 
 ## Data and prototype limitations
 
-The admin interface and reservation flow currently use browser `localStorage`. Creation and reservation data stay in the current browser profile; they are not shared with the business or with customers on other devices. Uploaded photos are resized in the browser before being stored.
+There is no backend. Everything is stored in the visitor's own browser, so:
 
-The admin login is a demo gate, not real authentication: any valid email and non-empty password can pass. Do not use it to protect real customer or business data. A production site needs server-side authentication and shared database/file storage.
+- **Creations** published in the admin are visible only in that same browser. Every other visitor sees an empty gallery and a home page without its hero photo.
+- **Reservations** and **contact messages** never reach the business. Contact messages have no admin page either.
+- **Photos** are resized and stored as text in `localStorage`, which typically holds about 5 MB per site.
+- **The admin login is a demo.** Any valid email and any non-empty password are accepted. Do not use it to protect real data.
+- **Demo reservations** are added automatically when the admin reservations list is empty.
 
-The configuration service can load `data/config.json` if one is added, then falls back to built-in defaults and browser storage. No `data/config.json` is currently included, so the default contact details are placeholders.
+| Data | Storage key |
+|---|---|
+| Creations | `sodam:creations` |
+| Reservations | `sodam:reservations` |
+| Reservation in progress | `sodam:reservation-draft` |
+| Contact messages | `sodam:messages` |
+| Business settings | `sodam:config` |
+| Admin session, last reservation | `sodam:admin-session`, `sodam:last-reservation` (`sessionStorage`) |
 
-## Before client handoff / launch
+### Business settings
 
-- [ ] Replace the default phone, WhatsApp number, email, address, and hours with client-approved details.
-- [ ] Add the missing photos referenced by the pages: `dome-cake.jpg`, `fruit-cake-2.jpg`, and `fruit-cake-3.jpg` under `assets/images/`.
-- [ ] Confirm the reservation confirmation wording and how the business will receive each request.
-- [ ] Review all pages at mobile, tablet, and desktop widths, including keyboard navigation and form error states.
-- [ ] Confirm whether the client wants French and Arabic. Arabic requires right-to-left layout support.
-- [ ] Add server-side authentication, database storage, and image storage before using the admin interface in production.
-- [ ] Optionally self-host the Google Fonts in `assets/fonts/` if offline font loading is required.
+Defaults are in `ts/services/config-service.ts`. Saved browser settings override them, and an optional `data/config.json` overrides both. That file does not exist yet. Example:
+
+```json
+{
+  "phone": "+213 555 000 000",
+  "whatsappNumber": "213555000000",
+  "email": "hello@sodam.example",
+  "hours": ["Sunday–Thursday · 10:00–18:00"]
+}
+```
+
+Only the contact and thank-you pages read these values. Without `whatsappNumber`, the thank-you WhatsApp button opens with no recipient. `address` and `noticeHours` are not used yet: the 48-hour notice is fixed in `ts/utils/reservation-draft.ts` and in the page text.
+
+## Roadmap
+
+### Required before launch
+
+- [ ] Backend: shared database, image storage, and real admin authentication.
+- [ ] Notify the owner of each reservation and contact message, and add an admin inbox for messages.
+- [ ] Replace the placeholder phone, WhatsApp number, email and hours, and remove the visible "Placeholder — replace." text.
+- [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
+- [ ] Add the photos missing from `assets/images/`: `dome-cake.jpg`, `fruit-cake-2.jpg`, `fruit-cake-3.jpg`.
+- [ ] Add a privacy page: the forms collect names, phone numbers, addresses and allergies.
+- [ ] Confirm the wording of the confirmation page with the client.
+
+### Front-end improvements
+
+- [ ] French and Arabic versions, if the client wants them. Arabic needs right-to-left layout.
+- [ ] Sharing and search: Open Graph image and tags, canonical URLs, `sitemap.xml`, `robots.txt`, local business structured data.
+- [ ] A 404 page and a message for visitors without JavaScript.
+- [ ] A "skip to content" link, and a check with a screen reader and keyboard only.
+- [ ] Smaller photos: the five JPGs are 1600×1200 and 545–731 KB each. Use WebP or AVIF in several sizes.
+- [ ] PNG favicon and Apple touch icon.
+- [ ] Prices or "from" prices, FAQ, delivery areas and customer reviews, once the client supplies them.
+- [ ] Let the owner choose the signature creations. They are currently just the three newest.
+- [ ] Size options per pastry. A dessert box currently has the same sizes as a cake.
+- [ ] Automated tests for the reservation flow, plus a type-check on every push.
+- [ ] Optionally self-host the Google Fonts in `assets/fonts/`.
 
 ## Credits
 

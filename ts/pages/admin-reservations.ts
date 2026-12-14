@@ -51,6 +51,7 @@
     set('look-name', record.name);
     set('look-first-name', (record.name || '').split(' ')[0]);
     set('look-phone', record.phone);
+    set('look-email', record.email || 'No email given');
     set('look-where', `${(record.fulfilment || 'delivery') === 'pickup' ? 'Pickup' : 'Delivery'} · ${record.street || 'Address to confirm'}`);
     set('look-area', [record.area, record.city].filter(Boolean).join(', '));
     set('look-when', `${fmtDate(record.date)} · ${(record.time || '').replace('-', '–')}`);
@@ -59,6 +60,19 @@
     set('look-message', record.message ? `Message: “${record.message}”` : 'No cake message.');
     set('look-allergies', record.allergies || 'No allergies or special requests.');
     set('look-photo', `Inspiration photos: ${record.inspiration?.length || 0}`);
+    document.getElementById('look-photos')!.replaceChildren(...(record.inspiration || []).map((src, index) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = src;
+      link.download = `${record.id}-inspiration-${index + 1}.jpg`;
+      link.setAttribute('aria-label', `Download inspiration photo ${index + 1}`);
+      const image = document.createElement('img');
+      image.src = src;
+      image.alt = `Inspiration photo ${index + 1}`;
+      link.append(image);
+      item.append(link);
+      return item;
+    }));
     const badge = document.getElementById('look-status')!;
     badge.textContent = labels[record.status] || 'New';
     badge.className = `chip chip--status chip--${record.status}`;

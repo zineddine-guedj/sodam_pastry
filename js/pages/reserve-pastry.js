@@ -46,7 +46,8 @@
     }
     const creationId = params.get('creation');
     const linkedId = creationId || saved.creationId;
-    const linked = linkedId ? window.CreationsStore?.find(linkedId) : null;
+    const linkedCreation = linkedId ? window.CreationsStore?.find(linkedId) : null;
+    const linked = linkedCreation?.status === 'published' ? linkedCreation : null;
     const published = window.CreationsStore?.all().filter(item => item.status === 'published') || [];
     published.forEach(item => {
         if (![...options.querySelectorAll('[name="pastry"]')].some(radio => radio.value === item.id))
@@ -59,8 +60,12 @@
         match.checked = true;
     if (notice) {
         notice.hidden = !creationId && !params.has('pastry') && !saved.creationId;
-        if (linked && noticeText)
-            noticeText.textContent = `${linked.title} is preselected. Keep it or choose another creation below.`;
+        if (noticeText) {
+            const unavailable = linkedId && !linked && !params.has('pastry');
+            noticeText.textContent = unavailable
+                ? 'That creation isn’t available right now. Please choose another one below.'
+                : `${match?.dataset.name || 'Your favourite'} is preselected. Keep it or choose another creation below.`;
+        }
     }
     function updateSelection() {
         const selected = radios.find(radio => radio.checked);

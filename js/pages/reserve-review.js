@@ -5,6 +5,11 @@
         return;
     const draftStore = window.ReservationDraft;
     const draft = draftStore?.get() || {};
+    const incomplete = draftStore?.firstIncompletePage(draft);
+    if (incomplete) {
+        location.replace(incomplete);
+        return;
+    }
     const summary = window.ReservationTemplates?.summary(draft) || {};
     const set = window.ReservationTemplates?.setText || ((id, value) => { const node = document.getElementById(id); if (node)
         node.textContent = value || 'Not provided'; });
@@ -26,11 +31,10 @@
     form.prepend(problem);
     form.addEventListener('submit', event => {
         event.preventDefault();
-        const missingPastry = !draft.pastry || !draft.pastryName;
-        const missingDetails = !draft.date || !draft.time || !draft.fulfilment;
-        const missingContact = !draft.name || !draft.phone || (draft.fulfilment === 'delivery' && (!draft.street || !draft.area || !draft.city));
-        if (missingPastry || missingDetails || missingContact) {
-            location.href = missingPastry ? 'reserve-pastry.html' : missingDetails ? 'reserve-details.html' : 'reserve-contact.html';
+        // Checked again here: the page may have stayed open past the notice period.
+        const page = draftStore?.firstIncompletePage(draft);
+        if (page) {
+            location.href = page;
             return;
         }
         try {

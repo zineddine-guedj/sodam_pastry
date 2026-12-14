@@ -104,12 +104,41 @@
     empty.hidden = items.length > 0;
   }
 
+  // Keeps the quick-pick chips and the publish sentence in step with the real fields
+  function syncCategory() {
+    document.querySelectorAll<HTMLElement>('[data-category]').forEach(chip => {
+      const selected = chip.dataset.category === category.value;
+      chip.classList.toggle('is-active', selected);
+      chip.setAttribute('aria-pressed', String(selected));
+    });
+  }
+  function syncPublish() {
+    const text = $('#publish-text');
+    text.textContent = publish.checked ? text.dataset.on! : text.dataset.off!;
+  }
+
+  const requiredFields: TextField[] = [title, description, category, date];
+  const messageOf = (input: TextField) => $(`#${input.id}-message`);
+  function validate(input: TextField) {
+    const error = window.SodamValidator.required(input.value) ? '' : messageOf(input).dataset.empty;
+    return window.SodamValidator.message(input, error);
+  }
+  function clearMessages() {
+    requiredFields.forEach(input => {
+      input.closest('.field')?.classList.remove('is-invalid', 'is-valid');
+      messageOf(input).hidden = true;
+    });
+  }
+
   function resetForm() {
     resetting = true;
     form.reset();
     resetting = false;
     idField.value = '';
     publish.checked = true;
+    syncCategory();
+    syncPublish();
+    clearMessages();
     photos = [];
     renderPhotos();
     formTitle.textContent = 'Add a new creation';
@@ -127,6 +156,9 @@
     category.value = item.category || '';
     date.value = item.date || '';
     publish.checked = item.status === 'published';
+    syncCategory();
+    syncPublish();
+    clearMessages();
     photos = [...(item.photos || [])];
     renderPhotos();
     formTitle.textContent = 'Edit creation';
@@ -137,22 +169,38 @@
   }
 
 
-
-  photosInput.addEventListener('change', async () => {
+  async function addPhotos(files: File[]) {
+    if (photosInput.disabled || !files.length) return;
     status.hidden = true;
     photosInput.disabled = true;
     photosInput.setAttribute('aria-busy', 'true');
     photoStatus.textContent = 'Preparing photos…';
     try {
-      for (const file of photosInput.files!) photos.push(await window.SodamImages.read(file));
+      for (const file of files) photos.push(await window.SodamImages.read(file));
       renderPhotos();
     } catch (error) {
+      renderPhotos(); // keep the ones that worked
       photoStatus.textContent = (error as Error).message || 'Could not prepare the selected photo.';
     } finally {
       photosInput.disabled = false;
       photosInput.removeAttribute('aria-busy');
       photosInput.value = '';
     }
+  }
+  photosInput.addEventListener('change', () => addPhotos([...photosInput.files!]));
+
+  const dropzone = $('.dropzone');
+  dropzone.addEventListener('dragover', event => {
+    event.preventDefault();
+    dropzone.classList.add('is-dragover');
+  });
+  dropzone.addEventListener('dragleave', event => {
+    if (!dropzone.contains(event.relatedTarget as Node | null)) dropzone.classList.remove('is-dragover');
+  });
+  dropzone.addEventListener('drop', event => {
+    event.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    addPhotos([...(event.dataTransfer?.files || [])]);
   });
 
   previews.addEventListener('click', event => {
@@ -164,22 +212,14 @@
 
   document.querySelectorAll<HTMLElement>('[data-category]').forEach(button => button.addEventListener('click', () => {
     category.value = button.dataset.category!;
-    document.querySelectorAll<HTMLElement>('[data-category]').forEach(chip => {
-      const selected = chip === button;
-      chip.classList.toggle('is-active', selected);
-      chip.setAttribute('aria-pressed', String(selected));
-    });
+    syncCategory();
+    if (!messageOf(category).hidden) validate(category);
   }));
-  category.addEventListener('change', () => {
-    document.querySelectorAll<HTMLElement>('[data-category]').forEach(chip => {
-      const selected = chip.dataset.category === category.value;
-      chip.classList.toggle('is-active', selected);
-      chip.setAttribute('aria-pressed', String(selected));
-    });
-  });
-  publish.addEventListener('change', () => {
-    $('#publish-text').textContent = publish.checked ? $('#publish-text').dataset.on! : $('#publish-text').dataset.off!;
-  });
+  category.addEventListener('change', syncCategory);
+  publish.addEventListener('change', syncPublish);
+  requiredFields.forEach(input => input.addEventListener('input', () => {
+    if (!messageOf(input).hidden) validate(input);
+  }));
 
   form.addEventListener('reset', () => {
     if (!resetting) setTimeout(resetForm);
@@ -187,7 +227,8 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     status.hidden = true;
-    if (!form.reportValidity()) return;
+    const invalid = requiredFields.filter(input => !validate(input));
+    if (invalid.length) { invalid[0].focus(); return; }
     const submitter = event.submitter as HTMLButtonElement | null;
     const publishStatus = submitter?.value === 'draft' || !publish.checked ? 'draft' : 'published';
     const existing = idField.value ? store.find(idField.value) : null;

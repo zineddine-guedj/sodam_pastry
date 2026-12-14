@@ -7,10 +7,18 @@
         return;
     if (!item || item.status !== 'published') {
         article.replaceChildren();
+        document.title = 'Creation not found · Sodam Pastry';
+        const heading = document.createElement('h1');
+        heading.id = 'creation-title';
+        heading.className = 'detail__title';
+        heading.textContent = 'This creation has left the gallery';
         const message = document.createElement('p');
         message.className = 'gallery__empty';
-        message.textContent = 'This creation is no longer available. Please browse the current collection.';
-        article.append(message);
+        message.textContent = 'It is no longer available. Please browse the current collection.';
+        const info = document.createElement('div');
+        info.className = 'detail__info';
+        info.append(heading, message);
+        article.append(info);
         return;
     }
     const labels = window.SodamConstants?.categories || {};
@@ -19,11 +27,6 @@
     document.title = `${item.title} · Sodam Pastry`;
     document.getElementById('creation-category').textContent = `${labels[item.category] || item.category} · Made to order`;
     document.getElementById('creation-tagline').textContent = item.description;
-    const description = document.getElementById('creation-description');
-    description.replaceChildren();
-    const paragraph = document.createElement('p');
-    paragraph.textContent = item.description;
-    description.append(paragraph);
     const date = document.getElementById('creation-date');
     if (item.date) {
         date.dateTime = item.date;
