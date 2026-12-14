@@ -2,7 +2,7 @@
   const form = document.getElementById('message-form') as HTMLFormElement | null;
   if (!form) return;
   const status = document.getElementById('form-status')!;
-  const fields = [document.getElementById('msg-name'), document.getElementById('msg-email'), document.getElementById('msg-text')] as TextField[];
+  const fields = [document.getElementById('msg-name'), document.getElementById('msg-email'), document.getElementById('msg-text')] as [TextField, TextField, TextField];
   const validator = window.SodamValidator;
 
   function validate(input: TextField) {
@@ -20,7 +20,8 @@
     status.hidden = true;
     if (!fields.map(validate).every(Boolean)) { form.querySelector<HTMLElement>('.is-invalid input, .is-invalid textarea')?.focus(); return; }
     try {
-      window.MessagesStore!.create({ name: fields[0].value.trim(), email: fields[1].value.trim(), message: fields[2].value.trim() });
+      const [name, email, message] = fields;
+      window.MessagesStore!.create({ name: name.value.trim(), email: email.value.trim(), message: message.value.trim() });
       form.reset();
       status.textContent = 'Thank you for your note. It has been saved in this browser.';
     } catch (error) {

@@ -48,7 +48,7 @@
     const formError = document.getElementById('form-error')!;
     formError.hidden = invalid.length === 0;
     if (invalid.length) {
-      formError.textContent = invalid.length === 1 && invalid[0].id === 'email'
+      formError.textContent = invalid.length === 1 && invalid[0]?.id === 'email'
         ? 'One little thing to fix: complete or remove the email above before continuing.'
         : 'Please check the highlighted fields above before continuing.';
       form.querySelector<HTMLElement>('.is-invalid .field__input')?.focus();

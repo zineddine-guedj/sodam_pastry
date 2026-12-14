@@ -35,7 +35,7 @@
     let last = 0;
     const petals: Petal[] = Array.from({ length: Number(canvas.dataset.petals) || 16 }, (_, i) => ({
       x: Math.random(), y: Math.random(), size: 4 + Math.random() * 6, speed: 0.03 + Math.random() * 0.04,
-      sway: 12 + Math.random() * 26, phase: Math.random() * Math.PI * 2, spin: 0.4 + Math.random() * 0.8, color: colors[i % colors.length]
+      sway: 12 + Math.random() * 26, phase: Math.random() * Math.PI * 2, spin: 0.4 + Math.random() * 0.8, color: colors[i % colors.length] ?? ''
     }));
     const resize = () => {
       const ratio = Math.min(2, window.devicePixelRatio || 1);
@@ -73,7 +73,7 @@
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(draw); }
+      if (entry?.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(draw); }
     }).observe(canvas);
   }
   document.querySelectorAll<HTMLCanvasElement>('.petals').forEach(startPetals);

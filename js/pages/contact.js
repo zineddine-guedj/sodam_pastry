@@ -25,7 +25,8 @@
             return;
         }
         try {
-            window.MessagesStore.create({ name: fields[0].value.trim(), email: fields[1].value.trim(), message: fields[2].value.trim() });
+            const [name, email, message] = fields;
+            window.MessagesStore.create({ name: name.value.trim(), email: email.value.trim(), message: message.value.trim() });
             form.reset();
             status.textContent = 'Thank you for your note. It has been saved in this browser.';
         }

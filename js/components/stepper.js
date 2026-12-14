@@ -5,9 +5,9 @@
         'page-reserve-contact': 3, 'page-reserve-review': 4
     };
     const pageClass = [...document.body.classList].find(name => stepByPage[name]);
-    if (!pageClass)
+    const current = pageClass && stepByPage[pageClass];
+    if (!current)
         return;
-    const current = stepByPage[pageClass];
     document.querySelectorAll('.stepper__step').forEach((step, index) => {
         const number = index + 1;
         step.classList.toggle('is-current', number === current);

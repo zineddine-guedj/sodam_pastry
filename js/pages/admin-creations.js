@@ -233,9 +233,9 @@
     form.addEventListener('submit', event => {
         event.preventDefault();
         status.hidden = true;
-        const invalid = requiredFields.filter(input => !validate(input));
-        if (invalid.length) {
-            invalid[0].focus();
+        const [firstInvalid] = requiredFields.filter(input => !validate(input));
+        if (firstInvalid) {
+            firstInvalid.focus();
             return;
         }
         const submitter = event.submitter;

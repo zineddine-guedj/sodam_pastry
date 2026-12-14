@@ -31,11 +31,13 @@
     function update(id, changes) {
         const items = all();
         const index = items.findIndex(item => item.id === id);
-        if (index < 0)
+        const existing = items[index];
+        if (!existing)
             return null;
-        items[index] = { ...items[index], ...changes, updatedAt: new Date().toISOString() };
+        const updated = { ...existing, ...changes, updatedAt: new Date().toISOString() };
+        items[index] = updated;
         save(items);
-        return items[index];
+        return updated;
     }
     function find(id) { return all().find(item => item.id === id) || null; }
     // Only sees reservations made in this browser. The backend has to answer this for all customers.
