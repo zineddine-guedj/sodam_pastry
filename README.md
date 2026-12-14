@@ -89,11 +89,25 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 
 Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings, Montserrat for labels and navigation, Inter for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
 
+## Home page motion
+
+The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. There is no animation library.
+
+| Part | Where |
+|---|---|
+| Pastry drawings and cake | Inline SVG in `index.html`, coloured only with the design tokens |
+| Styles and entrance animations | `css/pages/home.css` |
+| Scroll, petals, and mouse movement | `ts/pages/home-motion.ts` |
+
+- Each cake `.piece` moves between its `data-from` and `data-to` (0 is the start of the section, 1 the end).
+- Add `data-reveal` to an element, or `data-reveal-group` to a list, to make it appear on scroll.
+- With reduced motion or without JavaScript, the page shows the finished cake and all the text. Keep it that way when adding effects.
+
 ## Data and prototype limitations
 
 There is no backend. Everything is stored in the visitor's own browser, so:
 
-- **Creations** published in the admin are visible only in that same browser. Every other visitor sees an empty gallery and a home page without its hero photo.
+- **Creations** published in the admin are visible only in that same browser. Every other visitor sees an empty gallery and no creations on the home page.
 - **Reservations** and **contact messages** never reach the business. Contact messages have no admin page either.
 - **Photos** are resized and stored as text in `localStorage`, which typically holds about 5 MB per site.
 - **The admin login is a demo.** Any valid email and any non-empty password are accepted. Do not use it to protect real data.

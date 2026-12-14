@@ -2,7 +2,7 @@
    Sodam Pastry · cards (css/components/cards.css)
    Needs css/base/variables.css
    Contains: .card-grid, .pastry-card, .gallery-card, .polaroid,
-   .stamp, .notice, .empty-state
+   .notice, .empty-state
    Mobile-first: 1 column by default, more columns from 768px / 1024px.
    ========================================================= */
 
@@ -182,21 +182,6 @@
   text-align: center;
 }
 
-/* Hero photo: bigger frame, caption with room for the stamp */
-.polaroid--hero {
-  --polaroid-tilt: -2.5deg;
-  padding: var(--space-4) var(--space-4) var(--space-2);
-}
-
-.polaroid--hero img {
-  aspect-ratio: 4 / 3;
-}
-
-.polaroid--hero .polaroid__caption {
-  padding: var(--space-4) var(--space-12) var(--space-3) var(--space-2);
-  text-align: left;
-}
-
 /* About photo */
 .polaroid--about {
   --polaroid-tilt: -1deg;
@@ -233,37 +218,6 @@ a.polaroid:hover,
 a.polaroid:focus-visible {
   transform: rotate(0deg) translateY(-3px);
   box-shadow: var(--shadow-soft);
-}
-
-
-/* ---------- Stamp ("소담" badge on the hero photo) ---------- */
-.stamp {
-  position: absolute;
-  right: calc(var(--space-2) * -1);
-  bottom: calc(var(--space-2) * -1);
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 2px;
-  width: 4rem;
-  height: 4rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-rosewood);
-  border-radius: 50%;
-  color: var(--color-text-accent);
-  transform: rotate(4deg);
-}
-
-.stamp__ko {
-  font-family: var(--font-korean);
-  font-size: 1.125rem;
-  line-height: 1;
-  color: var(--color-text-accent);
-}
-
-.stamp img {
-  width: 14px;
-  height: 14px;
 }
 
 
@@ -332,15 +286,6 @@ a.polaroid:focus-visible {
 
   .card-grid--4 {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .polaroid--hero {
-    padding: var(--space-5) var(--space-5) var(--space-3);
-  }
-
-  .stamp {
-    width: 4.5rem;
-    height: 4.5rem;
   }
 }
 

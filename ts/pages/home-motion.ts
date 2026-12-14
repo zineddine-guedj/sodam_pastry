@@ -1,0 +1,156 @@
+/* Motion for the home page: scroll reveals, floating pastries, the cake made while you scroll, petals.
+   Does nothing when the visitor prefers reduced motion: the page is complete without it. */
+(function () {
+  const root = document.documentElement;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches || !('IntersectionObserver' in window)) return;
+  // Asked for calm while the page is open: reload into the still version
+  calm.addEventListener('change', () => { if (calm.matches) location.reload(); });
+
+  const clamp = (value: number) => Math.min(1, Math.max(0, value));
+  const easeOut = (t: number) => 1 - (1 - t) ** 3;
+  const easeOutBack = (t: number) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
+
+  /* ---------- Reveal once, when it enters the screen ---------- */
+  const reveals = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    reveals.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  root.classList.add('has-motion');
+  document.querySelectorAll('[data-reveal], [data-reveal-group], .icing').forEach(node => reveals.observe(node));
+
+  /* ---------- Falling petals ---------- */
+  interface Petal { x: number; y: number; size: number; speed: number; sway: number; phase: number; spin: number; color: string }
+
+  function startPetals(canvas: HTMLCanvasElement) {
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const style = getComputedStyle(root);
+    const colors = ['--color-dusty-rose', '--color-linen', '--color-beige', '--color-dusty-rose'].map(name => style.getPropertyValue(name).trim());
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let last = 0;
+    const petals: Petal[] = Array.from({ length: Number(canvas.dataset.petals) || 16 }, (_, i) => ({
+      x: Math.random(), y: Math.random(), size: 4 + Math.random() * 6, speed: 0.03 + Math.random() * 0.04,
+      sway: 12 + Math.random() * 26, phase: Math.random() * Math.PI * 2, spin: 0.4 + Math.random() * 0.8, color: colors[i % colors.length]
+    }));
+    const resize = () => {
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    const draw = (now: number) => {
+      const seconds = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      context.clearRect(0, 0, width, height);
+      // Phones get fewer petals. Wider screens keep the middle clear for the text.
+      const wide = width >= 768;
+      for (const petal of wide ? petals : petals.slice(0, Math.ceil(petals.length / 2))) {
+        const lane = wide ? (petal.x < 0.5 ? petal.x * 0.56 : 1 - (1 - petal.x) * 0.56) : petal.x;
+        petal.y += petal.speed * seconds;
+        if (petal.y > 1.05) { petal.y = -0.05; petal.x = Math.random(); }
+        const time = now / 1000 * petal.spin + petal.phase;
+        context.save();
+        context.translate(lane * width + Math.sin(time) * petal.sway, petal.y * height);
+        context.rotate(time);
+        context.scale(1, 0.45 + 0.4 * Math.abs(Math.cos(time * 0.8))); // turning in the air
+        context.beginPath();
+        context.moveTo(0, -petal.size);
+        context.bezierCurveTo(petal.size, -petal.size * 0.6, petal.size * 0.8, petal.size * 0.8, 0, petal.size);
+        context.bezierCurveTo(-petal.size * 0.8, petal.size * 0.8, -petal.size, -petal.size * 0.6, 0, -petal.size);
+        context.fillStyle = petal.color;
+        context.fill();
+        context.restore();
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    }).observe(canvas);
+  }
+  document.querySelectorAll<HTMLCanvasElement>('.petals').forEach(startPetals);
+
+  /* ---------- Elements linked to the scroll ---------- */
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const treats = [...document.querySelectorAll<HTMLElement>('.hero__treat')].map(node => ({ node, depth: Number(node.dataset.depth) }));
+  const making = document.querySelector<HTMLElement>('.making');
+  const stage = document.querySelector<HTMLElement>('.making__stage');
+  const captions = [...document.querySelectorAll<HTMLElement>('.making__caption')];
+  const captionStarts = [0, 0.35, 0.56, 0.78];
+  const pieces = [...document.querySelectorAll<SVGGElement>('.piece')].map(node => ({
+    node, from: Number(node.dataset.from), to: Number(node.dataset.to),
+    ease: node.classList.contains('piece--pop') ? easeOutBack : easeOut
+  }));
+  const pointer = { x: 0, y: 0 };
+  // "now" follows "goal" a little behind, so wheel steps feel soft
+  const now = { scroll: window.scrollY, cake: 0, x: 0, y: 0 };
+  let frame = 0;
+
+  const cakeGoal = () => {
+    if (!making || !stage || !making.classList.contains('is-live')) return 1;
+    const travel = making.offsetHeight - stage.offsetHeight;
+    // How far the sticky stage has slid down inside its section
+    const slid = stage.getBoundingClientRect().top - making.getBoundingClientRect().top;
+    return travel > 0 ? clamp(slid / travel) : 1;
+  };
+
+  function paintCake(progress: number) {
+    pieces.forEach(({ node, from, to, ease }) => node.style.setProperty('--t', ease(clamp((progress - from) / (to - from))).toFixed(4)));
+    const current = captionStarts.filter(start => progress >= start).length - 1;
+    captions.forEach((caption, index) => {
+      caption.classList.toggle('is-current', index === current);
+      caption.classList.toggle('is-past', index < current);
+    });
+    stage?.style.setProperty('--party', clamp((progress - 0.86) / 0.08).toFixed(3));
+  }
+  function paintTreats() {
+    treats.forEach(({ node, depth }) => {
+      const x = now.x * depth * 26;
+      const y = now.y * depth * 20 - now.scroll * depth * 0.35;
+      node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    });
+  }
+  function tick() {
+    const goal = { scroll: window.scrollY, cake: cakeGoal(), x: pointer.x, y: pointer.y };
+    let moving = false;
+    (Object.keys(goal) as (keyof typeof goal)[]).forEach(key => {
+      const gap = goal[key] - now[key];
+      const settled = Math.abs(gap) < (key === 'scroll' ? 0.3 : 0.0005);
+      now[key] = settled ? goal[key] : now[key] + gap * 0.14;
+      if (!settled) moving = true;
+    });
+    paintTreats();
+    paintCake(now.cake);
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  }
+  const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+  // Very short screens (a phone on its side) keep the still version of the cake
+  const tallEnough = window.matchMedia('(min-height: 30rem)');
+  const setLive = () => { making?.classList.toggle('is-live', tallEnough.matches); wake(); };
+  tallEnough.addEventListener('change', setLive);
+  setLive();
+  now.cake = cakeGoal();
+  paintCake(now.cake);
+
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', wake);
+  if (window.matchMedia('(hover: hover)').matches) {
+    hero?.addEventListener('pointermove', event => {
+      pointer.x = event.clientX / window.innerWidth - 0.5;
+      pointer.y = event.clientY / window.innerHeight - 0.5;
+      wake();
+    });
+  }
+
+  // Pause the endless loops when they are off screen
+  const sleepers = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-asleep', !entry.isIntersecting)));
+  [hero, making].forEach(node => { if (node) sleepers.observe(node); });
+})();

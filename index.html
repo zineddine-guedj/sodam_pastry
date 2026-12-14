@@ -49,80 +49,230 @@
     </div>
   </header>
 
+  <!-- ============ PASTRY DRAWINGS (used by the hero and the cake) ============ -->
+  <svg class="sprites" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="p-strawberry" viewBox="0 0 64 64">
+      <path class="f-rosewood" d="M32 61C19 55 8 41 9 29C10 19 21 17 32 21C43 17 54 19 55 29C56 41 45 55 32 61Z"/>
+      <path class="s-rose" d="M16 30C17 26 21 24 25 25"/>
+      <path class="s-linen" d="M22 34v2M32 31v2M42 34v2M27 42v2M37 42v2M32 51v2"/>
+      <path class="f-taupe" d="M32 23C25 26 18 23 14 17C21 18 25 16 27 12C28 9 30 7 33 4C33 8 36 10 37 12C39 16 43 18 50 17C46 23 39 26 32 23Z"/>
+    </symbol>
+    <symbol id="p-macaron" viewBox="0 0 64 64">
+      <path class="f-rose" d="M8 29C8 15 19 10 32 10S56 15 56 29Z"/>
+      <path class="s-white" d="M16 22C18 17 23 15 28 15"/>
+      <rect class="f-white" x="9" y="32" width="46" height="9" rx="4"/>
+      <path class="f-rose" d="M8 43H56C56 52 46 55 32 55S8 52 8 43Z"/>
+      <path class="s-rosewood s-dots" d="M8 30H56M8 42H56"/>
+    </symbol>
+    <symbol id="p-cupcake" viewBox="0 0 64 64">
+      <path class="f-beige" d="M13 37H51L46 59H18Z"/>
+      <path class="s-white" d="M22 38L25 58M32 38V58M42 38L39 58"/>
+      <path class="f-white s-edge" d="M12 38C5 34 8 25 16 25C14 17 23 13 27 15C28 10 35 8 38 12C37 14 39 15 41 16C48 16 50 21 48 25C57 25 59 34 52 38Z"/>
+      <path class="s-linen" d="M17 30C26 34 38 33 47 28M25 20C30 24 37 23 41 20"/>
+      <circle class="f-rosewood" cx="33" cy="9" r="5"/>
+    </symbol>
+    <symbol id="p-cookie" viewBox="0 0 64 64">
+      <path class="f-beige" d="M32 57C32 57 7 42 7 24C7 8 26 6 32 19C38 6 57 8 57 24C57 42 32 57 32 57Z"/>
+      <path class="f-white" d="M32 49C32 49 14 38 14 25C14 14 27 13 32 25C37 13 50 14 50 25C50 38 32 49 32 49Z"/>
+      <path class="s-rose s-dots" d="M32 43C26 38 19 32 19 25M32 43C38 38 45 32 45 25"/>
+    </symbol>
+    <symbol id="p-flower" viewBox="0 0 64 64">
+      <g class="f-white s-edge">
+        <ellipse cx="32" cy="17" rx="9" ry="12"/>
+        <ellipse cx="32" cy="17" rx="9" ry="12" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="17" rx="9" ry="12" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="17" rx="9" ry="12" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="17" rx="9" ry="12" transform="rotate(288 32 32)"/>
+      </g>
+      <circle class="f-gold" cx="32" cy="32" r="6"/>
+    </symbol>
+    <symbol id="p-whisk" viewBox="0 0 64 64">
+      <path class="s-taupe" d="M32 36C12 26 18 4 32 4S52 26 32 36M32 36C23 24 25 4 32 4S41 24 32 36M32 4V36"/>
+      <rect class="f-gold" x="28.500" y="35" width="7" height="26" rx="3.500"/>
+    </symbol>
+    <symbol id="p-berry" viewBox="0 0 64 64">
+      <circle class="f-rose" cx="32" cy="34" r="22"/>
+      <path class="s-white" d="M18 30C19 24 23 20 28 19"/>
+      <path class="f-rosewood" d="M32 22L35 28L41 28L37 33L39 39L32 36L25 39L27 33L23 28L29 28Z"/>
+    </symbol>
+    <symbol id="p-dollop" viewBox="0 0 48 44">
+      <path class="f-white s-edge" d="M4 43C-1 32 7 27 11 26C9 18 16 15 20 14C20 8 24 5 28 1C28 7 32 10 30 15C37 17 38 23 36 26C43 28 48 34 44 43Z"/>
+      <path class="s-linen" d="M11 27C19 32 29 31 36 26M19 15C23 18 27 18 30 15"/>
+    </symbol>
+  </svg>
+
   <main>
 
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <p class="eyebrow">From a little kitchen in Algiers</p>
-          <h1 class="hero__title" id="hero-title">A little cloud of sweetness</h1>
-          <p class="hero__lead">Handmade pastries, made to melt at the first bite</p>
-          <p class="hero__script">A Quiet Abundance of Joy</p>
+      <canvas class="petals" data-petals="18" aria-hidden="true"></canvas>
 
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="creations.html">See creations <span class="btn__arrow" aria-hidden="true">↗</span></a>
-            <a class="btn btn--secondary" href="reserve-pastry.html">Reserve an order <span class="btn__arrow" aria-hidden="true">↗</span></a>
-          </div>
-
-          <p class="hero__note">
-            <img src="assets/icons/wheat.svg" alt="" width="16" height="16">
-            Small batches · 48h notice
-          </p>
-        </div>
-
-        <div class="hero__visual" id="hero-creation-visual" hidden>
-          <figure class="polaroid polaroid--hero">
-            <img id="hero-creation-image" src="assets/images/fruit-cake.jpg" alt="Whipped cream cake topped with strawberries, peaches and small flowers on a ceramic cake stand" width="800" height="600">
-            <figcaption class="polaroid__caption" id="hero-creation-caption">a little garden, made with love.</figcaption>
-            <span class="stamp" aria-hidden="true">
-              <span class="stamp__ko">소담</span>
-              <img src="assets/icons/cloud.svg" alt="" width="14" height="14">
-            </span>
-          </figure>
-        </div>
+      <!-- Little pastries floating around the title. home-motion.js moves them with the scroll and the mouse. -->
+      <div class="hero__treats" aria-hidden="true">
+        <span class="hero__treat hero__treat--a" data-depth="0.5" style="--i: 0"><svg><use href="#p-whisk"/></svg></span>
+        <span class="hero__treat hero__treat--b" data-depth="0.9" style="--i: 1"><svg><use href="#p-strawberry"/></svg></span>
+        <span class="hero__treat hero__treat--c" data-depth="0.35" style="--i: 2"><svg><use href="#p-macaron"/></svg></span>
+        <span class="hero__treat hero__treat--d" data-depth="0.7" style="--i: 3"><svg><use href="#p-flower"/></svg></span>
+        <span class="hero__treat hero__treat--e" data-depth="0.8" style="--i: 4"><svg><use href="#p-cupcake"/></svg></span>
+        <span class="hero__treat hero__treat--f" data-depth="0.4" style="--i: 5"><svg><use href="#p-cookie"/></svg></span>
+        <span class="hero__treat hero__treat--g" data-depth="1" style="--i: 6"><svg><use href="#p-berry"/></svg></span>
+        <span class="hero__treat hero__treat--h" data-depth="0.6" style="--i: 7"><svg><use href="#p-dollop"/></svg></span>
       </div>
 
-      <div class="container hero__footer">
-        <p class="hero__tags">Handmade · Korean-inspired · Full of heart</p>
-        <a class="hero__scroll" href="#signatures">stay a little, find your sweetness <span aria-hidden="true">↓</span></a>
+      <div class="container hero__inner">
+        <p class="eyebrow hero__rise" style="--i: 0">From a little kitchen in Algiers</p>
+        <h1 class="hero__title" id="hero-title">
+            <span class="hero__word" style="--i: 0">A</span> <span class="hero__word" style="--i: 1">little</span> <span class="hero__word" style="--i: 2">cloud</span>
+            <br><span class="hero__word" style="--i: 3">of</span> <span class="hero__word" style="--i: 4">sweetness</span>
+        </h1>
+        <svg class="hero__piping" viewBox="0 0 340 40" aria-hidden="true">
+          <path class="hero__piping-shade" pathLength="1" d="M8 26c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8"/>
+          <path class="hero__piping-cream" pathLength="1" d="M8 26c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8"/>
+        </svg>
+        <p class="hero__lead hero__rise" style="--i: 7">Handmade pastries, made to melt at the first bite</p>
+        <p class="hero__script hero__rise" style="--i: 8">A Quiet Abundance of Joy</p>
+
+        <div class="hero__actions hero__rise" style="--i: 9">
+          <a class="btn btn--primary" href="creations.html">See creations <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--secondary" href="reserve-pastry.html">Reserve an order <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <p class="hero__note hero__rise" style="--i: 10">
+          <img src="assets/icons/wheat.svg" alt="" width="16" height="16">
+          Small batches · 48h notice
+        </p>
+      </div>
+
+      <a class="hero__scroll hero__rise" style="--i: 12" href="#making">stay a little, find your sweetness <span class="hero__scroll-arrow" aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- ============ A CAKE, MADE WHILE YOU SCROLL ============ -->
+    <!-- Without JavaScript, or with reduced motion, this is a finished cake and four short captions.
+         home-motion.js adds .is-live: the stage sticks and each .piece moves in between
+         its data-from and data-to (0 = start of the section, 1 = end). -->
+    <section class="making" id="making" aria-labelledby="making-title">
+      <div class="making__stage">
+        <div class="icing" aria-hidden="true"></div>
+        <canvas class="petals" data-petals="34" aria-hidden="true"></canvas>
+
+        <div class="container making__inner">
+          <h2 class="eyebrow making__kicker" id="making-title">How a little joy is made</h2>
+
+          <ol class="making__captions">
+            <li class="making__caption">
+              <h3 class="making__title">First, a soft sponge</h3>
+              <p>Light vanilla layers, baked just for you.</p>
+            </li>
+            <li class="making__caption">
+              <h3 class="making__title">Then, a cloud of cream</h3>
+              <p>Delicate, whipped, and spread by hand.</p>
+            </li>
+            <li class="making__caption">
+              <h3 class="making__title">A little garden on top</h3>
+              <p>Seasonal fruit and a scattering of flowers.</p>
+            </li>
+            <li class="making__caption">
+              <h3 class="making__title">And one small wish</h3>
+              <p>Made slowly. Shared happily.</p>
+            </li>
+          </ol>
+
+          <svg class="making__cake" viewBox="50 40 380 392" aria-hidden="true">
+            <!-- Cake stand -->
+            <path class="f-linen" d="M222 380C227 402 214 414 194 420H286C266 414 253 402 258 380Z"/>
+            <ellipse class="f-linen" cx="240" cy="421" rx="56" ry="7"/>
+            <ellipse class="f-white s-edge" cx="240" cy="373" rx="182" ry="14"/>
+
+            <!-- Sponge, filling, sponge -->
+            <g class="piece piece--drop" data-from="0.03" data-to="0.16">
+              <rect class="f-beige" x="112" y="298" width="256" height="72" rx="12"/>
+              <path class="s-taupe s-crumbs" d="M136.500 322H345M148 338H333M136.500 354H345"/>
+            </g>
+            <g class="piece piece--spread" data-from="0.14" data-to="0.24">
+              <rect class="f-white" x="104" y="280" width="272" height="24" rx="12"/>
+              <path class="s-rose s-fruit" d="M137 293H344"/>
+            </g>
+            <g class="piece piece--drop" data-from="0.2" data-to="0.33">
+              <rect class="f-beige" x="114" y="212" width="252" height="72" rx="12"/>
+              <path class="s-taupe s-crumbs" d="M136.500 236H345M148 252H333M136.500 268H345"/>
+            </g>
+
+            <!-- Candle -->
+            <g class="piece piece--drop" data-from="0.78" data-to="0.88">
+              <rect class="f-white s-edge" x="235" y="96" width="10" height="82" rx="3"/>
+              <path class="s-rose" d="M236 112L244 106M236 128L244 122M236 144L244 138M236 160L244 154"/>
+              <path class="s-taupe" d="M240 96V89"/>
+            </g>
+            <g class="piece piece--pop" data-from="0.87" data-to="0.94">
+              <g class="flame">
+                <circle class="f-gold flame__glow" cx="240" cy="78" r="26"/>
+                <path class="f-gold" d="M240 92C229 90 231 78 240 62C249 78 251 90 240 92Z"/>
+                <path class="f-white" d="M240 90C235 89 236 83 240 76C244 83 245 89 240 90Z"/>
+              </g>
+            </g>
+
+            <!-- Cream running down the sides -->
+            <g class="piece piece--pour" data-from="0.36" data-to="0.52">
+              <path class="f-white s-edge" d="M106 222C106 207 118 202 134 202H346C362 202 374 207 374 222V258C374 271 355 271 355 258V244C355 234 337 234 337 244V250C337 263 318 263 318 250V241C318 231 299 231 299 241V274C299 287 280 287 280 274V244C280 234 262 234 262 244V254C262 267 243 267 243 254V242C243 232 226 232 226 242V266C226 279 207 279 207 266V244C207 234 190 234 190 244V250C190 263 171 263 171 250V241C171 231 154 231 154 241V276C154 289 135 289 135 276V246C135 236 125 236 125 246V252C125 265 106 265 106 252Z"/>
+            </g>
+            <g class="piece piece--pop" data-from="0.470" data-to="0.540"><use href="#p-dollop" x="108" y="163" width="48" height="44"/></g>
+            <g class="piece piece--pop" data-from="0.486" data-to="0.556"><use href="#p-dollop" x="144" y="163" width="48" height="44"/></g>
+            <g class="piece piece--pop" data-from="0.502" data-to="0.572"><use href="#p-dollop" x="180" y="163" width="48" height="44"/></g>
+            <g class="piece piece--pop" data-from="0.518" data-to="0.588"><use href="#p-dollop" x="216" y="163" width="48" height="44"/></g>
+            <g class="piece piece--pop" data-from="0.534" data-to="0.604"><use href="#p-dollop" x="252" y="163" width="48" height="44"/></g>
+            <g class="piece piece--pop" data-from="0.550" data-to="0.620"><use href="#p-dollop" x="288" y="163" width="48" height="44"/></g>
+            <g class="piece piece--pop" data-from="0.566" data-to="0.636"><use href="#p-dollop" x="324" y="163" width="48" height="44"/></g>
+
+            <!-- Fruit and flowers -->
+            <g class="piece piece--fall" data-from="0.570" data-to="0.660"><use href="#p-strawberry" x="161" y="127" width="50" height="50"/></g>
+            <g class="piece piece--fall" data-from="0.588" data-to="0.678"><use href="#p-strawberry" x="269" y="127" width="50" height="50"/></g>
+            <g class="piece piece--fall" data-from="0.606" data-to="0.696"><use href="#p-berry" x="136" y="154" width="28" height="28"/></g>
+            <g class="piece piece--fall" data-from="0.624" data-to="0.714"><use href="#p-berry" x="316" y="154" width="28" height="28"/></g>
+            <g class="piece piece--fall" data-from="0.642" data-to="0.732"><use href="#p-flower" x="218" y="144" width="44" height="44"/></g>
+            <g class="piece piece--fall" data-from="0.660" data-to="0.750"><use href="#p-berry" x="204" y="166" width="24" height="24"/></g>
+            <g class="piece piece--fall" data-from="0.678" data-to="0.768"><use href="#p-flower" x="109" y="169" width="26" height="26"/></g>
+            <g class="piece piece--fall" data-from="0.696" data-to="0.786"><use href="#p-flower" x="345" y="169" width="26" height="26"/></g>
+            <g class="piece piece--fall" data-from="0.714" data-to="0.804"><use href="#p-berry" x="254" y="166" width="24" height="24"/></g>
+          </svg>
+        </div>
       </div>
     </section>
 
     <!-- ============ SIGNATURES ============ -->
     <section class="section" id="signatures" aria-labelledby="signatures-title">
       <div class="container">
-        <header class="section-heading">
+        <header class="section-heading section-heading--center" data-reveal>
           <p class="eyebrow">A few of our favourites</p>
           <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
           <h2 class="section-heading__title" id="signatures-title">Our signatures</h2>
           <p class="section-heading__intro">Light as a cloud, lovely to share. A little sweetness for every kind of day.</p>
         </header>
 
-        <ul class="card-grid card-grid--3" id="signature-list"></ul>
-        <p class="signatures-empty" id="signatures-empty">The collection is being prepared. Come back soon to see Sodam’s latest creations.</p>
+        <ul class="card-grid card-grid--3" id="signature-list" data-reveal-group></ul>
+        <p class="signatures-empty" data-reveal id="signatures-empty">The collection is being prepared. Come back soon to see Sodam’s latest creations.</p>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section section--cream about" id="about" aria-labelledby="about-title">
+      <div class="icing" aria-hidden="true"></div>
       <div class="container about__inner">
-        <figure class="polaroid polaroid--about">
+        <figure class="polaroid polaroid--about" data-reveal>
           <img src="assets/images/dessert-box.jpg" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600" loading="lazy">
           <figcaption class="polaroid__caption">from my little kitchen, to your table ♡</figcaption>
         </figure>
 
         <div class="about__text">
-          <header class="section-heading">
+          <header class="section-heading" data-reveal>
             <p class="eyebrow">The heart behind the sweetness</p>
             <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
             <h2 class="section-heading__title" id="about-title">Small kitchen. Abundant joy.</h2>
           </header>
 
-          <p class="about__meaning"><span lang="ko">소담</span> means a quiet abundance, simple, generous, and full of joy.</p>
-          <p>Sodam is a home-based pastry kitchen in Algiers, inspired by the gentle beauty of Korean cafés. Fresh fruit, delicate cream and thoughtful little details come together, one small batch at a time.</p>
-          <p>For birthdays, afternoon tea, or simply because. Something handmade, for someone you love.</p>
-          <p class="about__sign">Made slowly. Shared happily.</p>
+          <p class="about__meaning" data-reveal><span lang="ko">소담</span> means a quiet abundance, simple, generous, and full of joy.</p>
+          <p data-reveal>Sodam is a home-based pastry kitchen in Algiers, inspired by the gentle beauty of Korean cafés. Fresh fruit, delicate cream and thoughtful little details come together, one small batch at a time.</p>
+          <p data-reveal>For birthdays, afternoon tea, or simply because. Something handmade, for someone you love.</p>
+          <p class="about__sign" data-reveal>Made slowly. Shared happily.</p>
         </div>
       </div>
     </section>
@@ -130,13 +280,13 @@
     <!-- ============ HOW TO ORDER ============ -->
     <section class="section" id="how-to-order" aria-labelledby="steps-title">
       <div class="container">
-        <header class="section-heading">
+        <header class="section-heading section-heading--center" data-reveal>
           <p class="eyebrow">Three gentle little steps</p>
           <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
           <h2 class="section-heading__title" id="steps-title">A little joy, on its way to you</h2>
         </header>
 
-        <ol class="steps">
+        <ol class="steps" data-reveal-group>
           <li class="step-ticket">
             <span class="step-ticket__no">No. 01</span>
             <img class="step-ticket__icon" src="assets/icons/cake.svg" alt="" width="24" height="24">
@@ -157,7 +307,7 @@
           </li>
         </ol>
 
-        <a class="btn btn--primary" href="reserve-pastry.html">Start a reservation <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary steps__action" href="reserve-pastry.html">Start a reservation <span class="btn__arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -166,16 +316,16 @@
          with the newest ones (polaroid cards) and then removes the hidden attribute. -->
     <section class="section" id="latest" aria-labelledby="latest-title" hidden>
       <div class="container">
-        <header class="section-heading">
+        <header class="section-heading section-heading--center" data-reveal>
           <p class="eyebrow">Fresh from our little kitchen</p>
           <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
           <h2 class="section-heading__title" id="latest-title">Latest creations</h2>
           <p class="section-heading__intro">A few sweet moments, before they found their way to someone’s table.</p>
         </header>
 
-        <ul class="card-grid card-grid--4 polaroid-list" id="latest-list"></ul>
+        <ul class="card-grid card-grid--4 polaroid-list" id="latest-list" data-reveal-group></ul>
 
-        <div class="latest__actions">
+        <div class="latest__actions" data-reveal>
           <a class="btn btn--secondary" href="creations.html">Explore the full gallery <span class="btn__arrow" aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener">More little joys · @sodam_pastry ↗</a>
         </div>
@@ -220,5 +370,6 @@
   <script src="js/services/creations-service.js" defer></script>
   <script src="js/templates/creation-template.js" defer></script>
   <script src="js/pages/home.js" defer></script>
+  <script src="js/pages/home-motion.js" defer></script>
 </body>
 </html>
