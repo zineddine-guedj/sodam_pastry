@@ -122,6 +122,12 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 | Business settings | `sodam:config` |
 | Admin session, last reservation | `sodam:admin-session`, `sodam:last-reservation` (`sessionStorage`) |
 
+### Categories
+
+The category list lives in `ts/utils/constant.ts`, with its type in `ts/types/models.d.ts`. The gallery filters and the owner's form are built from it, so add, rename, or remove a category there only. Do not remove a category that saved creations still use.
+
+Éclairs & choux, macarons, and cookies & brownies are reserved in boxes of 6, 12, or 24 (`categoriesByPiece`). Everything else uses small, medium, and large. The box sizes are set in `ts/pages/reserve-pastry.ts` and need the client's approval.
+
 ### Business settings
 
 Defaults are in `ts/services/config-service.ts`. Saved browser settings override them, and an optional `data/config.json` overrides both. That file does not exist yet. Example:

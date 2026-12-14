@@ -1,8 +1,6 @@
 "use strict";
 (function () {
-    const labels = window.SodamConstants?.categories || {
-        pavlova: 'Pavlova', 'dome-cakes': 'Dome cakes', 'custom-cakes': 'Custom cakes', 'fruit-cakes': 'Fruit cakes', seasonal: 'Seasonal'
-    };
+    const labels = window.SodamConstants.categories;
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className)

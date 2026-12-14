@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Creations · Sodam Pastry</title>
-  <meta name="description" content="Little creations, lovely moments. Pavlovas, dome cakes, custom cakes and seasonal treats, handmade in Algiers by Sodam Pastry.">
+  <meta name="description" content="Little creations, lovely moments. Pavlovas, cakes, tarts, éclairs, macarons, cookies and dessert boxes, handmade in Algiers by Sodam Pastry.">
   <link rel="icon" href="assets/icons/sodam_logo.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,15 +62,8 @@
           <p class="section-heading__intro">A soft swirl of cream, a petal, a little fruit. Each creation is made by hand, and no two are quite the same.</p>
         </header>
 
-        <!-- Filter chips are applied to creations loaded from the owner studio. -->
-        <div class="chips" role="group" aria-label="Filter creations by category">
-          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-filter="pavlova" aria-pressed="false">Pavlova</button>
-          <button class="chip" type="button" data-filter="dome-cakes" aria-pressed="false">Dome cakes</button>
-          <button class="chip" type="button" data-filter="custom-cakes" aria-pressed="false">Custom cakes</button>
-          <button class="chip" type="button" data-filter="fruit-cakes" aria-pressed="false">Fruit cakes</button>
-          <button class="chip" type="button" data-filter="seasonal" aria-pressed="false">Seasonal</button>
-        </div>
+        <!-- creations.js adds one chip per category, from the list in ts/utils/constant.ts. -->
+        <div class="chips" id="category-filters" role="group" aria-label="Filter creations by category"></div>
 
         <p class="results-count" id="results-count" aria-live="polite">0 little joys · All creations</p>
         <p class="script-note">made to be shared ♡</p>

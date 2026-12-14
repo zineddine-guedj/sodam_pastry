@@ -121,25 +121,15 @@
             <p class="field__help">Shown on the creation details page. Leave blank if serving sizes depend on the order.</p>
           </div>
 
-          <!-- Category: the select is the real field, the chips are quick picks kept in sync by the script -->
+          <!-- Category: the select is the real field, the chips are quick picks kept in sync by the script.
+               Both are filled from the category list in ts/utils/constant.ts -->
           <div class="field" data-field="category">
             <label class="field__label" for="creation-category">Category <span aria-hidden="true">*</span></label>
             <select class="field__input field__select" id="creation-category" name="category" required aria-describedby="creation-category-message">
               <option value="" selected disabled>Choose a category</option>
-              <option value="pavlova">Pavlova</option>
-              <option value="dome-cakes">Dome cakes</option>
-              <option value="custom-cakes">Custom cakes</option>
-              <option value="fruit-cakes">Fruit cakes</option>
-              <option value="seasonal">Seasonal</option>
             </select>
 
-            <div class="chips" role="group" aria-label="Quick category pick">
-              <button class="chip" type="button" data-category="pavlova" aria-pressed="false">Pavlova</button>
-              <button class="chip" type="button" data-category="dome-cakes" aria-pressed="false">Dome cakes</button>
-              <button class="chip" type="button" data-category="custom-cakes" aria-pressed="false">Custom cakes</button>
-              <button class="chip" type="button" data-category="fruit-cakes" aria-pressed="false">Fruit cakes</button>
-              <button class="chip" type="button" data-category="seasonal" aria-pressed="false">Seasonal</button>
-            </div>
+            <div class="chips" id="category-chips" role="group" aria-label="Quick category pick"></div>
             <p class="field__message" id="creation-category-message" hidden data-empty="Please choose a category."></p>
           </div>
 

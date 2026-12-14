@@ -3,10 +3,20 @@
     const grid = document.getElementById('gallery-grid');
     if (!grid || !window.CreationsStore || !window.CreationTemplate)
         return;
-    const filters = [...document.querySelectorAll('[data-filter]')];
     const count = document.getElementById('results-count');
     const empty = document.getElementById('gallery-empty');
-    const labels = window.SodamConstants?.categories || {};
+    const labels = window.SodamConstants.categories;
+    const filters = Object.entries({ all: 'All', ...labels }).map(([value, name]) => {
+        const chip = document.createElement('button');
+        chip.className = 'chip';
+        chip.type = 'button';
+        chip.dataset.filter = value;
+        chip.classList.toggle('is-active', value === 'all');
+        chip.setAttribute('aria-pressed', String(value === 'all'));
+        chip.textContent = name;
+        return chip;
+    });
+    document.getElementById('category-filters').append(...filters);
     let activeFilter = 'all';
     function render() {
         const published = window.CreationsStore.all().filter(item => item.status === 'published')

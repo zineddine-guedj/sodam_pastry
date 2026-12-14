@@ -9,8 +9,10 @@
     }),
     categories: Object.freeze({
       pavlova: 'Pavlova', 'dome-cakes': 'Dome cakes', 'custom-cakes': 'Custom cakes',
-      'fruit-cakes': 'Fruit cakes', seasonal: 'Seasonal'
+      'fruit-cakes': 'Fruit cakes', tarts: 'Tarts', choux: 'Éclairs & choux', macarons: 'Macarons',
+      cookies: 'Cookies & brownies', 'dessert-boxes': 'Dessert boxes', seasonal: 'Seasonal'
     }),
+    categoriesByPiece: Object.freeze<CreationCategory[]>(['choux', 'macarons', 'cookies']),
     reservationStatuses: Object.freeze(['new', 'confirmed', 'completed', 'cancelled'])
   });
 })();

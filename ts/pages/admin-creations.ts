@@ -28,10 +28,17 @@
   let deleteTrigger: HTMLElement | null = null;
   let resetting = false;
 
-  const categoryNames: Record<CreationCategory, string> = {
-    pavlova: 'Pavlova', 'dome-cakes': 'Dome cakes', 'custom-cakes': 'Custom cakes',
-    'fruit-cakes': 'Fruit cakes', seasonal: 'Seasonal'
-  };
+  const categoryNames = window.SodamConstants.categories;
+  Object.entries(categoryNames).forEach(([value, name]) => {
+    category.append(new Option(name, value));
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.type = 'button';
+    chip.dataset.category = value;
+    chip.setAttribute('aria-pressed', 'false');
+    chip.textContent = name;
+    $('#category-chips').append(chip);
+  });
   const escapeText = (value: string) => String(value || '');
 
   function renderPhotos() {

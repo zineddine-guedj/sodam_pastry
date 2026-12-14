@@ -1,7 +1,5 @@
 (function () {
-  const labels = window.SodamConstants?.categories || {
-    pavlova: 'Pavlova', 'dome-cakes': 'Dome cakes', 'custom-cakes': 'Custom cakes', 'fruit-cakes': 'Fruit cakes', seasonal: 'Seasonal'
-  };
+  const labels = window.SodamConstants.categories;
   function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: unknown) {
     const node = document.createElement(tag);
     if (className) node.className = className;

@@ -67,12 +67,35 @@
     }
   }
 
+  // Macarons, éclairs and cookies are reserved in boxes; everything else keeps the sizes from the page
+  const sizes = [...form.querySelectorAll<HTMLInputElement>('[name="size"]')].map((input, index) => {
+    const label = input.nextElementSibling!;
+    const pieces = [6, 12, 24][index];
+    return {
+      input, label,
+      bySize: { value: input.value, servings: input.dataset.servings!, text: label.textContent! },
+      byPiece: { value: `box of ${pieces}`, servings: `${pieces} pieces`, text: `Box of ${pieces}` }
+    };
+  });
+  function updateSizes(byPiece: boolean) {
+    sizes.forEach(({ input, label, ...choices }) => {
+      const choice = byPiece ? choices.byPiece : choices.bySize;
+      input.value = choice.value;
+      input.dataset.servings = choice.servings;
+      label.textContent = choice.text;
+    });
+  }
+
   function updateSelection() {
     const selected = radios.find(radio => radio.checked);
     if (selected) {
       title.textContent = selected.dataset.name || selected.value;
       const creation = window.CreationsStore?.find(selected.value);
-      if (selectionCopy) selectionCopy.textContent = creation?.servings
+      const byPiece = Boolean(creation && window.SodamConstants.categoriesByPiece.includes(creation.category));
+      updateSizes(byPiece);
+      if (selectionCopy) selectionCopy.textContent = byPiece
+        ? 'Choose how many pieces you would like in each box; Sodam will confirm the final details.'
+        : creation?.servings
         ? `Serving guide: ${creation.servings}. Choose a size for your gathering; Sodam will confirm the final details.`
         : 'Choose a size for your gathering. Serving guides are approximate; Sodam will confirm the details together.';
     }

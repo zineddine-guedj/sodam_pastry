@@ -1,6 +1,9 @@
 /* Data shapes shared by the whole site. */
 
-type CreationCategory = 'pavlova' | 'dome-cakes' | 'custom-cakes' | 'fruit-cakes' | 'seasonal';
+type CreationCategory =
+  | 'pavlova' | 'dome-cakes' | 'custom-cakes' | 'fruit-cakes'
+  | 'tarts' | 'choux' | 'macarons' | 'cookies' | 'dessert-boxes'
+  | 'seasonal';
 type CreationStatus = 'draft' | 'published';
 
 interface Creation {

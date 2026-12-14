@@ -7,7 +7,10 @@ interface SodamConstantsApi {
     'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config',
     string
   >>;
+  /** In display order. The gallery filters and the owner's form are built from this list. */
   readonly categories: Readonly<Record<CreationCategory, string>>;
+  /** Reserved in boxes of pieces instead of cake sizes. */
+  readonly categoriesByPiece: readonly CreationCategory[];
   readonly reservationStatuses: readonly ReservationStatus[];
 }
 
