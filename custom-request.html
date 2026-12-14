@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom request · Sodam Pastry</title>
+  <meta name="description" content="Describe the cake you are dreaming of: the occasion, the size, the flavours and the style. Sodam Pastry answers personally.">
+  <link rel="icon" href="assets/icons/sodam_logo.svg">
+
+  <script src="js/i18n/i18n.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/section-heading.css">
+  <link rel="stylesheet" href="css/components/chips.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/pages/info.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/languages.css">
+</head>
+<body class="page-custom-request">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
+        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <span class="brand__tagline">A Quiet Abundance of Joy</span>
+        <span class="brand__name" translate="no">Sodam Pastry</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="creations.html">Creations</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
+          <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
+        <a class="btn btn--primary" href="reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container info info--narrow">
+
+      <header class="section-heading">
+        <p class="eyebrow">Something of your own</p>
+        <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
+        <h1 class="section-heading__title" id="page-title">Custom request</h1>
+        <p class="section-heading__intro">Tell us about the cake you are dreaming of. No need for the right words, yours are perfect.</p>
+      </header>
+
+      <!-- The answers go into the reservation draft (custom-request.ts), then the usual steps continue -->
+      <form class="form-card" id="custom-form" novalidate>
+        <fieldset class="field field--chips">
+          <legend class="field__label">What are we celebrating?</legend>
+          <label class="chip-radio"><input type="radio" name="occasion" value="Birthday" checked><span class="chip">Birthday</span></label>
+          <label class="chip-radio"><input type="radio" name="occasion" value="Wedding"><span class="chip">Wedding</span></label>
+          <label class="chip-radio"><input type="radio" name="occasion" value="Engagement"><span class="chip">Engagement</span></label>
+          <label class="chip-radio"><input type="radio" name="occasion" value="A new baby"><span class="chip">A new baby</span></label>
+          <label class="chip-radio"><input type="radio" name="occasion" value="Eid"><span class="chip">Eid</span></label>
+          <label class="chip-radio"><input type="radio" name="occasion" value="Just because"><span class="chip">Just because</span></label>
+        </fieldset>
+
+        <fieldset class="field field--chips">
+          <legend class="field__label">For how many people?</legend>
+          <label class="chip-radio"><input type="radio" name="size" value="small" data-servings="4–6"><span class="chip">Small · 4–6</span></label>
+          <label class="chip-radio"><input type="radio" name="size" value="medium" data-servings="6–8" checked><span class="chip">Medium · 6–8</span></label>
+          <label class="chip-radio"><input type="radio" name="size" value="large" data-servings="10–12"><span class="chip">Large · 10–12</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="custom-flavours">Flavours you love (optional)</label>
+          <input class="field__input" type="text" id="custom-flavours" name="flavours" maxlength="120" placeholder="Vanilla, strawberry, pistachio…">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="custom-idea">Your idea <span aria-hidden="true">*</span></label>
+          <textarea class="field__input field__textarea" id="custom-idea" name="idea" rows="6" maxlength="800" required aria-describedby="custom-idea-message custom-idea-help" placeholder="Colours, flowers, ribbons, a theme, a photo you saw somewhere…"></textarea>
+          <p class="field__message" id="custom-idea-message" hidden data-empty="Please describe your idea in a few words."></p>
+          <p class="field__help" id="custom-idea-help">You can add photos, the cake message and allergies on the next page.</p>
+        </div>
+
+        <aside class="notice" aria-label="Order notice">
+          <img class="notice__icon" src="assets/icons/calendar-heart.svg" alt="" width="20" height="20">
+          <div>
+            <p class="notice__title">A custom cake takes a little longer</p>
+            <p id="custom-notice">Please reserve at least 5 days ahead.</p>
+          </div>
+        </aside>
+
+        <p class="form-error" id="custom-error" role="alert" hidden></p>
+        <button class="btn btn--primary" type="submit">Choose my date <span class="btn__arrow" aria-hidden="true">↗</span></button>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__about">
+          <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
+            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+          </a>
+          <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
+          <p class="site-footer__sub">Orders require 48h notice</p>
+          <p class="site-footer__sub">Made to order, in small batches</p>
+          <div class="site-footer__social">
+            <a class="pill" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"> <span translate="no" dir="ltr">@sodam_pastry</span></a>
+            <!-- main.ts shows this one when the real phone number is in config-service.ts -->
+            <a class="pill" data-phone-link hidden><img src="assets/icons/chat.svg" alt="" width="16" height="16"> <span translate="no"></span></a>
+          </div>
+        </div>
+
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="creations.html">Creations</a>
+          <a href="custom-request.html">Custom request</a>
+          <a href="track-order.html">Track my order</a>
+          <a href="questions.html">Questions</a>
+          <a href="delivery.html">Delivery &amp; exchanges</a>
+          <a href="care-guide.html">Care guide</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-to-order.html">How to order</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <p class="site-footer__script">a little sweetness, a little joy.</p>
+        <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky reserve bar: visible on mobile and tablet, hidden from 1024px up -->
+  <div class="sticky-reserve">
+    <p class="sticky-reserve__text">
+      <span class="sticky-reserve__title">Made just for you</span>
+      <span class="sticky-reserve__sub">48h notice</span>
+    </p>
+    <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <script src="js/i18n/fr.js" defer></script>
+  <script src="js/i18n/ar.js" defer></script>
+  <script src="js/components/preferences.js" defer></script>
+  <script src="js/utils/constant.js" defer></script>
+  <script src="js/utils/dom.js" defer></script>
+  <script src="js/utils/storage.js" defer></script>
+  <script src="js/utils/format.js" defer></script>
+  <script src="js/utils/validator.js" defer></script>
+  <script src="js/utils/whatsapp.js" defer></script>
+  <script src="js/utils/image-utils.js" defer></script>
+  <script src="js/services/config-service.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/utils/reservation-draft.js" defer></script>
+  <script src="js/pages/custom-request.js" defer></script>
+</body>
+</html>

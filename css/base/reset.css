@@ -171,6 +171,32 @@ dialog {
   border: 0;
 }
 
+/* A soft wash of colour at the top of every page */
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 30rem;
+  background: var(--gradient-page);
+  pointer-events: none;
+}
+
+/* ---------- "Pause animations" in the footer (html[data-motion="paused"]) ---------- */
+[data-motion="paused"] { scroll-behavior: auto; }
+
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* ---------- Calmer motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -1,4 +1,5 @@
 (function () {
+  const { t } = window.SodamI18n;
   const params = new URLSearchParams(window.location.search);
   const item = window.CreationsStore?.find(params.get('id'));
   const article = document.querySelector('.detail__layout');
@@ -6,14 +7,14 @@
 
   if (!item || item.status !== 'published') {
     article.replaceChildren();
-    document.title = 'Creation not found · Sodam Pastry';
+    document.title = t('Creation not found · Sodam Pastry');
     const heading = document.createElement('h1');
     heading.id = 'creation-title';
     heading.className = 'detail__title';
-    heading.textContent = 'This creation has left the gallery';
+    heading.textContent = t('This creation has left the gallery');
     const message = document.createElement('p');
     message.className = 'gallery__empty';
-    message.textContent = 'It is no longer available. Please browse the current collection.';
+    message.textContent = t('It is no longer available. Please browse the current collection.');
     const info = document.createElement('div');
     info.className = 'detail__info';
     info.append(heading, message);
@@ -25,18 +26,18 @@
   const title = document.getElementById('creation-title')!;
   title.textContent = item.title;
   document.title = `${item.title} · Sodam Pastry`;
-  document.getElementById('creation-category')!.textContent = `${labels[item.category] || item.category} · Made to order`;
+  document.getElementById('creation-category')!.textContent = `${t(labels[item.category] || item.category)} · ${t('Made to order')}`;
   document.getElementById('creation-tagline')!.textContent = item.description;
   const date = document.getElementById('creation-date') as HTMLTimeElement;
   if (item.date) {
     date.dateTime = item.date;
     date.textContent = window.SodamFormat?.date(item.date, { day: 'numeric', month: 'long', year: 'numeric' }) || item.date;
   }
-  document.getElementById('creation-servings')!.textContent = item.servings || 'Serving sizes confirmed when you reserve.';
+  document.getElementById('creation-servings')!.textContent = item.servings || t('Serving sizes confirmed when you reserve.');
   const reserveLink = document.getElementById('reserve-link') as HTMLAnchorElement;
   reserveLink.href = `reserve-pastry.html?creation=${encodeURIComponent(item.id)}`;
   const preselect = document.getElementById('preselect-text')!;
-  preselect.textContent = `${item.title}. You can change your selection at step 1. Please reserve at least ${window.SodamConfig.noticeFor(item.category).label} ahead.`;
+  preselect.textContent = `${item.title}. ${t('You can change your selection at step 1. Please reserve at least {notice} ahead.', { notice: window.SodamConfig.noticeFor(item.category).label })}`;
 
   const track = document.getElementById('carousel-track')!;
   const thumbs = document.querySelector<HTMLElement>('.carousel__thumbs')!;
@@ -50,10 +51,10 @@
     slide.className = 'carousel__slide';
     slide.id = `slide-${index + 1}`;
     slide.setAttribute('aria-roledescription', 'slide');
-    slide.setAttribute('aria-label', `Photo ${index + 1} of ${photos.length}`);
+    slide.setAttribute('aria-label', t('Photo {number} of {total}', { number: index + 1, total: photos.length }));
     const image = document.createElement('img');
     image.src = src;
-    image.alt = `${item.title} · photo ${index + 1}`;
+    image.alt = `${item.title} · ${t('photo {number}', { number: index + 1 })}`;
     image.width = 800;
     image.height = 800;
     slide.append(image);
@@ -63,7 +64,7 @@
     const button = document.createElement('button');
     button.className = `carousel__thumb${index === 0 ? ' is-active' : ''}`;
     button.type = 'button';
-    button.setAttribute('aria-label', `Show photo ${index + 1}`);
+    button.setAttribute('aria-label', t('Show photo {number}', { number: index + 1 }));
     button.setAttribute('aria-current', index === 0 ? 'true' : 'false');
     button.dataset.slide = String(index);
     const thumb = document.createElement('img');

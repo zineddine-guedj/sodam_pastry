@@ -1,0 +1,58 @@
+/* =========================================================
+   Sodam Pastry · languages (css/languages.css)
+   Linked after css/responsive.css. The mirrored layout comes from
+   dir="rtl" (set by js/i18n/i18n.js) and from logical properties
+   (margin-inline-start, text-align: end…) in the other files.
+   ========================================================= */
+
+/* The page waits for its translation instead of showing English first */
+.is-translating body { visibility: hidden; }
+
+/* French labels are longer: the tagline waits for a wider screen */
+@media (max-width: 1439px) {
+  :root:lang(fr) .site-header .brand__tagline { display: none; }
+}
+
+/* ---------- Arabic: its own fonts, no tracking, no capitals, no italics ---------- */
+:root:lang(ar) {
+  --font-serif: "Amiri", "Times New Roman", serif;
+  --font-label: "Tajawal", Arial, sans-serif;
+  --font-sans:  "Tajawal", Arial, sans-serif;
+  --font-hand:  "Aref Ruqaa", "Amiri", serif;
+
+  --tracking-label: 0;
+  --tracking-wide:  0;
+  --fs-label:  0.8125rem;
+  --fs-button: 0.875rem;
+  --fs-small:  0.9375rem;
+  --fs-body:   1.0625rem;
+  --lh-display: 1.35;
+  --lh-heading: 1.4;
+}
+
+:root:lang(ar) :is(h1, h2, h3, h4) { letter-spacing: 0; line-height: 1.4; }
+
+/* Joined letters must never be spaced out or slanted */
+:root:lang(ar) body * { letter-spacing: 0; font-style: normal; }
+
+:root:lang(ar) .chip,
+:root:lang(ar) .field__label,
+:root:lang(ar) .pill,
+:root:lang(ar) .motion-toggle { font-size: 0.9375rem; }
+
+/* Korean and Latin names keep their own fonts */
+:root:lang(ar) [lang="ko"] { font-family: var(--font-korean); }
+:root:lang(ar) .language button:not(:lang(ar)) { font-family: "Montserrat", Arial, sans-serif; font-size: 0.6875rem; }
+
+/* ---------- Right to left ---------- */
+[dir="rtl"] .btn__arrow,
+[dir="rtl"] .back-link [aria-hidden] { display: inline-block; scale: -1 1; }
+
+[dir="rtl"] .btn:hover .btn__arrow { transform: translate(2px, -2px); }
+
+[dir="rtl"] .field__select { background-position: left var(--space-5) center; }
+
+[dir="rtl"] .carousel__arrow { scale: -1 1; } /* ‹ and › of the calendar are mirrored by the browser */
+
+/* Phone numbers, emails and references are always written left to right */
+[dir="rtl"] input:is([type="tel"], [type="email"]) { direction: ltr; text-align: right; }

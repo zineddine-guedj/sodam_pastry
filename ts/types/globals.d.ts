@@ -15,6 +15,24 @@ interface SodamConstantsApi {
   readonly reservationStatuses: Readonly<Record<ReservationStatus, string>>;
 }
 
+type Language = 'en' | 'fr' | 'ar';
+/** English text -> translation. {name} marks a value filled in by t(). */
+type Dictionary = Readonly<Record<string, string>>;
+
+interface SodamI18nApi {
+  readonly language: Language;
+  /** For dates, for example "fr-FR". */
+  readonly locale: string;
+  t(text: string, values?: Record<string, string | number>): string;
+  add(language: Language, dictionary: Dictionary): void;
+  translatePage(): void;
+  setLanguage(language: Language): void;
+  isPaused(): boolean;
+  setPaused(paused: boolean): void;
+  /** Keeps a phone number or a reference readable inside Arabic text. */
+  ltr(value: string): string;
+}
+
 interface SodamDOMApi {
   one<T extends Element = HTMLElement>(selector: string, root?: ParentNode): T | null;
   all<T extends Element = HTMLElement>(selector: string, root?: ParentNode): T[];
@@ -135,6 +153,13 @@ interface CreationTemplateApi {
   signatureCard(item: Creation): HTMLLIElement;
 }
 
+interface OrderTrackerApi {
+  /** The status in words, and what happens next. */
+  describe(record: Reservation): { title: string; next: string };
+  summary(record: Reservation): string;
+  render(list: HTMLElement, status: ReservationStatus): void;
+}
+
 interface ReservationTemplatesApi {
   summary(draft?: ReservationDraftData): ReservationSummary;
   setText(id: string, value?: string | null, fallback?: string): void;
@@ -154,6 +179,7 @@ interface SodamCarouselApi {
 
 interface Window {
   // Loaded on every page
+  SodamI18n: SodamI18nApi;
   SodamConstants: SodamConstantsApi;
   SodamDOM: SodamDOMApi;
   SodamStorage: SodamStorageApi;
@@ -172,9 +198,11 @@ interface Window {
   ReservationDraft?: ReservationDraftApi;
   CreationTemplate?: CreationTemplateApi;
   ReservationTemplates?: ReservationTemplatesApi;
+  OrderTracker?: OrderTrackerApi;
 }
 
 interface DocumentEventMap {
   /** key is null when everything may have changed. */
   'sodam:data-changed': CustomEvent<{ key: string | null }>;
+  'sodam:motion': CustomEvent<{ paused: boolean }>;
 }

@@ -1,5 +1,6 @@
 "use strict";
 (function () {
+    const { t } = window.SodamI18n;
     const form = document.getElementById('pastry-form');
     if (!form)
         return;
@@ -37,10 +38,10 @@
         name.textContent = item.title;
         const cta = document.createElement('span');
         cta.className = 'pastry-option__cta';
-        cta.textContent = 'Choose this';
+        cta.textContent = t('Choose this');
         const selected = document.createElement('span');
         selected.className = 'pastry-option__selected';
-        selected.textContent = 'Selected for your reservation';
+        selected.textContent = t('Selected for your reservation');
         card.append(image, name, cta, selected);
         label.append(input, card);
         options.append(label);
@@ -64,8 +65,8 @@
         if (noticeText) {
             const unavailable = linkedId && !linked && !params.has('pastry');
             noticeText.textContent = unavailable
-                ? 'That creation isn’t available right now. Please choose another one below.'
-                : `${match?.dataset.name || 'Your favourite'} is preselected. Keep it or choose another creation below.`;
+                ? t('That creation isn’t available right now. Please choose another one below.')
+                : t('{name} is preselected. Keep it or choose another creation below.', { name: t(match?.dataset.name || 'Your favourite') });
         }
     }
     // Macarons, éclairs and cookies are reserved in boxes; everything else keeps the sizes from the page
@@ -75,7 +76,7 @@
         return {
             input, label,
             bySize: { value: input.value, servings: input.dataset.servings, text: label.textContent },
-            byPiece: { value: `box of ${pieces}`, servings: `${pieces} pieces`, text: `Box of ${pieces}` }
+            byPiece: { value: `box of ${pieces}`, servings: `${pieces} pieces`, text: t('Box of {count}', { count: pieces ?? 0 }) }
         };
     });
     function updateSizes(byPiece) {
@@ -89,24 +90,24 @@
     function updateSelection() {
         const selected = radios.find(radio => radio.checked);
         if (selected) {
-            title.textContent = selected.dataset.name || selected.value;
+            title.textContent = t(selected.dataset.name || selected.value);
             const creation = window.CreationsStore?.find(selected.value);
             const byPiece = Boolean(creation && window.SodamConstants.categoriesByPiece.includes(creation.category));
             updateSizes(byPiece);
             const notice = window.SodamConfig.noticeFor(selected.dataset.category);
-            document.getElementById('notice-note').textContent = `Please reserve at least ${notice.label} ahead.`;
+            document.getElementById('notice-note').textContent = t('Please reserve at least {notice} ahead.', { notice: notice.label });
             if (selectionCopy)
                 selectionCopy.textContent = byPiece
-                    ? 'Choose how many pieces you would like in each box; Sodam will confirm the final details.'
+                    ? t('Choose how many pieces you would like in each box; Sodam will confirm the final details.')
                     : creation?.servings
-                        ? `Serving guide: ${creation.servings}. Choose a size for your gathering; Sodam will confirm the final details.`
-                        : 'Choose a size for your gathering. Serving guides are approximate; Sodam will confirm the details together.';
+                        ? t('Serving guide: {servings}. Choose a size for your gathering; Sodam will confirm the final details.', { servings: creation.servings })
+                        : t('Choose a size for your gathering. Serving guides are approximate; Sodam will confirm the details together.');
         }
     }
     function updateQuantity(value) {
         const number = Math.min(20, Math.max(1, Number(value) || 1));
         qty.value = String(number);
-        qtyOutput.textContent = `${number} ${number === 1 ? 'item' : 'items'}`;
+        qtyOutput.textContent = t(number === 1 ? '{count} item' : '{count} items', { count: number });
         document.getElementById('qty-minus').disabled = number <= 1;
         document.getElementById('qty-plus').disabled = number >= 20;
     }
@@ -135,7 +136,9 @@
                 category: selected.dataset.category,
                 size: size.value,
                 servings: size.dataset.servings,
-                quantity: Number(qty.value) || 1
+                quantity: Number(qty.value) || 1,
+                // The idea from the custom request page belongs to a custom cake only
+                ...(selected.value === 'custom-cake' ? {} : { occasion: '', flavours: '', idea: '' })
             });
         }
         catch (error) {
@@ -147,7 +150,7 @@
                 message.setAttribute('role', 'alert');
                 form.querySelector('.reserve__actions').before(message);
             }
-            message.textContent = 'This browser could not save your choices. Please try again.';
+            message.textContent = t('This browser could not save your choices. Please try again.');
             return;
         }
         location.href = 'reserve-details.html';

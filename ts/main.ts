@@ -9,6 +9,7 @@
    ========================================================= */
 
 const STORAGE_PREFIX = window.SodamConstants?.storagePrefix || 'sodam:';
+const translate = window.SodamI18n.t;
 const DATA_CHANGED_EVENT = window.SodamConstants?.events.dataChanged || 'sodam:data-changed';
 
 
@@ -27,7 +28,7 @@ function initMobileMenu() {
   const setOpen = (open: boolean) => {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', translate(open ? 'Close menu' : 'Open menu'));
   };
 
   toggle.addEventListener('click', () => setOpen(!isOpen()));
@@ -82,8 +83,8 @@ function warnIfStorageBlocked() {
   banner.setAttribute('role', 'alert');
   banner.innerHTML = `
     <div>
-      <p class="notice__title">Saving is turned off in this browser</p>
-      <p>Please allow site data (or leave private browsing) so reservations and creations can be saved.</p>
+      <p class="notice__title">${translate('Saving is turned off in this browser')}</p>
+      <p>${translate('Please allow site data (or leave private browsing) so reservations and creations can be saved.')}</p>
     </div>`;
 
   const host = document.querySelector('main .container') || document.querySelector('main');
@@ -112,6 +113,19 @@ window.addEventListener('pageshow', (event) => {
 });
 
 
+/* ---------- 5. Phone number in the footer ---------- */
+// Stays hidden as long as the number is the placeholder from config-service.ts
+function showPhone() {
+  const phone = window.SodamConfig?.get('phone');
+  const link = document.querySelector<HTMLAnchorElement>('[data-phone-link]');
+  if (!link || !phone || phone.includes('555 000 000')) return;
+  link.href = `tel:${phone.replace(/[^+\d]/g, '')}`;
+  link.querySelector('span')!.textContent = window.SodamI18n.ltr(phone);
+  link.hidden = false;
+}
+
+
 /* ---------- Start ---------- */
+showPhone();
 initMobileMenu();
 warnIfStorageBlocked();

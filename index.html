@@ -7,6 +7,8 @@
   <meta name="description" content="Handmade Korean-inspired pastries from a little kitchen in Algiers. Pavlovas, dome cakes and fruit & flower cream cakes, made to melt at the first bite.">
   <link rel="icon" href="assets/icons/sodam_logo.svg">
 
+  <script src="js/i18n/i18n.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
@@ -18,9 +20,11 @@
   <link rel="stylesheet" href="css/components/navbar.css">
   <link rel="stylesheet" href="css/components/section-heading.css">
   <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/path.css">
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/pages/home.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/languages.css">
 </head>
 <body class="page-home">
 
@@ -30,7 +34,7 @@
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
         <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
-        <span class="brand__name">Sodam Pastry</span>
+        <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -41,9 +45,15 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
           <li><a class="nav__link" href="creations.html">Creations</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
         <a class="btn btn--primary" href="reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -90,10 +100,6 @@
       <path class="s-taupe" d="M32 36C12 26 18 4 32 4S52 26 32 36M32 36C23 24 25 4 32 4S41 24 32 36M32 4V36"/>
       <rect class="f-gold" x="28.500" y="35" width="7" height="26" rx="3.500"/>
     </symbol>
-    <symbol id="p-swirl" viewBox="0 0 40 32" overflow="visible">
-      <path class="f-white s-edge" d="M2 18C1 8 12 2 24 2C34 2 40 9 38 18C36 27 26 31 15 30C7 29 3 25 2 18Z"/>
-      <path class="s-ridge" d="M6 19C8 11 18 7 31 8M10 25C12 16 22 12 35 14M18 28C20 21 27 18 36 20"/>
-    </symbol>
     <symbol id="p-piping" viewBox="0 0 64 64">
       <path class="f-linen" d="M14 5C24 2 40 2 50 5L38 43H26Z"/>
       <path class="s-white" d="M23 9L29 38M41 9L35 38"/>
@@ -118,7 +124,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <canvas class="petals" data-petals="18" aria-hidden="true"></canvas>
 
-      <!-- Little pastries floating around the title. home-motion.js moves them with the scroll and the mouse. -->
+      <!-- Little pastries floating around the title. They float by themselves (home.css) and lean with the mouse. -->
       <div class="hero__treats" aria-hidden="true">
         <span class="hero__treat hero__treat--a" data-depth="0.5" style="--i: 0"><svg><use href="#p-whisk"/></svg></span>
         <span class="hero__treat hero__treat--b" data-depth="0.9" style="--i: 1"><svg><use href="#p-strawberry"/></svg></span>
@@ -132,10 +138,8 @@
 
       <div class="container hero__inner">
         <p class="eyebrow hero__rise" style="--i: 0">From a little kitchen in Algiers</p>
-        <h1 class="hero__title" id="hero-title">
-            <span class="hero__word" style="--i: 0">A</span> <span class="hero__word" style="--i: 1">little</span> <span class="hero__word" style="--i: 2">cloud</span>
-            <br><span class="hero__word" style="--i: 3">of</span> <span class="hero__word" style="--i: 4">sweetness</span>
-        </h1>
+        <!-- preferences.js splits the lines into words, so that each one can appear by itself -->
+        <h1 class="hero__title" id="hero-title" data-lines="A little cloud|of sweetness">A little cloud <br>of sweetness</h1>
         <svg class="hero__piping" viewBox="0 0 340 40" aria-hidden="true">
           <path class="hero__piping-shade" pathLength="1" d="M8 26c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8"/>
           <path class="hero__piping-cream" pathLength="1" d="M8 26c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8c14 -26 30 -20 26 -4c-3 12 -18 8 -12 -4c5 -10 18 -6 22 8"/>
@@ -266,6 +270,8 @@
     <!-- ============ SIGNATURES ============ -->
     <section class="section" id="signatures" aria-labelledby="signatures-title">
       <div class="container">
+        <svg class="sticker sticker--left" viewBox="0 0 64 64" style="--i: 0" aria-hidden="true"><use href="#p-macaron"/></svg>
+        <svg class="sticker sticker--right" viewBox="0 0 64 64" style="--i: 1" aria-hidden="true"><use href="#p-berry"/></svg>
         <header class="section-heading section-heading--center" data-reveal>
           <p class="eyebrow">A few of our favourites</p>
           <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
@@ -278,6 +284,31 @@
       </div>
     </section>
 
+    <!-- ============ MADE BY HAND ============ -->
+    <section class="section handmade" id="handmade" aria-labelledby="handmade-title">
+      <div class="container handmade__inner">
+        <div class="handmade__text">
+          <header class="section-heading" data-reveal>
+            <p class="eyebrow">Two hands, one little kitchen</p>
+            <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
+            <h2 class="section-heading__title" id="handmade-title">Everything is made by hand</h2>
+            <p class="section-heading__intro">No machines lined up, no frozen cakes. Every layer, every swirl and every ribbon passes through the same two hands.</p>
+          </header>
+
+          <ul class="handmade__list" data-reveal-group>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#p-whisk"/></svg><div><h3>Baked for you</h3><p>We start when you order. Nothing waits on a shelf.</p></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#p-piping"/></svg><div><h3>Piped one by one</h3><p>Every ribbon of cream is drawn by hand, so no two cakes are twins.</p></div></li>
+            <li><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#p-strawberry"/></svg><div><h3>Finished with fresh fruit</h3><p>Chosen, washed and placed the same day, just before your box is closed.</p></div></li>
+          </ul>
+        </div>
+
+        <figure class="handmade__photo" data-reveal>
+          <img src="assets/images/custom-cake.jpg" alt="A hand piping a border of pink cream on a small white cake" width="800" height="1000" loading="lazy">
+          <figcaption class="handmade__stamp"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#p-cookie"/></svg>100% handmade</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section class="section section--cream about" id="about" aria-labelledby="about-title">
       <div class="icing" aria-hidden="true"></div>
@@ -285,6 +316,7 @@
         <figure class="polaroid polaroid--about" data-reveal>
           <img src="assets/images/dessert-box.jpg" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600" loading="lazy">
           <figcaption class="polaroid__caption">from my little kitchen, to your table ♡</figcaption>
+          <svg class="sticker sticker--photo" viewBox="0 0 64 64" style="--i: 0" aria-hidden="true"><use href="#p-strawberry"/></svg>
         </figure>
 
         <div class="about__text">
@@ -298,6 +330,7 @@
           <p data-reveal>Sodam is a home-based pastry kitchen in Algiers, inspired by the gentle beauty of Korean cafés. Fresh fruit, delicate cream and thoughtful little details come together, one small batch at a time.</p>
           <p data-reveal>For birthdays, afternoon tea, or simply because. Something handmade, for someone you love.</p>
           <p class="about__sign" data-reveal>Made slowly. Shared happily.</p>
+          <a class="btn btn--secondary about__more" href="about.html" data-reveal>Our little story <span class="btn__arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -305,34 +338,41 @@
     <!-- ============ HOW TO ORDER ============ -->
     <section class="section" id="how-to-order" aria-labelledby="steps-title">
       <div class="container">
+        <svg class="sticker sticker--left" viewBox="0 0 64 64" style="--i: 0" aria-hidden="true"><use href="#p-whisk"/></svg>
+        <svg class="sticker sticker--right" viewBox="0 0 64 64" style="--i: 1" aria-hidden="true"><use href="#p-cookie"/></svg>
         <header class="section-heading section-heading--center" data-reveal>
-          <p class="eyebrow">Three gentle little steps</p>
+          <p class="eyebrow">Four gentle little steps</p>
           <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
           <h2 class="section-heading__title" id="steps-title">A little joy, on its way to you</h2>
         </header>
 
-        <ol class="steps" data-reveal-group>
-          <li class="step-ticket">
-            <span class="step-ticket__no">No. 01</span>
-            <img class="step-ticket__icon" src="assets/icons/cake.svg" alt="" width="24" height="24">
-            <h3 class="step-ticket__title">Choose</h3>
-            <p>Find a little favourite in our creations, or dream up something of your own.</p>
+        <ol class="path" data-reveal-group>
+          <li class="path__step">
+            <span class="path__dot"><img src="assets/icons/cake.svg" alt="" width="28" height="28"></span>
+            <h3 class="path__title">Choose</h3>
+            <p>Find a little favourite in our creations, or describe the cake you are dreaming of.</p>
           </li>
-          <li class="step-ticket">
-            <span class="step-ticket__no">No. 02</span>
-            <img class="step-ticket__icon" src="assets/icons/calendar.svg" alt="" width="24" height="24">
-            <h3 class="step-ticket__title">Reserve</h3>
-            <p>Tell us your date and the little details. Please allow at least 48 hours.</p>
+          <li class="path__step">
+            <span class="path__dot"><img src="assets/icons/calendar.svg" alt="" width="28" height="28"></span>
+            <h3 class="path__title">Reserve</h3>
+            <p>Pick your day and tell us the little details. 48 hours ahead, 5 days for a custom cake.</p>
           </li>
-          <li class="step-ticket">
-            <span class="step-ticket__no">No. 03</span>
-            <img class="step-ticket__icon" src="assets/icons/gift.svg" alt="" width="24" height="24">
-            <h3 class="step-ticket__title">Enjoy</h3>
-            <p>We’ll confirm everything with you. Then, a beautiful box of joy awaits.</p>
+          <li class="path__step">
+            <span class="path__dot"><img src="assets/icons/chat.svg" alt="" width="28" height="28"></span>
+            <h3 class="path__title">Sodam confirms</h3>
+            <p>We contact you to agree on the design and the price. A deposit then keeps your date.</p>
+          </li>
+          <li class="path__step">
+            <span class="path__dot"><img src="assets/icons/gift.svg" alt="" width="28" height="28"></span>
+            <h3 class="path__title">Enjoy</h3>
+            <p>Your box is made by hand, just in time. Collect it, or have it delivered in Algiers.</p>
           </li>
         </ol>
 
-        <a class="btn btn--primary steps__action" href="reserve-pastry.html">Start a reservation <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        <div class="path__actions">
+          <a class="btn btn--primary" href="reserve-pastry.html">Start a reservation <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--secondary" href="how-to-order.html">All the details <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -357,22 +397,18 @@
       </div>
     </section>
 
-  </main>
-
-  <!-- ============ LITTLE CREME CHANTILLY ============ -->
-  <!-- Decoration only. home-motion.js shows it, moves it down the page with the scroll,
-       and adds a topping (.has-1, .has-2, .has-3) along the way. -->
-  <div class="piper" aria-hidden="true" hidden>
-    <svg class="piper__line"></svg>
-    <div class="piper__hand">
-      <span class="piper__says">follow me ♡</span>
+    <!-- ============ A DASHED LINE OF CREAM ============ -->
+    <!-- Decoration only. home-motion.js shows it, draws the line through the sections and moves the bag. -->
+    <div class="trail" aria-hidden="true" hidden>
+      <svg class="trail__line"></svg>
+      <svg class="trail__end" viewBox="0 0 64 64"><use href="#p-cupcake"/></svg>
       <!-- The tip of the nozzle is at 40,150: the bag leans and moves around that point -->
-      <svg class="piper__tool" viewBox="0 0 80 156">
+      <svg class="trail__bag" viewBox="0 0 80 156">
         <defs>
-          <linearGradient id="piper-steel">
+          <linearGradient id="nozzle-steel">
             <stop class="stop-taupe" offset="0"/><stop class="stop-linen" offset="0.22"/><stop class="stop-white" offset="0.4"/><stop class="stop-beige" offset="0.62"/><stop class="stop-taupe" offset="1"/>
           </linearGradient>
-          <linearGradient id="piper-bag">
+          <linearGradient id="bag-cloth">
             <stop class="stop-linen" offset="0"/><stop class="stop-white" offset="0.3"/><stop class="stop-white" offset="0.62"/><stop class="stop-linen" offset="1"/>
           </linearGradient>
         </defs>
@@ -380,45 +416,68 @@
         <path class="f-white s-edge" d="M30 132C27 140 31 145 36 147C37 152 42 154 43 149C50 146 53 139 50 132Z"/>
         <path class="s-ridge" d="M35 134C34 139 36 143 39 146M40 134V145M45 134C46 139 44 143 42 146"/>
         <!-- Bag: gathered top, tie, full body -->
-        <g class="piper__bag">
-          <path class="s-edge" style="fill: url(#piper-bag)" d="M36 24C30 16 25 10 21 3C28 6 32 4 37 1C41 5 46 5 52 2C56 6 59 5 62 4C56 11 50 17 45 24Z"/>
-          <path class="s-edge" style="fill: url(#piper-bag)" d="M35 23C20 30 7 40 8 55C9 70 20 84 25 98H55C60 84 71 70 72 55C73 40 60 30 46 23Z"/>
+        <g class="trail__cloth">
+          <path class="s-edge" style="fill: url(#bag-cloth)" d="M36 24C30 16 25 10 21 3C28 6 32 4 37 1C41 5 46 5 52 2C56 6 59 5 62 4C56 11 50 17 45 24Z"/>
+          <path class="s-edge" style="fill: url(#bag-cloth)" d="M35 23C20 30 7 40 8 55C9 70 20 84 25 98H55C60 84 71 70 72 55C73 40 60 30 46 23Z"/>
           <path class="s-ridge" d="M36 28C27 36 20 45 21 58M45 28C55 36 60 46 59 60M40 29C38 37 37 43 38 52M28 80C29 86 31 91 32 96M51 82C50 87 49 92 48 96M31 6L38 21M49 6L43 21"/>
           <path class="s-rose" stroke-width="4" d="M34 24C38 26 43 26 47 24"/>
         </g>
         <!-- Star nozzle -->
-        <path fill="url(#piper-steel)" class="piper__steel" d="M23 94C33 98 47 98 57 94L50 134L47 129L43.500 136L40 130L36.500 136L33 129L30 134Z"/>
+        <path fill="url(#nozzle-steel)" class="trail__steel" d="M23 94C33 98 47 98 57 94L50 134L47 129L43.500 136L40 130L36.500 136L33 129L30 134Z"/>
         <path class="s-taupe" stroke-width="1" d="M33 129L34 120M40 130V120M47 129L46 120" opacity="0.7"/>
         <path class="s-white" d="M35 101L36.500 118"/>
-        <path class="piper__rim" d="M22.500 94C33 98.500 47 98.500 57.500 94"/>
+        <path class="trail__rim" d="M22.500 94C33 98.500 47 98.500 57.500 94"/>
       </svg>
     </div>
-  </div>
+
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__top">
-        <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-          <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
-          <span>
-            <span class="site-footer__title">A Quiet Abundance of Joy</span>
-            <span class="site-footer__sub">Handmade with care · Algiers</span>
-          </span>
-        </a>
-
-        <div class="site-footer__links">
-          <a href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener">Instagram · @sodam_pastry ↗</a>
-          <a href="contact.html">Contact us · Orders require 48h notice</a>
+        <div class="site-footer__about">
+          <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
+            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+          </a>
+          <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
+          <p class="site-footer__sub">Orders require 48h notice</p>
+          <p class="site-footer__sub">Made to order, in small batches</p>
+          <div class="site-footer__social">
+            <a class="pill" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"> <span translate="no" dir="ltr">@sodam_pastry</span></a>
+            <!-- main.ts shows this one when the real phone number is in config-service.ts -->
+            <a class="pill" data-phone-link hidden><img src="assets/icons/chat.svg" alt="" width="16" height="16"> <span translate="no"></span></a>
+          </div>
         </div>
+
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="creations.html">Creations</a>
+          <a href="custom-request.html">Custom request</a>
+          <a href="track-order.html">Track my order</a>
+          <a href="questions.html">Questions</a>
+          <a href="delivery.html">Delivery &amp; exchanges</a>
+          <a href="care-guide.html">Care guide</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-to-order.html">How to order</a>
+        </nav>
       </div>
 
       <div class="site-footer__bottom">
-        <small>© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
+        <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
       </div>
     </div>
   </footer>
+  <script src="js/i18n/fr.js" defer></script>
+  <script src="js/i18n/ar.js" defer></script>
+  <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
   <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>

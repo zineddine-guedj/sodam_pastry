@@ -70,6 +70,9 @@
         set('look-when', `${fmtDate(record.date)} · ${(record.time || '').replace('-', '–')}`);
         set('look-pastry', `${record.pastryName || 'Pastry'} · ${record.size || ''}`);
         set('look-servings', `${record.servings || record.size || ''} · ${record.quantity || 1} ${Number(record.quantity) === 1 ? 'item' : 'items'}`);
+        const idea = document.getElementById('look-idea');
+        idea.hidden = !record.idea;
+        idea.textContent = `Idea: ${[record.occasion, record.flavours, record.idea].filter(Boolean).join(' · ')}`;
         set('look-message', record.message ? `Message: “${record.message}”` : 'No cake message.');
         set('look-allergies', record.allergies || 'No allergies or special requests.');
         set('look-photo', `Inspiration photos: ${record.inspiration?.length || 0}`);

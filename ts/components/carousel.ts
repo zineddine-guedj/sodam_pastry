@@ -3,10 +3,11 @@
     if (!track) return { show: () => {} };
     const slides = [...track.children];
     let current = 0;
+    const side = document.dir === 'rtl' ? -1 : 1; // right to left pages scroll towards negative numbers
     function show(index: number, smooth = true) {
       if (!slides.length) return;
       current = (index + slides.length) % slides.length;
-      track!.scrollTo({ left: current * track!.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      track!.scrollTo({ left: side * current * track!.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
       thumbs?.querySelectorAll('[data-slide]').forEach((button, i) => {
         button.classList.toggle('is-active', i === current);
         button.setAttribute('aria-current', i === current ? 'true' : 'false');
@@ -22,7 +23,7 @@
     previous?.addEventListener('click', () => show(current - 1));
     next?.addEventListener('click', () => show(current + 1));
     track.addEventListener('scroll', () => {
-      const index = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      const index = Math.round(Math.abs(track.scrollLeft) / Math.max(1, track.clientWidth));
       if (index !== current) { current = index; show(index, false); }
     }, { passive: true });
     show(0, false);

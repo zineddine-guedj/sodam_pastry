@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Front-end website for Sodam Pastry",
+  "type": "module",
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:i18n": "npm run build && node tools/check-translations.ts"
   },
   "devDependencies": {
     "typescript": "^7.0.2"

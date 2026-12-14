@@ -7,6 +7,8 @@
   <meta name="description" content="A little garden of sweetness, where every bite feels like a summer dream. Soft vanilla sponge, whipped cream and seasonal fruit, handmade in Algiers.">
   <link rel="icon" href="assets/icons/sodam_logo.svg">
 
+  <script src="js/i18n/i18n.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
@@ -20,6 +22,7 @@
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/pages/creation-detail.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/languages.css">
 </head>
 <body class="page-creation-detail">
 
@@ -29,7 +32,7 @@
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
         <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
-        <span class="brand__name">Sodam Pastry</span>
+        <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -40,9 +43,15 @@
         <ul class="nav__list">
           <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link" href="creations.html" aria-current="page">Creations</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
         <a class="btn btn--primary" href="reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -126,23 +135,42 @@
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__top">
-        <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-          <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
-          <span>
-            <span class="site-footer__title">A Quiet Abundance of Joy</span>
-            <span class="site-footer__sub">Handmade with care · Algiers</span>
-          </span>
-        </a>
-
-        <div class="site-footer__links">
-          <a href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener">Instagram · @sodam_pastry ↗</a>
-          <a href="contact.html">Contact us · Orders require 48h notice</a>
+        <div class="site-footer__about">
+          <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
+            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+          </a>
+          <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
+          <p class="site-footer__sub">Orders require 48h notice</p>
+          <p class="site-footer__sub">Made to order, in small batches</p>
+          <div class="site-footer__social">
+            <a class="pill" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"> <span translate="no" dir="ltr">@sodam_pastry</span></a>
+            <!-- main.ts shows this one when the real phone number is in config-service.ts -->
+            <a class="pill" data-phone-link hidden><img src="assets/icons/chat.svg" alt="" width="16" height="16"> <span translate="no"></span></a>
+          </div>
         </div>
+
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="creations.html">Creations</a>
+          <a href="custom-request.html">Custom request</a>
+          <a href="track-order.html">Track my order</a>
+          <a href="questions.html">Questions</a>
+          <a href="delivery.html">Delivery &amp; exchanges</a>
+          <a href="care-guide.html">Care guide</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-to-order.html">How to order</a>
+        </nav>
       </div>
 
       <div class="site-footer__bottom">
-        <small>© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
+        <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -155,6 +183,9 @@
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
   </div>
+  <script src="js/i18n/fr.js" defer></script>
+  <script src="js/i18n/ar.js" defer></script>
+  <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
   <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>

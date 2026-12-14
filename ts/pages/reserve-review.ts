@@ -1,4 +1,5 @@
 (function () {
+  const { t, ltr } = window.SodamI18n;
   const form = document.getElementById('review-form');
   if (!form) return;
   const draftStore = window.ReservationDraft;
@@ -6,18 +7,24 @@
   const incomplete = draftStore?.firstIncompletePage(draft);
   if (incomplete) { location.replace(incomplete); return; }
   const summary: Partial<ReservationSummary> = window.ReservationTemplates?.summary(draft) || {};
-  const set = window.ReservationTemplates?.setText || ((id: string, value?: string | null) => { const node = document.getElementById(id); if (node) node.textContent = value || 'Not provided'; });
+  const set = window.ReservationTemplates?.setText || ((id: string, value?: string | null) => { const node = document.getElementById(id); if (node) node.textContent = value || t('Not provided'); });
   set('receipt-pastry', summary.pastry);
   set('receipt-size', summary.size);
-  set('receipt-when', `${summary.date || 'Date not selected'} · ${summary.time || ''}`);
-  set('receipt-where', `${summary.fulfilment || 'Delivery'} · ${draft.city || 'Algiers'}`);
+  set('receipt-when', `${summary.date || ''} · ${summary.time || ''}`);
+  set('receipt-where', `${summary.fulfilment || ''} · ${draft.city || t('Algiers')}`);
   set('receipt-name', draft.name);
-  set('receipt-phone', draft.phone);
-  set('receipt-address', summary.address, 'Address not provided');
-  set('receipt-message', draft.message ? `“${draft.message}”` : 'No cake message added.');
-  set('receipt-allergies', draft.allergies || 'No allergies or special requests added.');
-  set('receipt-photo', `Inspiration photos: ${draft.inspiration?.length || 0}`);
-  set('contact-check', `${draft.name || 'Customer'} · WhatsApp ${draft.phone || ''}${draft.email ? ` · ${draft.email}` : ' · Optional email omitted.'}`);
+  set('receipt-phone', ltr(draft.phone || ''));
+  set('receipt-address', summary.address, t('Address not provided'));
+  const idea = document.getElementById('receipt-idea');
+  if (idea && draft.idea) {
+    set('receipt-idea-text', draft.idea);
+    set('receipt-idea-more', [draft.occasion && t(draft.occasion), draft.flavours].filter(Boolean).join(' · '), ' ');
+    idea.hidden = false;
+  }
+  set('receipt-message', draft.message ? `“${draft.message}”` : t('No cake message added.'));
+  set('receipt-allergies', draft.allergies || t('No allergies or special requests added.'));
+  set('receipt-photo', t('Inspiration photos: {count}', { count: draft.inspiration?.length || 0 }));
+  set('contact-check', [draft.name, ltr(draft.phone || ''), draft.email].filter(Boolean).join(' · '));
 
   set('deposit-percent', String(window.SodamConfig.get('depositPercent')));
 
@@ -42,7 +49,7 @@
       const sendButton = document.getElementById('send-btn') as HTMLButtonElement;
       sendButton.disabled = false;
       sendButton.removeAttribute('aria-busy');
-      problem.textContent = 'We could not save this request in your browser. Please try again or contact us on Instagram.';
+      problem.textContent = t('We could not save this request in your browser. Please try again or contact us on Instagram.');
       problem.hidden = false;
     }
   });

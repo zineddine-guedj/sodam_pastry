@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Sodam Pastry</title>
+  <meta name="description" content="Sodam means a quiet abundance. Meet the little home kitchen in Algiers that makes Korean-inspired pastries by hand.">
+  <link rel="icon" href="assets/icons/sodam_logo.svg">
+
+  <script src="js/i18n/i18n.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/section-heading.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/pages/info.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/languages.css">
+</head>
+<body class="page-about">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
+        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <span class="brand__tagline">A Quiet Abundance of Joy</span>
+        <span class="brand__name" translate="no">Sodam Pastry</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="creations.html">Creations</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
+          <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
+        <a class="btn btn--primary" href="reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container info">
+
+      <div class="story">
+        <div>
+          <header class="section-heading">
+        <p class="eyebrow">The heart behind the sweetness</p>
+        <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
+        <h1 class="section-heading__title" id="page-title">Small kitchen. Abundant joy.</h1>
+        <p class="section-heading__intro">Sodam is a home-based pastry kitchen in Algiers, inspired by the gentle beauty of Korean cafés.</p>
+      </header>
+          <p class="story__meaning"><span lang="ko">소담</span> means a quiet abundance, simple, generous, and full of joy.</p>
+          <p>Fresh fruit, delicate cream and thoughtful little details come together, one small batch at a time.</p>
+          <p>For birthdays, afternoon tea, or simply because. Something handmade, for someone you love.</p>
+        </div>
+        <figure class="polaroid">
+          <img src="assets/images/dessert-box.jpg" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600">
+          <figcaption class="polaroid__caption">from my little kitchen, to your table ♡</figcaption>
+        </figure>
+      </div>
+
+      <ul class="info-tiles">
+        <li class="info-tile">
+          <img class="info-tile__icon" src="assets/icons/heart.svg" alt="" width="28" height="28">
+          <h2 class="info-tile__title">Made by hand</h2>
+          <p>No production line. The same two hands bake, whip, pipe and tie the ribbon.</p>
+        </li>
+        <li class="info-tile">
+          <img class="info-tile__icon" src="assets/icons/calendar-heart.svg" alt="" width="28" height="28">
+          <h2 class="info-tile__title">Made for your day</h2>
+          <p>Nothing waits on a shelf. Your order is made for your date, and only then.</p>
+        </li>
+        <li class="info-tile">
+          <img class="info-tile__icon" src="assets/icons/sparkle.svg" alt="" width="28" height="28">
+          <h2 class="info-tile__title">Made slowly</h2>
+          <p>We take only a few orders a day, so each one gets the time it needs.</p>
+        </li>
+      </ul>
+
+      <section class="next-card" aria-labelledby="next-title">
+        <h2 class="next-card__title" id="next-title">Come and say hello</h2>
+        <p>Have a look at our creations, or tell us about your idea.</p>
+        <div class="next-card__actions">
+          <a class="btn btn--primary" href="creations.html">See creations <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--secondary" href="custom-request.html">Custom request <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__about">
+          <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
+            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+          </a>
+          <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
+          <p class="site-footer__sub">Orders require 48h notice</p>
+          <p class="site-footer__sub">Made to order, in small batches</p>
+          <div class="site-footer__social">
+            <a class="pill" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"> <span translate="no" dir="ltr">@sodam_pastry</span></a>
+            <!-- main.ts shows this one when the real phone number is in config-service.ts -->
+            <a class="pill" data-phone-link hidden><img src="assets/icons/chat.svg" alt="" width="16" height="16"> <span translate="no"></span></a>
+          </div>
+        </div>
+
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="creations.html">Creations</a>
+          <a href="custom-request.html">Custom request</a>
+          <a href="track-order.html">Track my order</a>
+          <a href="questions.html">Questions</a>
+          <a href="delivery.html">Delivery &amp; exchanges</a>
+          <a href="care-guide.html">Care guide</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-to-order.html">How to order</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <p class="site-footer__script">a little sweetness, a little joy.</p>
+        <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky reserve bar: visible on mobile and tablet, hidden from 1024px up -->
+  <div class="sticky-reserve">
+    <p class="sticky-reserve__text">
+      <span class="sticky-reserve__title">Made just for you</span>
+      <span class="sticky-reserve__sub">48h notice</span>
+    </p>
+    <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <script src="js/i18n/fr.js" defer></script>
+  <script src="js/i18n/ar.js" defer></script>
+  <script src="js/components/preferences.js" defer></script>
+  <script src="js/utils/constant.js" defer></script>
+  <script src="js/utils/dom.js" defer></script>
+  <script src="js/utils/storage.js" defer></script>
+  <script src="js/utils/format.js" defer></script>
+  <script src="js/utils/validator.js" defer></script>
+  <script src="js/utils/whatsapp.js" defer></script>
+  <script src="js/utils/image-utils.js" defer></script>
+  <script src="js/services/config-service.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

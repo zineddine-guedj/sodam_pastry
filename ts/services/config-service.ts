@@ -24,7 +24,7 @@
   }
   function noticeFor(category?: CreationCategory) {
     const hours = category === 'custom-cakes' ? Math.max(current.noticeHours, current.customCakeNoticeDays * 24) : current.noticeHours;
-    return { hours, label: hours > 48 && hours % 24 === 0 ? `${hours / 24} days` : `${hours} hours` };
+    return { hours, label: hours > 48 && hours % 24 === 0 ? window.SodamI18n.t('{count} days', { count: hours / 24 }) : window.SodamI18n.t('{count} hours', { count: hours }) };
   }
   window.SodamConfig = { defaults, load, get, set, noticeFor };
 })();

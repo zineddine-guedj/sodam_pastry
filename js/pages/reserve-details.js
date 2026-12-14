@@ -1,5 +1,6 @@
 "use strict";
 (function () {
+    const { t, locale } = window.SodamI18n;
     const form = document.getElementById('details-form');
     if (!form)
         return;
@@ -15,7 +16,7 @@
     const dateValue = document.getElementById('date-value');
     const notice = window.SodamConfig.noticeFor(draft.category).label;
     const note = document.querySelector('.calendar__note');
-    const noteText = `Please allow at least ${notice}. Dates remain subject to availability.`;
+    const noteText = t('Please allow at least {notice}. Dates remain subject to availability.', { notice });
     const isFull = (date) => Boolean(window.ReservationsStore?.isFull(date));
     const minBookingAt = draftStore.earliestStart(draft);
     const minDate = new Date(minBookingAt.getFullYear(), minBookingAt.getMonth(), minBookingAt.getDate());
@@ -30,15 +31,21 @@
     if (pastrySummary && draft.pastryName)
         pastrySummary.textContent = `${reservationSummary.pastry} · ${reservationSummary.size}`;
     function toYmd(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
-    function formatDate(date) { return date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    function formatDate(date) { return date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
     function paintChosen() {
         if (!chosen)
             return;
         selectedDate.value = formatDate(chosen);
         dateValue.value = toYmd(chosen);
     }
+    // Names of the days in the language of the page. 1 January 2024 was a Monday.
+    document.querySelectorAll('.calendar__table th abbr').forEach((day, index) => {
+        const date = new Date(2024, 0, index + 1);
+        day.title = date.toLocaleDateString(locale, { weekday: 'long' });
+        day.textContent = date.toLocaleDateString(locale, { weekday: 'narrow' });
+    });
     function renderCalendar() {
-        monthLabel.textContent = month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        monthLabel.textContent = month.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
         calendarBody.replaceChildren();
         const firstDay = (new Date(month.getFullYear(), month.getMonth(), 1).getDay() + 6) % 7;
         const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
@@ -59,7 +66,7 @@
             button.textContent = String(day);
             const full = isFull(toYmd(date));
             button.classList.toggle('is-full', full);
-            button.setAttribute('aria-label', `${formatDate(date)}${full ? ', fully booked' : ''}`);
+            button.setAttribute('aria-label', full ? t('{date}, fully booked', { date: formatDate(date) }) : formatDate(date));
             const today = new Date();
             if (toYmd(today) === button.dataset.date)
                 button.classList.add('is-today');
@@ -98,8 +105,8 @@
         renderCalendar();
     });
     const problem = draft.date ? draftStore.dateProblem(draft) : null;
-    note.textContent = problem === 'full' ? 'That day has just filled up. Please choose another one.'
-        : problem === 'notice' ? `Your earlier date is now too soon. Please choose a new date or time, at least ${notice} from now.`
+    note.textContent = problem === 'full' ? t('That day has just filled up. Please choose another one.')
+        : problem === 'notice' ? t('Your earlier date is now too soon. Please choose a new date or time, at least {notice} from now.', { notice })
             : noteText;
     if (chosen)
         paintChosen();
@@ -140,30 +147,30 @@
             const li = document.createElement('li');
             const img = document.createElement('img');
             img.src = src;
-            img.alt = `Inspiration photo ${index + 1}`;
+            img.alt = t('Inspiration photo {number}', { number: index + 1 });
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.dataset.removePhoto = String(index);
-            remove.textContent = 'Remove';
-            remove.setAttribute('aria-label', `Remove inspiration photo ${index + 1}`);
+            remove.textContent = t('Remove');
+            remove.setAttribute('aria-label', t('Remove inspiration photo {number}', { number: index + 1 }));
             li.append(img, remove);
             uploadList.append(li);
         });
         uploadStatus.textContent = photos.length
-            ? `${photos.length} inspiration photo${photos.length === 1 ? '' : 's'} ready.`
-            : 'Photos are optional. Each image is resized before it is saved.';
+            ? t('Inspiration photos ready: {count}', { count: photos.length })
+            : t('Photos are optional. Each image is resized before it is saved.');
     }
     uploadInput?.addEventListener('change', async () => {
         const selectedFiles = [...uploadInput.files];
         uploadInput.disabled = true;
-        uploadStatus.textContent = `Preparing ${selectedFiles.length} photo${selectedFiles.length === 1 ? '' : 's'}…`;
+        uploadStatus.textContent = t('Preparing your photos…');
         try {
             for (const file of selectedFiles)
                 photos.push(await window.SodamImages.read(file, { maxDimension: 1000, quality: 0.72 }));
             renderPhotos();
         }
         catch (error) {
-            uploadStatus.textContent = error.message || 'Could not read the selected photo.';
+            uploadStatus.textContent = error.message || t('Could not read the selected photo.');
         }
         finally {
             uploadInput.disabled = false;
@@ -185,7 +192,7 @@
     form.addEventListener('submit', event => {
         event.preventDefault();
         if (!chosen) {
-            note.textContent = 'Choose a preferred date to continue.';
+            note.textContent = t('Choose a preferred date to continue.');
             document.getElementById('cal-month').focus();
             return;
         }
@@ -196,14 +203,14 @@
         const startHour = Number(timeValue.slice(0, 2));
         const requestedAt = new Date(chosen.getFullYear(), chosen.getMonth(), chosen.getDate(), startHour);
         if (requestedAt < minBookingAt) {
-            note.textContent = 'Please choose a time at least ' + notice + ' from now, subject to availability.';
+            note.textContent = t('Please choose a time at least {notice} from now, subject to availability.', { notice });
             return;
         }
         try {
-            draftStore?.update({ date: toYmd(chosen), dateLabel: formatDate(chosen), time: timeValue, fulfilment: fulfilmentValue, message: message.value.trim(), allergies: allergies.value.trim(), inspiration: photos });
+            draftStore?.update({ date: toYmd(chosen), time: timeValue, fulfilment: fulfilmentValue, message: message.value.trim(), allergies: allergies.value.trim(), inspiration: photos });
         }
         catch (error) {
-            note.textContent = 'This browser could not save your details. Remove some inspiration photos and try again.';
+            note.textContent = t('This browser could not save your details. Remove some inspiration photos and try again.');
             return;
         }
         location.href = 'reserve-contact.html';

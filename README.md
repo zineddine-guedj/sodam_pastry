@@ -19,6 +19,13 @@ Built with plain HTML, CSS, and TypeScript. The TypeScript in `ts/` compiles to 
 | Reservation: review | `reserve-review.html` |
 | Reservation confirmation | `thank-you.html` |
 | Contact | `contact.html` |
+| How to order | `how-to-order.html` |
+| Custom request | `custom-request.html` |
+| Track my order | `track-order.html` |
+| Questions | `questions.html` |
+| Delivery & exchanges | `delivery.html` |
+| Care guide | `care-guide.html` |
+| About | `about.html` |
 | Admin login | `admin/login.html` |
 | Admin creations | `admin/creations.html` |
 | Admin reservations | `admin/reservations.html` |
@@ -41,6 +48,7 @@ Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
 | `npm run build` | Type-check and compile `ts/` into `js/` |
 | `npm run watch` | Recompile on every save |
 | `npm run typecheck` | Type-check only |
+| `npm run check:i18n` | Build, then list every text without a French or Arabic translation |
 
 Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committed so the site can be served without a build, so run `npm run build` before committing.
 
@@ -58,16 +66,19 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 │   ├── base/                         # reset, variables, typography
 │   ├── components/                   # shared component styles
 │   ├── pages/                        # page-specific styles
+│   ├── languages.css                 # Arabic fonts and right-to-left details
 │   └── responsive.css                # responsive adjustments
 ├── js/                               # compiled output, do not edit
 ├── ts/
 │   ├── components/                   # shared UI components
+│   ├── i18n/                         # language choice, French and Arabic texts
 │   ├── pages/                        # page behavior
 │   ├── services/                     # data, auth, and config services
 │   ├── templates/                    # rendered UI templates
 │   ├── types/                        # shared data and window.* types
 │   └── utils/                        # storage, validation, formatting
 ├── data/                             # optional JSON configuration/data
+├── tools/                            # translation checker
 ├── package.json                      # build scripts
 └── tsconfig.json                     # TypeScript settings
 ```
@@ -87,20 +98,37 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 | Dusty rose | `#E0B4B4` | Small details and hover states |
 | Rosewood | `#9B5A63` | Highlights |
 
+The gradients (`--gradient-*` and `--color-blush*` in `css/base/variables.css`) are mixes of these colours only.
+
 Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings and intro lines, Montserrat for labels and navigation, Nunito for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
+
+## Languages
+
+English, French and Arabic. The visitor's choice is saved in the browser; the first visit follows the browser's language. `?lang=fr` in an address also works. The owner pages stay in English (`data-fixed-language`).
+
+- Write the **English** text in the HTML, or in `t('…')` in a script. That text is the key in `ts/i18n/fr.ts` and `ts/i18n/ar.ts`.
+- After changing a text, run `npm run check:i18n` and fill in what it lists.
+- `translate="no"` keeps a text as it is.
+- Creations and names typed by the owner are shown as written, in every language.
+- Arabic is right to left. Use `margin-inline-start`, `text-align: end` and similar in CSS, not left and right.
+
+## Pausing the animations
+
+The button in the footer of every public page sets `data-motion="paused"` on `<html>` and is remembered. `css/base/reset.css` then stops all animations, and the home page shows its still version.
 
 ## Home page motion
 
-The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. A piping bag follows the visitor down the page and pipes a line of crème chantilly. There is no animation library.
+The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. A small piping bag draws a dashed line of cream through the page: down the margins, gently across between two sections, and into a cupcake at the end. There is no animation library.
 
 | Part | Where |
 |---|---|
 | Pastry drawings and cake | Inline SVG in `index.html`, coloured only with the design tokens |
 | Styles and entrance animations | `css/pages/home.css` |
-| Scroll, petals, mouse movement, and the piping bag | `ts/pages/home-motion.ts` |
+| Scroll, petals, mouse movement, and the dashed line | `ts/pages/home-motion.ts` |
 
 - Each cake `.piece` moves between its `data-from` and `data-to` (0 is when the section comes into view, 1 its end). The length of the scene is the height of `.making.is-live`. The cake is made once per visit to the page: scrolling back up never takes it apart.
 - Add `data-reveal` to an element, or `data-reveal-group` to a list, to make it appear on scroll.
+- The dashed line is laid from the sections that are visible, so a new `<section>` with a `.container` inside `<main>` is included by itself.
 - With reduced motion or without JavaScript, the page shows the finished cake and all the text. Keep it that way when adding effects.
 
 ## Data and prototype limitations
@@ -110,6 +138,7 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 - **Creations** published in the admin are visible only in that same browser. Every other visitor sees an empty gallery and no creations on the home page.
 - **The daily limit** only counts reservations made in the same browser. The backend must count them for everyone.
 - **Reservations** and **contact messages** never reach the business. Contact messages have no admin page either.
+- **Order tracking** (`track-order.html`) only finds orders sent from the same browser. The page says so. With the backend, look up the reference and phone number on the server and limit the number of tries.
 - **Photos** are resized and stored as text in `localStorage`, which typically holds about 5 MB per site.
 - **The admin login is a demo.** Any valid email and any non-empty password are accepted. Do not use it to protect real data.
 - **Demo reservations** are added automatically when the admin reservations list is empty.
@@ -121,6 +150,7 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 | Reservation in progress | `sodam:reservation-draft` |
 | Contact messages | `sodam:messages` |
 | Business settings | `sodam:config` |
+| Language, animations paused | `sodam:language`, `sodam:motion` |
 | Admin session, last reservation | `sodam:admin-session`, `sodam:last-reservation` (`sessionStorage`) |
 
 ### Reservation rules
@@ -157,7 +187,7 @@ Defaults are in `ts/services/config-service.ts`. Saved browser settings override
 }
 ```
 
-Only the contact and thank-you pages read these values. Without `whatsappNumber`, the thank-you WhatsApp button opens with no recipient. `address` is not used yet.
+The contact and thank-you pages read these values. The footer shows the phone number once the default in `config-service.ts` is no longer the placeholder. Without `whatsappNumber`, the thank-you WhatsApp button opens with no recipient. `address` is not used yet.
 
 ## Roadmap
 
@@ -170,16 +200,17 @@ Only the contact and thank-you pages read these values. Without `whatsappNumber`
 - [ ] Add the photos missing from `assets/images/`: `dome-cake.jpg`, `fruit-cake-2.jpg`, `fruit-cake-3.jpg`.
 - [ ] Add a privacy page: the forms collect names, phone numbers, addresses and allergies.
 - [ ] Confirm the wording of the confirmation page with the client.
+- [ ] Confirm the draft texts of the delivery, care guide, questions, about and how-to-order pages, and the claims in "Everything is made by hand" (no frozen cakes, fruit prepared the same day).
+- [ ] Have the French and Arabic texts read by someone fluent.
 
 ### Front-end improvements
 
-- [ ] French and Arabic versions, if the client wants them. Arabic needs right-to-left layout.
 - [ ] Sharing and search: Open Graph image and tags, canonical URLs, `sitemap.xml`, `robots.txt`, local business structured data.
 - [ ] A 404 page and a message for visitors without JavaScript.
 - [ ] A "skip to content" link, and a check with a screen reader and keyboard only.
 - [ ] Smaller photos: the five JPGs are 1600×1200 and 545–731 KB each. Use WebP or AVIF in several sizes.
 - [ ] PNG favicon and Apple touch icon.
-- [ ] Prices or "from" prices, FAQ, delivery areas and customer reviews, once the client supplies them.
+- [ ] Prices or "from" prices, delivery areas and customer reviews, once the client supplies them.
 - [ ] Let the owner choose the signature creations. They are currently just the three newest.
 - [ ] Size options per pastry. A dessert box currently has the same sizes as a cake.
 - [ ] Automated tests for the reservation flow, plus a type-check on every push.

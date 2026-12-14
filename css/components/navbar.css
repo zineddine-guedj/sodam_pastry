@@ -41,8 +41,8 @@
 
 /* Mobile: "Sodam Pastry" on the right, tagline hidden */
 .site-header .brand__name {
-  margin-left: auto;
-  text-align: right;
+  margin-inline-start: auto;
+  text-align: end;
 }
 
 .site-header .brand__tagline {
@@ -153,6 +153,47 @@
   text-underline-offset: 0.7em;
 }
 
+/* ---------- Language switch (header and footer) ---------- */
+.language {
+  display: flex;
+  gap: 2px;
+  width: fit-content;
+  padding: 3px;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-pill);
+}
+
+.language button {
+  min-width: 2.25rem;
+  min-height: 2rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-button);
+  line-height: 1;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.language button:lang(ar) {
+  padding-bottom: 0.3em;
+  font-size: 1rem;
+}
+
+.language button:hover { background: var(--color-surface-soft); }
+
+.language button[aria-pressed="true"] {
+  color: var(--color-text-accent);
+  background: var(--gradient-button);
+}
+
+.nav .language { margin-top: var(--space-4); }
+
+/* Phones: easier to press */
+@media (pointer: coarse) {
+  .language button { min-width: var(--tap-target); min-height: var(--tap-target); }
+}
+
 /* "Order now" button inside the menu */
 .nav .btn {
   width: 100%;
@@ -171,13 +212,9 @@
     height: 5.75rem;
   }
 
-  /* Desktop: tagline next to the logo, name hidden */
+  /* Desktop: tagline next to the logo when there is room, name hidden */
   .site-header .brand__name {
     display: none;
-  }
-
-  .site-header .brand__tagline {
-    display: block;
   }
 
   .nav-toggle {
@@ -189,7 +226,7 @@
     position: static;
     display: flex;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-5);
     padding: 0;
     background: none;
     border: 0;
@@ -199,15 +236,24 @@
   .nav__list {
     flex-direction: row;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-5);
   }
 
   .nav__list li + li {
     border-top: 0;
   }
 
+  .nav__link { white-space: nowrap; }
+
   .nav .btn {
     width: auto;
     margin-top: 0;
+    padding-inline: var(--space-5);
   }
+
+  .nav .language { margin-top: 0; }
+}
+
+@media (min-width: 1280px) {
+  .site-header .brand__tagline { display: block; }
 }

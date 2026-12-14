@@ -32,7 +32,7 @@
   content: "";
   position: absolute;
   top: 1.25rem;
-  right: 50%;
+  inset-inline-end: 50%;
   z-index: 0;
   width: 100%;
   height: 1px;

@@ -1,0 +1,154 @@
+/* =========================================================
+   Sodam Pastry · four steps joined by a dashed line (css/components/path.css)
+   Needs css/base/variables.css
+   Used on index.html and how-to-order.html:
+   <ol class="path"><li class="path__step"><span class="path__dot"><img></span><h3 class="path__title">…
+   Down on phones, across from 900px. The line draws itself when
+   home-motion.js adds .is-visible.
+   ========================================================= */
+
+.path {
+  counter-reset: step;
+  display: grid;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.path__step {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 6.5rem;
+  padding-block: 0.75rem var(--space-10);
+}
+
+.path__step:last-child { padding-bottom: 0; }
+
+.path__dot {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  background: var(--gradient-soft);
+  border: 2px dashed var(--color-dusty-rose);
+  border-radius: 50%;
+}
+
+.path__dot img { width: 1.75rem; height: 1.75rem; }
+
+.path__dot::after {
+  content: counter(step);
+  position: absolute;
+  top: -0.35rem;
+  inset-inline-end: -0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--color-white);
+  background: var(--color-rosewood);
+  border-radius: 50%;
+}
+
+.path__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 5.4rem;
+  bottom: 0.4rem;
+  inset-inline-start: calc(2.5rem - 1px);
+  border-inline-start: 2px dashed var(--color-dusty-rose);
+}
+
+.path__title {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.path__step p {
+  margin-top: var(--space-2);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+
+.path__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 900px) {
+  .path {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: none;
+  }
+
+  .path__step {
+    padding: 7rem var(--space-4) 0;
+    text-align: center;
+  }
+
+  .path__step:nth-child(even) { translate: 0 1.75rem; }
+  .path__actions { margin-top: var(--space-16); }
+
+  .path__dot {
+    width: 5.5rem;
+    height: 5.5rem;
+    inset-inline-start: calc(50% - 2.75rem);
+  }
+
+  /* From one circle to the next, up then down like a thread */
+  .path__step:not(:last-child)::before {
+    top: 2rem;
+    bottom: auto;
+    inset-inline-start: calc(50% + 3.25rem);
+    width: calc(100% - 6.5rem);
+    height: 2.75rem;
+    border: 0;
+    background: var(--color-dusty-rose);
+    -webkit-mask: var(--thread) center / 100% 100% no-repeat;
+    mask: var(--thread) center / 100% 100% no-repeat;
+    --thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44' preserveAspectRatio='none'%3E%3Cpath d='M2 8C50 -4 100 46 158 36' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='8 7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+
+  .path__step:nth-child(even):not(:last-child)::before {
+    top: -0.75rem;
+    scale: 1 -1;
+  }
+
+  /* Arabic reads the other way, and so does the thread */
+  [dir="rtl"] .path__step:not(:last-child)::before { scale: -1 1; }
+  [dir="rtl"] .path__step:nth-child(even):not(:last-child)::before { scale: -1 -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .path .path__dot {
+    scale: 0.4;
+    transition: scale 700ms cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  .has-motion .path.is-visible .path__dot { scale: 1; }
+
+  .has-motion .path .path__step::before {
+    clip-path: inset(0 0 100%);
+    transition: clip-path 900ms var(--ease) 500ms;
+  }
+
+  .has-motion .path.is-visible .path__step::before { clip-path: inset(0); }
+
+  .path__dot img { transition: transform 500ms cubic-bezier(.3, 1.6, .5, 1); }
+  .path__step:hover .path__dot img { transform: rotate(-12deg) scale(1.3); }
+
+  @media (min-width: 900px) {
+    .has-motion .path .path__step::before { clip-path: inset(0 100% 0 0); }
+    .has-motion .path.is-visible .path__step:nth-child(1)::before { transition-delay: 500ms; }
+    .has-motion .path.is-visible .path__step:nth-child(2)::before { transition-delay: 1100ms; }
+    .has-motion .path.is-visible .path__step:nth-child(3)::before { transition-delay: 1700ms; }
+  }
+}

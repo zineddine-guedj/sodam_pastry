@@ -53,7 +53,7 @@
 
 /* ---------- Primary: linen fill, gold line ---------- */
 .btn--primary {
-  background: var(--color-surface-strong);
+  background: var(--gradient-button);
   border-color: var(--color-line);
 }
 
@@ -103,7 +103,7 @@
 
 .btn--primary:disabled:hover,
 .btn--primary[aria-disabled="true"]:hover {
-  background: var(--color-surface-strong);
+  background: var(--gradient-button);
 }
 
 .btn--secondary:disabled:hover,

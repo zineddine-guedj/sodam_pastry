@@ -1,5 +1,6 @@
 "use strict";
 (function () {
+    const { t } = window.SodamI18n;
     const form = document.getElementById('contact-form');
     if (!form)
         return;
@@ -23,11 +24,11 @@
     updateAddress();
     const summary = window.ReservationTemplates?.summary(draft);
     const when = document.getElementById('when-summary');
-    if (when && draft.dateLabel)
-        when.textContent = `${summary?.fulfilment || 'Delivery'} · ${draft.dateLabel} · ${summary?.time || ''}`;
+    if (when && summary?.date)
+        when.textContent = `${summary.fulfilment} · ${summary.date} · ${summary.time}`;
     const pastry = document.getElementById('pastry-summary');
-    if (pastry && draft.pastryName)
-        pastry.textContent = `${summary?.pastry || draft.pastryName} · ${summary?.size || 'Medium · 6–8 servings'}. Your preferred details are saved for this request.`;
+    if (pastry && summary && draft.pastryName)
+        pastry.textContent = `${summary.pastry} · ${summary.size}. ${t('Your preferred details are saved for this request.')}`;
     function validate(input) {
         const message = document.getElementById(`${input.id}-message`);
         if (!message)
@@ -36,9 +37,9 @@
         let error = '';
         const validator = window.SodamValidator;
         if (input.required && !validator.required(value))
-            error = message.dataset.empty || 'Please complete this field.';
+            error = message.dataset.empty || t('Please complete this field.');
         else if (input.id === 'name' && !validator.length(value, 2))
-            error = 'Please enter your name.';
+            error = t('Please enter your name.');
         else if (input.id === 'phone' && value && !validator.phone(value))
             error = message.dataset.invalid;
         else if (input.id === 'email' && !validator.email(value))
@@ -61,8 +62,8 @@
         formError.hidden = invalid.length === 0;
         if (invalid.length) {
             formError.textContent = invalid.length === 1 && invalid[0]?.id === 'email'
-                ? 'One little thing to fix: complete or remove the email above before continuing.'
-                : 'Please check the highlighted fields above before continuing.';
+                ? t('One little thing to fix: complete or remove the email above before continuing.')
+                : t('Please check the highlighted fields above before continuing.');
             form.querySelector('.is-invalid .field__input')?.focus();
             return;
         }
@@ -70,7 +71,7 @@
             draftStore?.update(Object.fromEntries(fieldIds.map(id => [id, document.getElementById(id)?.value.trim() || ''])));
         }
         catch (error) {
-            formError.textContent = 'This browser could not save your details. Please try again.';
+            formError.textContent = t('This browser could not save your details. Please try again.');
             formError.hidden = false;
             return;
         }

@@ -44,6 +44,14 @@
   --color-error:          var(--color-rosewood);
   --color-success:        var(--color-rosewood);
 
+  /* Gradients: only mixes of the colours above */
+  --color-blush:     color-mix(in srgb, var(--color-dusty-rose) 30%, var(--color-canvas));
+  --color-blush-strong: color-mix(in srgb, var(--color-dusty-rose) 55%, var(--color-linen));
+  --gradient-page:   radial-gradient(60rem 26rem at 85% 0, var(--color-blush), transparent 70%), radial-gradient(50rem 24rem at 5% 0, var(--color-cream), transparent 70%);
+  --gradient-soft:   linear-gradient(135deg, var(--color-cream), var(--color-blush));
+  --gradient-button: linear-gradient(100deg, var(--color-linen), var(--color-blush-strong));
+  --gradient-footer: linear-gradient(180deg, var(--color-canvas), var(--color-cream) 22%, var(--color-blush) 70%, var(--color-linen));
+
   /* Gingham pattern from the photos (use with background-size: var(--gingham-size)) */
   --gingham-size:   28px;
   --pattern-gingham:

@@ -35,10 +35,13 @@ interface ReservationDraftData {
   size?: string;
   servings?: string;
   quantity?: number;
+  // Custom request page: only for a custom cake
+  occasion?: string;
+  flavours?: string;
+  idea?: string;
   // Step 2: details
   /** YYYY-MM-DD */
   date?: string;
-  dateLabel?: string;
   /** For example "14:00-16:00" */
   time?: string;
   fulfilment?: Fulfilment;
