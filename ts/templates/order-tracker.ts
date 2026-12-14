@@ -19,8 +19,8 @@
     return { title, next };
   }
   function summary(record: Reservation) {
-    const details = window.ReservationTemplates?.summary(record);
-    return [details?.pastry, details?.size, details?.date, details?.fulfilment].filter(Boolean).join(' · ');
+    const details = window.ReservationTemplates.summary(record);
+    return [details.pastry, details.size, details.date, details.fulfilment].filter(Boolean).join(' · ');
   }
   function render(list: HTMLElement, status: ReservationStatus) {
     const current = steps.findIndex(([key]) => key === status);

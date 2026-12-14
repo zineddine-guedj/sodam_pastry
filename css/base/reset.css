@@ -32,6 +32,7 @@ body {
 main {
   display: block;
   flex: 1 0 auto;
+  overflow-wrap: anywhere; /* a very long word typed by a customer never widens the page */
 }
 
 /* ---------- Media ---------- */
@@ -171,6 +172,14 @@ dialog {
   border: 0;
 }
 
+/* Message shown when JavaScript is turned off */
+.no-script {
+  padding: var(--space-4) var(--container-pad);
+  text-align: center;
+  background: var(--color-surface-soft);
+  border-bottom: var(--border-gold);
+}
+
 /* A soft wash of colour at the top of every page */
 main {
   position: relative;
@@ -195,6 +204,7 @@ main::before {
 [data-motion="paused"] *::after {
   animation: none !important;
   transition: none !important;
+  scroll-behavior: auto !important;
 }
 
 /* ---------- Calmer motion ---------- */

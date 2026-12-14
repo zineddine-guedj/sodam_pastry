@@ -32,7 +32,7 @@
         const description = el('p', 'gallery-card__text', item.description || '');
         article.append(media, category, heading, description);
         if (item.date) {
-            const time = el('time', 'gallery-card__date', window.SodamFormat?.date(item.date) || item.date);
+            const time = el('time', 'gallery-card__date', window.SodamFormat.date(item.date));
             time.dateTime = item.date;
             article.append(time);
         }

@@ -59,3 +59,10 @@
 
 /* Phone numbers, emails and references are always written left to right */
 [dir="rtl"] input:is([type="tel"], [type="email"]) { direction: ltr; text-align: right; }
+
+/* Names, addresses and descriptions keep the direction of the language they were typed in */
+[dir="rtl"] main :is(input:not([type="tel"], [type="email"]), textarea, .detail__title, .detail__tagline,
+  .gallery-card__title, .gallery-card__text, .pastry-card__title, .pastry-card__text, .polaroid__caption, .receipt__section p) { unicode-bidi: plaintext; }
+
+[dir="rtl"] main :is(input, textarea, .detail__title, .detail__tagline, .gallery-card__title, .gallery-card__text,
+  .pastry-card__title, .pastry-card__text, .receipt__section p) { text-align: right; }

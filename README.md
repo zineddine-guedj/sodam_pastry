@@ -26,6 +26,8 @@ Built with plain HTML, CSS, and TypeScript. The TypeScript in `ts/` compiles to 
 | Delivery & exchanges | `delivery.html` |
 | Care guide | `care-guide.html` |
 | About | `about.html` |
+| Privacy | `privacy.html` |
+| Page not found | `404.html` |
 | Admin login | `admin/login.html` |
 | Admin creations | `admin/creations.html` |
 | Admin reservations | `admin/reservations.html` |
@@ -38,6 +40,8 @@ Built with plain HTML, CSS, and TypeScript. The TypeScript in `ts/` compiles to 
 4. The admin login page is at `http://localhost:8888/admin/login.html`.
 
 This project is front-end only, so MySQL is not required. You can also use VS Code Live Server instead. Serve the project through a local web server rather than opening the HTML files with `file://`.
+
+`.htaccess` tells Apache (MAMP and many hosts) to show `404.html` for a wrong address. Other servers need their own setting. `404.html` expects the site at the root of its domain: if it moves into a folder, change `<base href="/">` and the path in `.htaccess`.
 
 ## Edit the TypeScript
 
@@ -60,7 +64,7 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 ├── assets/
 │   ├── fonts/                        # optional self-hosted web fonts
 │   ├── icons/                        # SVG icons and logo
-│   ├── images/                       # pastry photos
+│   ├── images/                       # pastry photos: .webp on the pages, .jpg originals
 │   └── patterns/                     # optional decorative patterns
 ├── css/
 │   ├── base/                         # reset, variables, typography
@@ -77,11 +81,25 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 │   ├── templates/                    # rendered UI templates
 │   ├── types/                        # shared data and window.* types
 │   └── utils/                        # storage, validation, formatting
-├── data/                             # optional JSON configuration/data
+├── data/                             # empty, not used yet
 ├── tools/                            # translation checker
 ├── package.json                      # build scripts
 └── tsconfig.json                     # TypeScript settings
 ```
+
+### Scripts on each page
+
+`js/i18n/i18n.js` is in the `<head>`. At the end of the body, every page loads `constant`, `storage`, `config-service` and `main`, with `preferences` first on the public pages. Then come only the scripts that page needs, with its own `js/pages/…` file last. When a page script starts using another `window.*` object, add the `<script>` tag that creates it, before the page script. TypeScript cannot notice a missing tag.
+
+### Photos
+
+The pages use 1200 px WebP files of about 30 KB. Make one from a new photo with [cwebp](https://developers.google.com/speed/webp/docs/cwebp):
+
+```bash
+cwebp -q 80 -resize 1200 0 photo.jpg -o assets/images/photo.webp
+```
+
+`logo.webp`, `favicon.png` and `apple-touch-icon.png` in `assets/icons/` are made from `sodam_logo.svg`. Make them again if the logo changes.
 
 ## Design system
 
@@ -89,10 +107,10 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 |---|---|---|
 | White | `#FFFFFF` | Cards and surfaces |
 | Canvas | `#F9F9F7` | Main page background |
-| Cream | `#F5EFE6` | Alternate sections and footer |
+| Cream | `#F5EFE6` | Alternate sections and notices |
 | Linen | `#EADFCF` | Soft surfaces |
-| Beige | `#D9C7AE` | Borders and buttons |
-| Taupe | `#A89479` | Secondary text |
+| Beige | `#D9C7AE` | Stronger borders |
+| Taupe | `#A89479` | Placeholders and decoration |
 | Ink | `#2B2B2B` | Main text |
 | Gold | `#C9A96E` | Fine accents and dividers |
 | Dusty rose | `#E0B4B4` | Small details and hover states |
@@ -100,7 +118,9 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 
 The gradients (`--gradient-*` and `--color-blush*` in `css/base/variables.css`) are mixes of these colours only.
 
-Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings and intro lines, Montserrat for labels and navigation, Nunito for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
+Small text needs a contrast of 4.5 with what is behind it. Use `--color-text-label` instead of taupe, and `--color-text-accent-strong` instead of rosewood on linen or blush.
+
+Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings and intro lines, Montserrat for labels and navigation, Nunito for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. `ts/i18n/i18n.ts` adds Patrick Hand for French handwriting, and Amiri, Tajawal and Aref Ruqaa for Arabic. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
 
 ## Languages
 
@@ -109,6 +129,8 @@ English, French and Arabic. The visitor's choice is saved in the browser; the fi
 - Write the **English** text in the HTML, or in `t('…')` in a script. That text is the key in `ts/i18n/fr.ts` and `ts/i18n/ar.ts`.
 - After changing a text, run `npm run check:i18n` and fill in what it lists.
 - `translate="no"` keeps a text as it is.
+- Only the dictionary of the chosen language is downloaded. English needs none.
+- Changing the language reloads the page. What the visitor typed in `<main>` is kept, except chosen files.
 - Creations and names typed by the owner are shown as written, in every language.
 - Arabic is right to left. Use `margin-inline-start`, `text-align: end` and similar in CSS, not left and right.
 
@@ -126,7 +148,7 @@ The home page is built like a cake: a centred hero with floating pastries, then 
 | Styles and entrance animations | `css/pages/home.css` |
 | Scroll, petals, mouse movement, and the line of chantilly | `ts/pages/home-motion.ts` |
 
-- The cake is a still drawing. Only its flame and a slight sway move (`.flame` and `.making__sway`).
+- The cake is a still drawing. Only its flame, a slight sway and a few points of sugar beside it move (`.flame`, `.making__sway` and `.making__points`).
 - The line follows the scroll both ways: scrolling back up takes the cream back with the bag.
 - Add `data-reveal` to an element, or `data-reveal-group` to a list, to make it appear on scroll.
 - The line is laid from the sections that are visible, so a new `<section>` with a `.container` inside `<main>` is included by itself.
@@ -141,6 +163,8 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 - **Reservations** and **contact messages** never reach the business. Contact messages have no admin page either.
 - **Order tracking** (`track-order.html`) only finds orders sent from the same browser. The page says so. With the backend, look up the reference and phone number on the server and limit the number of tries.
 - **Photos** are resized and stored as text in `localStorage`, which typically holds about 5 MB per site.
+- **Inspiration photos** are limited to 5 per reservation (`maxPhotos` in `ts/pages/reserve-details.ts`).
+- **The privacy page** describes this browser storage. Update it when the backend receives the reservations.
 - **The admin login is a demo.** Any valid email and any non-empty password are accepted. Do not use it to protect real data.
 - **Demo reservations** are added automatically when the admin reservations list is empty.
 
@@ -150,9 +174,10 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 | Reservations | `sodam:reservations` |
 | Reservation in progress | `sodam:reservation-draft` |
 | Contact messages | `sodam:messages` |
-| Business settings | `sodam:config` |
+| Reservation rules | `sodam:config` |
 | Language, animations paused | `sodam:language`, `sodam:motion` |
 | Admin session, last reservation | `sodam:admin-session`, `sodam:last-reservation` (`sessionStorage`) |
+| Form fields during a language change | `sodam:fields` (`sessionStorage`, removed at once) |
 
 ### Reservation rules
 
@@ -167,7 +192,9 @@ The owner edits the first, second and fourth at the bottom of the admin reservat
 
 An order goes through `new` → `confirmed` → `deposit-paid` → `ready` → `completed`, or `cancelled`. The admin moves it one step at a time, and `thank-you.html?ref=…` shows the customer where it is.
 
-For the backend: `isFull()` in `ts/services/reservations-service.ts` and the checks in `ts/utils/reservation-draft.ts` run in the browser only. Repeat the daily limit and notice checks on the server when a reservation is created.
+The reservation in progress is also saved when the visitor leaves the details or contact step, so "Back" loses nothing. `firstIncompletePage()` checks it again before the review.
+
+For the backend: `fullDays()` in `ts/services/reservations-service.ts` and the checks in `ts/utils/reservation-draft.ts` run in the browser only. Repeat the daily limit and notice checks on the server when a reservation is created.
 
 ### Categories
 
@@ -177,45 +204,49 @@ The category list lives in `ts/utils/constant.ts`, with its type in `ts/types/mo
 
 ### Business settings
 
-Defaults are in `ts/services/config-service.ts`. Saved browser settings override them, and an optional `data/config.json` overrides both. That file does not exist yet. Example:
+The phone, WhatsApp number, email and hours are in `ts/services/config-service.ts`. Change them there and run `npm run build`. The rules saved in the admin replace the three defaults, in that browser only.
 
-```json
-{
-  "phone": "+213 555 000 000",
-  "whatsappNumber": "213555000000",
-  "email": "hello@sodam.example",
-  "hours": ["Sunday–Thursday · 10:00–18:00"]
-}
-```
-
-The contact and thank-you pages read these values. The footer shows the phone number once the default in `config-service.ts` is no longer the placeholder. Without `whatsappNumber`, the thank-you WhatsApp button opens with no recipient. `address` is not used yet.
+- The footer shows the phone number once it is no longer the placeholder.
+- The confirmation page shows "Message on WhatsApp" once `whatsappNumber` is filled in, for example `'213555123456'`.
+- New opening hours need a translation: `npm run check:i18n` lists them.
+- `businessName` and `address` are not used yet.
 
 ## Roadmap
 
-### Required before launch
+### 1. Finish the content (needs the client)
 
-- [ ] Backend: shared database, image storage, and real admin authentication.
-- [ ] Notify the owner of each reservation and contact message, and add an admin inbox for messages.
-- [ ] Replace the placeholder phone, WhatsApp number, email and hours, and remove the visible "Placeholder — replace." text.
-- [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
-- [ ] Add the photos missing from `assets/images/`: `dome-cake.jpg`, `fruit-cake-2.jpg`, `fruit-cake-3.jpg`.
-- [ ] Add a privacy page: the forms collect names, phone numbers, addresses and allergies.
-- [ ] Confirm the wording of the confirmation page with the client.
-- [ ] Confirm the draft texts of the delivery, care guide, questions, about and how-to-order pages, and the claims in "Everything is made by hand" (no frozen cakes, fruit prepared the same day).
+- [ ] Real phone, WhatsApp number, email and hours in `config-service.ts`. Then remove the visible "Placeholder — replace." from `contact.html`.
+- [ ] Approve the rules: 3 orders a day, 5 days for custom cakes, 30% deposit, boxes of 6, 12 and 24.
+- [ ] Confirm which categories are really made, and the sizes of each pastry. A dessert box currently has the same sizes as a cake.
+- [ ] Approve the privacy page, and have it checked against Algerian data protection law.
+- [ ] Approve the draft texts of the delivery, care guide, questions, about, how-to-order and confirmation pages, and the claims in "Everything is made by hand" (no frozen cakes, fruit prepared the same day).
+- [ ] More real photos: the five current ones are used several times.
+- [ ] Prices or "from" prices, delivery areas and customer reviews.
 - [ ] Have the French and Arabic texts read by someone fluent.
 
-### Front-end improvements
+### 2. Finish the public pages
 
-- [ ] Sharing and search: Open Graph image and tags, canonical URLs, `sitemap.xml`, `robots.txt`, local business structured data.
-- [ ] A 404 page and a message for visitors without JavaScript.
-- [ ] A "skip to content" link, and a check with a screen reader and keyboard only.
-- [ ] Smaller photos: the five JPGs are 1600×1200 and 545–731 KB each. Use WebP or AVIF in several sizes.
-- [ ] PNG favicon and Apple touch icon.
-- [ ] Prices or "from" prices, delivery areas and customer reviews, once the client supplies them.
+- [ ] A "skip to content" link.
 - [ ] Let the owner choose the signature creations. They are currently just the three newest.
-- [ ] Size options per pastry. A dessert box currently has the same sizes as a cake.
-- [ ] Automated tests for the reservation flow, plus a type-check on every push.
+
+### 3. Get found and shared
+
+- [ ] Open Graph image and tags, so links look good on Instagram and WhatsApp.
+- [ ] Canonical and `hreflang` links, `sitemap.xml`, `robots.txt`, local business structured data.
+
+### 4. Test before the backend
+
+- [ ] Safari, a real iPhone and a real Android phone, and a screen reader. So far only Chrome on a Mac has been tested.
+- [ ] Automated tests of the reservation flow in this repository, plus `npm run check:i18n` on every push.
 - [ ] Optionally self-host the Google Fonts in `assets/fonts/`.
+
+### 5. Backend and owner studio
+
+- [ ] Shared database, image storage, and real admin authentication.
+- [ ] Daily limit, notice and order tracking checked on the server.
+- [ ] Notify the owner of each reservation and contact message, and add an admin inbox for messages.
+- [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
+- [ ] Shared templates for the header and footer, which are now copied into every page.
 
 ## Credits
 

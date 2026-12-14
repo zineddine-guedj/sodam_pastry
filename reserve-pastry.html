@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reserve · Choose your pastry · Sodam Pastry</title>
   <meta name="description" content="Step 1 of 4. Choose your little joy: individual pavlova, dome cake, custom cake, fruit cream cake or dessert box. Handmade in Algiers by Sodam Pastry.">
-  <link rel="icon" href="assets/icons/sodam_logo.svg">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <script src="js/i18n/i18n.js"></script>
 
@@ -34,7 +35,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
@@ -45,10 +46,9 @@
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link" href="creations.html">Creations</a></li>
-          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html" aria-current="page">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
@@ -60,6 +60,15 @@
       </nav>
     </div>
   </header>
+
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
 
   <main>
     <div class="container reserve">
@@ -97,11 +106,11 @@
         </header>
 
         <!-- Shown by reserve-pastry.js only when the visitor arrives from a creation (?creation=… or ?pastry=…) -->
-        <aside class="notice" id="preselect-notice" aria-label="Preselected creation">
+        <aside class="notice" id="preselect-notice" aria-label="Preselected creation" hidden>
           <img class="notice__icon" src="assets/icons/heart.svg" alt="" width="20" height="20">
           <div>
             <p class="notice__title">From the gallery, with love</p>
-            <p>Fruit &amp; Flower Cream Cake is preselected. Keep your favourite or choose another creation below.</p>
+            <p></p>
           </div>
         </aside>
 
@@ -114,7 +123,7 @@
             <label class="pastry-option">
               <input class="pastry-option__input" type="radio" name="pastry" value="pavlova" data-category="pavlova" data-name="Individual Pavlova">
               <span class="pastry-option__card">
-                <img src="assets/images/pavlova.jpg" alt="Individual pavlova with berries on a speckled plate" width="640" height="360" loading="lazy">
+                <img src="assets/images/pavlova.webp" alt="Individual pavlova with berries on a speckled plate" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Individual Pavlova</span>
                 <span class="pastry-option__cta">Choose this</span>
                 <span class="pastry-option__selected"><img src="assets/icons/check-circle.svg" alt="" width="16" height="16"> Selected for your reservation</span>
@@ -124,7 +133,7 @@
             <label class="pastry-option">
               <input class="pastry-option__input" type="radio" name="pastry" value="dome-cake" data-category="dome-cakes" data-name="Dome Cake">
               <span class="pastry-option__card">
-                <img src="assets/images/ribbon-cake.jpg" alt="Pale pink dome cake with raspberries on a cake stand" width="640" height="360" loading="lazy">
+                <img src="assets/images/ribbon-cake.webp" alt="Pale pink dome cake with raspberries on a cake stand" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Dome Cake</span>
                 <span class="pastry-option__cta">Choose this</span>
                 <span class="pastry-option__selected"><img src="assets/icons/check-circle.svg" alt="" width="16" height="16"> Selected for your reservation</span>
@@ -134,7 +143,7 @@
             <label class="pastry-option">
               <input class="pastry-option__input" type="radio" name="pastry" value="custom-cake" data-category="custom-cakes" data-name="Custom Cake">
               <span class="pastry-option__card">
-                <img src="assets/images/custom-cake.jpg" alt="Small white cake decorated with pink piped ribbons and tiny flowers" width="640" height="360" loading="lazy">
+                <img src="assets/images/custom-cake.webp" alt="Small white cake decorated with pink piped ribbons and tiny flowers" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Custom Cake</span>
                 <span class="pastry-option__cta">Choose this</span>
                 <span class="pastry-option__selected"><img src="assets/icons/check-circle.svg" alt="" width="16" height="16"> Selected for your reservation</span>
@@ -144,7 +153,7 @@
             <label class="pastry-option">
               <input class="pastry-option__input" type="radio" name="pastry" value="fruit-cream-cake" data-category="fruit-cakes" data-name="Fruit &amp; Flower Cream Cake" checked>
               <span class="pastry-option__card">
-                <img src="assets/images/fruit-cake.jpg" alt="Whipped cream cake topped with strawberries, peaches and small flowers" width="640" height="360" loading="lazy">
+                <img src="assets/images/fruit-cake.webp" alt="Whipped cream cake topped with figs, blackberries, grapes and a small white flower" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Fruit Cream Cake</span>
                 <span class="pastry-option__cta">Choose this</span>
                 <span class="pastry-option__selected"><img src="assets/icons/check-circle.svg" alt="" width="16" height="16"> Selected for your reservation</span>
@@ -154,7 +163,7 @@
             <label class="pastry-option">
               <input class="pastry-option__input" type="radio" name="pastry" value="dessert-box" data-category="dessert-boxes" data-name="Dessert Box">
               <span class="pastry-option__card">
-                <img src="assets/images/dessert-box.jpg" alt="Kraft dessert box of mini pavlovas and fruit tarts tied with a gingham ribbon" width="640" height="360" loading="lazy">
+                <img src="assets/images/dessert-box.webp" alt="Kraft dessert box of mini pavlovas and fruit tarts tied with a gingham ribbon" width="640" height="360" loading="lazy">
                 <span class="pastry-option__title">Dessert Box</span>
                 <span class="pastry-option__cta">Choose this</span>
                 <span class="pastry-option__selected"><img src="assets/icons/check-circle.svg" alt="" width="16" height="16"> Selected for your reservation</span>
@@ -168,6 +177,12 @@
             <h2 class="selection__title" id="selection-title">Fruit &amp; Flower Cream Cake</h2>
             <p class="selection__text" id="selection-copy">Choose a size for your gathering. Serving guides are approximate; we’ll confirm the details together.</p>
             <p class="field__help" id="notice-note" aria-live="polite">Please reserve at least 48 hours ahead.</p>
+
+            <!-- Shown by reserve-pastry.ts for a custom cake -->
+            <div class="selection__idea" id="custom-idea" hidden>
+              <p>Tell us about the cake you are dreaming of: the occasion, the flavours, the look.</p>
+              <a class="btn btn--secondary" id="custom-idea-link" href="custom-request.html"><span>Describe my cake</span> <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            </div>
 
             <fieldset class="size-options">
               <legend class="visually-hidden">Size</legend>
@@ -210,7 +225,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
           </a>
           <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
           <p class="site-footer__sub">Orders require 48h notice</p>
@@ -237,6 +252,7 @@
 
       <div class="site-footer__bottom">
         <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html">Privacy</a>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
@@ -256,22 +272,13 @@
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
   </div>
-  <script src="js/i18n/fr.js" defer></script>
-  <script src="js/i18n/ar.js" defer></script>
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
-  <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>
-  <script src="js/utils/format.js" defer></script>
-  <script src="js/utils/validator.js" defer></script>
-  <script src="js/utils/whatsapp.js" defer></script>
-  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/services/config-service.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/utils/reservation-draft.js" defer></script>
   <script src="js/services/creations-service.js" defer></script>
-  <script src="js/templates/reservation-templates.js" defer></script>
-  <script src="js/components/stepper.js" defer></script>
   <script src="js/pages/reserve-pastry.js" defer></script>
 </body>
 </html>

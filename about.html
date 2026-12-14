@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Sodam Pastry</title>
   <meta name="description" content="Sodam means a quiet abundance. Meet the little home kitchen in Algiers that makes Korean-inspired pastries by hand.">
-  <link rel="icon" href="assets/icons/sodam_logo.svg">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <script src="js/i18n/i18n.js"></script>
 
@@ -31,7 +32,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
@@ -42,10 +43,9 @@
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link" href="creations.html">Creations</a></li>
-          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
@@ -57,6 +57,15 @@
       </nav>
     </div>
   </header>
+
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
 
   <main>
     <div class="container info">
@@ -74,7 +83,7 @@
           <p>For birthdays, afternoon tea, or simply because. Something handmade, for someone you love.</p>
         </div>
         <figure class="polaroid">
-          <img src="assets/images/dessert-box.jpg" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600">
+          <img src="assets/images/dessert-box.webp" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600">
           <figcaption class="polaroid__caption">from my little kitchen, to your table ♡</figcaption>
         </figure>
       </div>
@@ -115,7 +124,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
           </a>
           <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
           <p class="site-footer__sub">Orders require 48h notice</p>
@@ -142,6 +151,7 @@
 
       <div class="site-footer__bottom">
         <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html">Privacy</a>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
@@ -161,16 +171,9 @@
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
   </div>
-  <script src="js/i18n/fr.js" defer></script>
-  <script src="js/i18n/ar.js" defer></script>
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
-  <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>
-  <script src="js/utils/format.js" defer></script>
-  <script src="js/utils/validator.js" defer></script>
-  <script src="js/utils/whatsapp.js" defer></script>
-  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/services/config-service.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>

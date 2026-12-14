@@ -64,14 +64,14 @@
 /* Done: linen fill with a rosewood check */
 .stepper__step.is-done .stepper__dot {
   font-size: 1.25rem;
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-strong);
   border-color: var(--color-surface-strong);
 }
 
 /* Current: rosewood ring */
 .stepper__step.is-current .stepper__dot {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-strong);
   border-color: var(--color-rosewood);
 }
@@ -83,7 +83,7 @@
 }
 
 .stepper__step.is-current .stepper__label {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
 }
 
 /* ---------- Tablet and up ---------- */

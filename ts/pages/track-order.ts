@@ -19,20 +19,20 @@
   const cleanReference = (value: string) => `SD-${value.replace(/\D/g, '')}`;
 
   function find() {
-    const record = window.ReservationsStore?.find(cleanReference(reference.value));
+    const record = window.ReservationsStore.find(cleanReference(reference.value));
     // The phone number must match too, so nobody can read someone else's order by guessing a reference
     const { normalize } = window.SodamWhatsApp;
     return record && record.phone && normalize(record.phone) === normalize(phone.value) ? record : null;
   }
   function show(record: Reservation) {
-    const { title, next } = window.OrderTracker!.describe(record);
+    const { title, next } = window.OrderTracker.describe(record);
     set('track-id', ltr(record.id));
     set('track-status', title);
     set('track-next', next);
-    set('track-summary', window.OrderTracker!.summary(record));
+    set('track-summary', window.OrderTracker.summary(record));
     const list = document.getElementById('tracker-list')!;
     list.hidden = record.status === 'cancelled';
-    window.OrderTracker!.render(list, record.status);
+    window.OrderTracker.render(list, record.status);
   }
 
   form.addEventListener('submit', event => {
@@ -53,7 +53,7 @@
   }));
   // The owner moved the order on while this page is open
   document.addEventListener('sodam:data-changed', () => {
-    const record = shownId ? window.ReservationsStore?.find(shownId) : null;
+    const record = shownId ? window.ReservationsStore.find(shownId) : null;
     if (record) show(record);
   });
   reference.value = new URLSearchParams(location.search).get('ref') || '';

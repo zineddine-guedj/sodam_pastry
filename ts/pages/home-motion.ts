@@ -1,5 +1,5 @@
 /* Motion for the home page: scroll reveals, floating pastries, petals,
-   and the dashed line of cream drawn through the page.
+   and the thin line of cream drawn through the page.
    Does nothing when the visitor prefers reduced motion or paused the animations:
    the page is complete without it. */
 (function () {

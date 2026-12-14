@@ -3,11 +3,10 @@
     const list = document.getElementById('reservation-list');
     if (!list)
         return;
-    if (!window.SodamAuth?.requireLogin('login.html'))
+    if (!window.SodamAuth.requireLogin('login.html'))
         return;
     const store = window.ReservationsStore;
-    if (!store)
-        return;
+    const showDate = (value) => window.SodamFormat.date(value) || 'Date not set';
     const labels = window.SodamConstants.reservationStatuses;
     // The one sensible next step from each status
     const nextStatus = {
@@ -44,11 +43,6 @@
         if (records.length)
             store.saveAll(records);
     }
-    function fmtDate(value) {
-        if (!value)
-            return 'Date not set';
-        return new Date(`${value}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
     function renderPanel(record) {
         const panel = document.getElementById('closer-look');
         actionStatus.textContent = '';
@@ -65,9 +59,11 @@
         set('look-first-name', (record.name || '').split(' ')[0]);
         set('look-phone', record.phone);
         set('look-email', record.email || 'No email given');
-        set('look-where', `${(record.fulfilment || 'delivery') === 'pickup' ? 'Pickup' : 'Delivery'} · ${record.street || 'Address to confirm'}`);
+        const pickup = record.fulfilment === 'pickup';
+        set('look-where', pickup ? 'Pickup at the kitchen' : `Delivery · ${record.street || 'Address to confirm'}`);
         set('look-area', [record.area, record.city].filter(Boolean).join(', '));
-        set('look-when', `${fmtDate(record.date)} · ${(record.time || '').replace('-', '–')}`);
+        document.getElementById('look-area').hidden = pickup;
+        set('look-when', `${showDate(record.date)} · ${(record.time || '').replace('-', '–')}`);
         set('look-pastry', `${record.pastryName || 'Pastry'} · ${record.size || ''}`);
         set('look-servings', `${record.servings || record.size || ''} · ${record.quantity || 1} ${Number(record.quantity) === 1 ? 'item' : 'items'}`);
         const idea = document.getElementById('look-idea');
@@ -130,7 +126,7 @@
             name.textContent = record.name || 'Customer';
             const pastry = document.createElement('div');
             pastry.className = 'reservation-card__pastry';
-            const creation = record.creationId ? window.CreationsStore?.find(record.creationId) : null;
+            const creation = record.creationId ? window.CreationsStore.find(record.creationId) : null;
             const img = document.createElement('img');
             img.className = 'reservation-card__img';
             img.src = record.pastryPhoto || creation?.photos?.[0] || '../assets/icons/sodam_logo.svg';
@@ -148,7 +144,7 @@
             when.className = 'reservation-card__date';
             const timeNode = document.createElement('time');
             timeNode.dateTime = record.date || '';
-            timeNode.textContent = fmtDate(record.date);
+            timeNode.textContent = showDate(record.date);
             when.append(timeNode);
             const time = document.createElement('p');
             time.className = 'reservation-card__time';
@@ -212,7 +208,7 @@
         const all = document.querySelector('[data-filter="all"]');
         all?.click();
     });
-    document.addEventListener('sodam:data-changed', event => { if (event.detail?.key === store.key)
+    document.addEventListener('sodam:data-changed', event => { if (!event.detail.key || event.detail.key === store.key)
         render(); });
     const rules = document.getElementById('rules-form');
     const ruleInputs = [...rules.querySelectorAll('input')];
@@ -221,7 +217,8 @@
     rules.addEventListener('submit', event => {
         event.preventDefault();
         try {
-            window.SodamConfig.set(Object.fromEntries(ruleInputs.map(input => [input.name, Number(input.value)])));
+            const rule = (name) => Number(ruleInputs.find(input => input.name === name).value);
+            window.SodamConfig.setRules({ dailyLimit: rule('dailyLimit'), customCakeNoticeDays: rule('customCakeNoticeDays'), depositPercent: rule('depositPercent') });
             rulesStatus.textContent = 'Saved. New reservations follow these rules.';
         }
         catch (error) {

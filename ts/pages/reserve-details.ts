@@ -3,26 +3,27 @@
   const form = document.getElementById('details-form') as HTMLFormElement | null;
   if (!form) return;
   const draftStore = window.ReservationDraft;
-  const draft = draftStore?.get() || {};
+  const draft = draftStore.get();
   if (!draft.pastry) { location.replace('reserve-pastry.html'); return; }
   const monthLabel = document.getElementById('cal-month')!;
   const calendarBody = document.getElementById('cal-body')!;
+  const previousMonth = document.getElementById('cal-prev') as HTMLButtonElement;
+  const nextMonth = document.getElementById('cal-next') as HTMLButtonElement;
   const selectedDate = document.getElementById('selected-date') as HTMLInputElement;
   const dateValue = document.getElementById('date-value') as HTMLInputElement;
   const notice = window.SodamConfig.noticeFor(draft.category).label;
   const note = document.querySelector('.calendar__note')!;
   const noteText = t('Please allow at least {notice}. Dates remain subject to availability.', { notice });
-  const isFull = (date: string) => Boolean(window.ReservationsStore?.isFull(date));
-  const minBookingAt = draftStore!.earliestStart(draft);
+  const minBookingAt = draftStore.earliestStart(draft);
   const minDate = new Date(minBookingAt.getFullYear(), minBookingAt.getMonth(), minBookingAt.getDate());
   let month = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
   let chosen = draft.date ? new Date(`${draft.date}T12:00:00`) : null;
-  if (chosen && (chosen < minDate || isFull(draft.date!))) chosen = null;
+  if (chosen && (chosen < minDate || window.ReservationsStore.fullDays().has(toYmd(chosen)))) chosen = null;
   if (chosen) month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
 
   const pastrySummary = document.getElementById('pastry-summary');
-  const reservationSummary = window.ReservationTemplates?.summary(draft);
-  if (pastrySummary && draft.pastryName) pastrySummary.textContent = `${reservationSummary!.pastry} · ${reservationSummary!.size}`;
+  const reservationSummary = window.ReservationTemplates.summary(draft);
+  if (pastrySummary) pastrySummary.textContent = `${reservationSummary.pastry} · ${reservationSummary.size}`;
   function toYmd(date: Date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
   function formatDate(date: Date) { return date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
   function paintChosen() {
@@ -38,6 +39,12 @@
   });
   function renderCalendar() {
     monthLabel.textContent = month.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+    const firstMonth = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
+    if (month <= firstMonth && document.activeElement === previousMonth) nextMonth.focus();
+    previousMonth.disabled = month <= firstMonth;
+    const focusedDay = (document.activeElement as HTMLElement | null)?.dataset.date;
+    const fullDays = window.ReservationsStore.fullDays();
+    const today = toYmd(new Date());
     calendarBody.replaceChildren();
     const firstDay = (new Date(month.getFullYear(), month.getMonth(), 1).getDay() + 6) % 7;
     const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
@@ -52,11 +59,10 @@
       button.type = 'button';
       button.dataset.date = toYmd(date);
       button.textContent = String(day);
-      const full = isFull(toYmd(date));
+      const full = fullDays.has(toYmd(date));
       button.classList.toggle('is-full', full);
       button.setAttribute('aria-label', full ? t('{date}, fully booked', { date: formatDate(date) }) : formatDate(date));
-      const today = new Date();
-      if (toYmd(today) === button.dataset.date) button.classList.add('is-today');
+      if (today === button.dataset.date) button.classList.add('is-today');
       const latestSlot = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 16);
       button.disabled = full || latestSlot < minBookingAt;
       if (chosen && toYmd(chosen) === button.dataset.date) {
@@ -68,13 +74,15 @@
     }
     while (row.children.length && row.children.length < 7) row.append(document.createElement('td'));
     if (row.children.length) calendarBody.append(row);
+    // The days are new buttons: give the keyboard back its place
+    if (focusedDay) calendarBody.querySelector<HTMLElement>(`[data-date="${focusedDay}"]`)?.focus();
   }
-  document.getElementById('cal-prev')?.addEventListener('click', () => {
-    const previous = new Date(month.getFullYear(), month.getMonth() - 1, 1);
-    const firstAllowedMonth = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
-    if (previous >= firstAllowedMonth) { month = previous; renderCalendar(); }
-  });
-  document.getElementById('cal-next')?.addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); renderCalendar(); });
+  function changeMonth(step: number) {
+    month = new Date(month.getFullYear(), month.getMonth() + step, 1);
+    renderCalendar();
+  }
+  previousMonth.addEventListener('click', () => changeMonth(-1));
+  nextMonth.addEventListener('click', () => changeMonth(1));
   calendarBody.addEventListener('click', event => {
     const button = (event.target as Element).closest<HTMLButtonElement>('[data-date]');
     if (!button || button.disabled) return;
@@ -83,7 +91,7 @@
     paintChosen();
     renderCalendar();
   });
-  const problem = draft.date ? draftStore!.dateProblem(draft) : null;
+  const problem = draft.date ? draftStore.dateProblem(draft) : null;
   note.textContent = problem === 'full' ? t('That day has just filled up. Please choose another one.')
     : problem === 'notice' ? t('Your earlier date is now too soon. Please choose a new date or time, at least {notice} from now.', { notice })
     : noteText;
@@ -113,6 +121,7 @@
   const uploadInput = document.getElementById('inspiration') as HTMLInputElement;
   const uploadList = document.getElementById('upload-list')!;
   const uploadStatus = document.getElementById('upload-status')!;
+  const maxPhotos = 5; // kept as text in the browser, which holds about 5 MB
   let photos = Array.isArray(draft.inspiration) ? [...draft.inspiration] : [];
   function renderPhotos() {
     uploadList.replaceChildren();
@@ -130,7 +139,7 @@
       uploadList.append(li);
     });
     uploadStatus.textContent = photos.length
-      ? t('Inspiration photos ready: {count}', { count: photos.length })
+      ? t('Inspiration photos ready: {count} of {max}', { count: photos.length, max: maxPhotos })
       : t('Photos are optional. Each image is resized before it is saved.');
   }
 
@@ -139,9 +148,12 @@
     uploadInput.disabled = true;
     uploadStatus.textContent = t('Preparing your photos…');
     try {
-      for (const file of selectedFiles) photos.push(await window.SodamImages.read(file, { maxDimension: 1000, quality: 0.72 }));
+      const room = Math.max(0, maxPhotos - photos.length);
+      for (const file of selectedFiles.slice(0, room)) photos.push(await window.SodamImages.read(file, { maxDimension: 1000, quality: 0.72 }));
       renderPhotos();
+      if (selectedFiles.length > room) uploadStatus.textContent = t('You can add up to {max} photos. Remove one to add another.', { max: maxPhotos });
     } catch (error) {
+      renderPhotos(); // keep the ones that worked
       uploadStatus.textContent = (error as Error).message || t('Could not read the selected photo.');
     } finally {
       uploadInput.disabled = false;
@@ -156,8 +168,15 @@
   renderPhotos();
 
   document.addEventListener('sodam:data-changed', event => {
-    if (event.detail.key === window.ReservationsStore?.key) renderCalendar();
+    if (!event.detail.key || event.detail.key === window.ReservationsStore.key) renderCalendar();
   });
+  const checked = (name: string) => form.querySelector<HTMLInputElement>(`[name="${name}"]:checked`)?.value;
+  const collect = (): ReservationDraftData => ({
+    ...(chosen ? { date: toYmd(chosen) } : {}),
+    time: checked('time'), fulfilment: checked('fulfilment') as Fulfilment | undefined,
+    message: message.value.trim(), allergies: allergies.value.trim(), inspiration: photos
+  });
+  draftStore.keepOnLeave(collect);
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!chosen) {
@@ -165,9 +184,8 @@
       document.getElementById('cal-month')!.focus();
       return;
     }
-    const timeValue = form.querySelector<HTMLInputElement>('[name="time"]:checked')?.value;
-    const fulfilmentValue = form.querySelector<HTMLInputElement>('[name="fulfilment"]:checked')?.value;
-    if (!timeValue || !fulfilmentValue) return;
+    const timeValue = checked('time');
+    if (!timeValue || !checked('fulfilment')) return;
     const startHour = Number(timeValue.slice(0, 2));
     const requestedAt = new Date(chosen.getFullYear(), chosen.getMonth(), chosen.getDate(), startHour);
     if (requestedAt < minBookingAt) {
@@ -175,7 +193,7 @@
       return;
     }
     try {
-      draftStore?.update({ date: toYmd(chosen), time: timeValue, fulfilment: fulfilmentValue as Fulfilment, message: message.value.trim(), allergies: allergies.value.trim(), inspiration: photos });
+      draftStore.update(collect());
     } catch (error) {
       note.textContent = t('This browser could not save your details. Remove some inspiration photos and try again.');
       return;

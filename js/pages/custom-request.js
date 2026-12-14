@@ -7,7 +7,7 @@
         return;
     const { t } = window.SodamI18n;
     const draftStore = window.ReservationDraft;
-    const draft = draftStore?.get() || {};
+    const draft = draftStore.get();
     const idea = document.getElementById('custom-idea');
     const flavours = document.getElementById('custom-flavours');
     const ideaMessage = document.getElementById('custom-idea-message');
@@ -18,6 +18,11 @@
     const occasion = draft.occasion && form.querySelector(`[name="occasion"][value="${CSS.escape(draft.occasion)}"]`);
     if (occasion)
         occasion.checked = true;
+    // Back from "Change idea": keep the size and the quantity that go with this idea
+    const before = draft.pastry === 'custom-cake' ? draft : {};
+    const savedSize = before.size && form.querySelector(`[name="size"][value="${CSS.escape(before.size)}"]`);
+    if (savedSize)
+        savedSize.checked = true;
     document.getElementById('custom-notice').textContent = t('Please reserve at least {notice} ahead.', { notice: window.SodamConfig.noticeFor('custom-cakes').label });
     const validate = () => window.SodamValidator.message(idea, window.SodamValidator.length(idea.value, 10) ? '' : ideaMessage.dataset.empty);
     idea.addEventListener('input', () => { if (!ideaMessage.hidden)
@@ -30,10 +35,10 @@
         }
         const size = checked('size');
         try {
-            draftStore?.update({
+            draftStore.update({
                 pastry: 'custom-cake', pastryName: 'Custom Cake', category: 'custom-cakes', creationId: '',
-                pastryPhoto: new URL('assets/images/custom-cake.jpg', location.href).href,
-                size: size?.value || 'medium', servings: size?.dataset.servings || '6–8', quantity: 1,
+                pastryPhoto: new URL('assets/images/custom-cake.webp', location.href).href,
+                size: size?.value || 'medium', servings: size?.dataset.servings || '6–8', quantity: before.quantity || 1,
                 occasion: checked('occasion')?.value || '', flavours: flavours.value.trim(), idea: idea.value.trim()
             });
         }

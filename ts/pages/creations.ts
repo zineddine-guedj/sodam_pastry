@@ -1,7 +1,7 @@
 (function () {
   const { t } = window.SodamI18n;
   const grid = document.getElementById('gallery-grid')!;
-  if (!grid || !window.CreationsStore || !window.CreationTemplate) return;
+  if (!grid) return;
   const count = document.getElementById('results-count')!;
   const empty = document.getElementById('gallery-empty')!;
   const labels = window.SodamConstants.categories;
@@ -22,20 +22,20 @@
   let activeFilter: CreationCategory | 'all' = 'all';
 
   function render() {
-    const published = window.CreationsStore!.all().filter(item => item.status === 'published')
+    const published = window.CreationsStore.all().filter(item => item.status === 'published')
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     filters.forEach(chip => {
       const inside = published.filter(item => item.category === chip.dataset.filter).length;
       chip.querySelector('.chip__count')!.textContent = inside ? String(inside) : '';
     });
     const shown = published.filter(item => activeFilter === 'all' || item.category === activeFilter);
-    grid.replaceChildren(...shown.map(item => window.CreationTemplate!.galleryCard(item)));
+    grid.replaceChildren(...shown.map(item => window.CreationTemplate.galleryCard(item)));
     const categoryName = t(activeFilter === 'all' ? 'All creations' : labels[activeFilter] || activeFilter);
     count.textContent = `${t(shown.length === 1 ? '{count} little joy' : '{count} little joys', { count: shown.length })} · ${categoryName}`;
     empty.hidden = shown.length > 0;
     empty.innerHTML = t(published.length && activeFilter !== 'all'
-      ? 'No creations in this category yet. <a href="reserve-pastry.html">Dream up something of your own</a>.'
-      : 'No creations here yet. Check back soon, or <a href="reserve-pastry.html">dream up something of your own</a>.');
+      ? 'No creations in this category yet. <a href="custom-request.html">Dream up something of your own</a>.'
+      : 'No creations here yet. Check back soon, or <a href="custom-request.html">dream up something of your own</a>.');
   }
   /* ---------- One line to slide, or all the categories ---------- */
   const bar = document.getElementById('filter-bar')!;
@@ -71,7 +71,7 @@
     setOpen(false);
   }));
   document.addEventListener('sodam:data-changed', event => {
-    if (!event.detail?.key || event.detail.key === window.CreationsStore!.key) render();
+    if (!event.detail.key || event.detail.key === window.CreationsStore.key) render();
   });
   render();
 })();

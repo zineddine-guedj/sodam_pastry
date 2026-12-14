@@ -46,7 +46,7 @@
 .chip.is-active,
 .chip[aria-pressed="true"],
 .chip[aria-current="page"] {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-strong);
   border-color: var(--color-line);
 }
@@ -81,7 +81,7 @@
 }
 
 .chip-radio input:checked + .chip {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-strong);
   border-color: var(--color-line);
 }
@@ -134,14 +134,14 @@
 /* New request / Published: soft cream with rosewood text */
 .chip--new,
 .chip--published {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-soft);
   border-color: var(--color-border);
 }
 
 .chip--new:hover,
 .chip--published:hover {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
 }
 
 /* Confirmed: cream with taupe text */
@@ -154,7 +154,7 @@
 
 /* Ready: linen, the one to act on */
 .chip--ready {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-strong);
   border-color: var(--color-line);
 }

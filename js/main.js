@@ -6,11 +6,12 @@
    2. Mobile menu (open, close, Escape, outside click)
    3. Warns when the browser blocks saving
    4. Tells the page to re-draw when the data changed elsewhere
+   5. Shows the phone number in the footer
    Page scripts do NOT depend on this file.
    ========================================================= */
-const STORAGE_PREFIX = window.SodamConstants?.storagePrefix || 'sodam:';
+const STORAGE_PREFIX = window.SodamConstants.storagePrefix;
 const translate = window.SodamI18n.t;
-const DATA_CHANGED_EVENT = window.SodamConstants?.events.dataChanged || 'sodam:data-changed';
+const DATA_CHANGED_EVENT = window.SodamConstants.events.dataChanged;
 /* ---------- 1. JS ready ---------- */
 document.documentElement.classList.add('js');
 /* ---------- 2. Mobile menu ---------- */
@@ -51,21 +52,8 @@ function initMobileMenu() {
     });
 }
 /* ---------- 3. Saving blocked? ---------- */
-function isStorageAvailable() {
-    if (window.SodamStorage)
-        return window.SodamStorage.available();
-    try {
-        const probe = `${STORAGE_PREFIX}probe`;
-        window.localStorage.setItem(probe, '1');
-        window.localStorage.removeItem(probe);
-        return true;
-    }
-    catch (error) {
-        return false;
-    }
-}
 function warnIfStorageBlocked() {
-    if (isStorageAvailable())
+    if (window.SodamStorage.available())
         return;
     document.documentElement.dataset.storage = 'unavailable';
     const banner = document.createElement('aside');
@@ -101,7 +89,7 @@ window.addEventListener('pageshow', (event) => {
 /* ---------- 5. Phone number in the footer ---------- */
 // Stays hidden as long as the number is the placeholder from config-service.ts
 function showPhone() {
-    const phone = window.SodamConfig?.get('phone');
+    const phone = window.SodamConfig.get('phone');
     const link = document.querySelector('[data-phone-link]');
     if (!link || !phone || phone.includes('555 000 000'))
         return;

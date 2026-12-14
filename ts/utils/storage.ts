@@ -1,5 +1,5 @@
 (function () {
-  const eventName = window.SodamConstants?.events.dataChanged || 'sodam:data-changed';
+  const eventName = window.SodamConstants.events.dataChanged;
   function read<T>(key: string, fallback: T): T {
     try {
       const value = localStorage.getItem(key);

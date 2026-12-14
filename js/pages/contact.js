@@ -36,20 +36,20 @@
         }
         status.hidden = false;
     });
-    window.SodamConfig?.load().then(config => {
-        const phone = document.getElementById('contact-phone');
-        const email = document.getElementById('contact-email');
-        if (phone && config.phone) {
-            phone.textContent = ltr(config.phone);
-            phone.href = `tel:${config.phone.replace(/[^+\d]/g, '')}`;
-        }
-        if (email && config.email) {
-            email.textContent = config.email;
-            email.href = `mailto:${config.email}`;
-        }
-        const hours = document.getElementById('contact-hours');
-        if (hours && Array.isArray(config.hours)) {
-            hours.replaceChildren(...config.hours.map(line => { const li = document.createElement('li'); li.textContent = t(line); return li; }));
-        }
-    });
+    const setting = window.SodamConfig.get;
+    const phone = document.getElementById('contact-phone');
+    const email = document.getElementById('contact-email');
+    if (phone) {
+        phone.textContent = ltr(setting('phone'));
+        phone.href = `tel:${setting('phone').replace(/[^+\d]/g, '')}`;
+    }
+    if (email) {
+        email.textContent = setting('email');
+        email.href = `mailto:${setting('email')}`;
+    }
+    document.getElementById('contact-hours')?.replaceChildren(...setting('hours').map(line => {
+        const item = document.createElement('li');
+        item.textContent = t(line);
+        return item;
+    }));
 })();

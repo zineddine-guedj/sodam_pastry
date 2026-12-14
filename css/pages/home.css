@@ -31,7 +31,6 @@
 .s-linen    { stroke: var(--color-linen); }
 .s-taupe    { stroke: var(--color-taupe); }
 .s-rose     { stroke: var(--color-dusty-rose); }
-.s-gold     { stroke: var(--color-gold); }
 .s-rosewood { stroke: var(--color-rosewood); }
 .s-ridge    { stroke: var(--color-beige); stroke-width: 1.5; }
 .s-edge     { stroke: var(--color-beige); stroke-width: 1.5; }
@@ -587,6 +586,16 @@
   .making__captions {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  /* English: the first title is short enough for one line, the others are not. Two lines for all three. */
+  :lang(en) .making__title {
+    max-width: 6.5em;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :lang(en) .making__title { font-size: 1.875rem; }
 }
 
 @media (min-width: 1024px) {
@@ -686,6 +695,11 @@
   .is-asleep,
   .is-asleep * {
     animation-play-state: paused !important;
+  }
+
+  /* Points of sugar drift up beside the cake */
+  .making__points circle {
+    animation: drift var(--time) ease-in-out var(--delay) infinite;
   }
 
   /* The cake sways gently on its stand */
@@ -837,6 +851,14 @@
 
 @keyframes nudge {
   to { translate: 0 0.35rem; }
+}
+
+@keyframes drift {
+  0%   { opacity: 0; transform: translate(0, 24px); }
+  25%  { opacity: 1; transform: translate(7px, 8px); }
+  50%  { transform: translate(-5px, -10px); }
+  75%  { opacity: 1; transform: translate(6px, -28px); }
+  100% { opacity: 0; transform: translate(0, -44px); }
 }
 
 @keyframes sway {

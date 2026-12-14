@@ -6,7 +6,8 @@
   <title>Thank you · Sodam Pastry</title>
   <meta name="description" content="Your reservation request has reached Sodam's little kitchen. We will contact you shortly to confirm the details.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/icons/sodam_logo.svg">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <script src="js/i18n/i18n.js"></script>
 
@@ -32,7 +33,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
@@ -43,10 +44,9 @@
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link" href="creations.html">Creations</a></li>
-          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
@@ -59,10 +59,19 @@
     </div>
   </header>
 
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
+
   <main>
     <section class="thanks container" aria-labelledby="thanks-title">
 
-      <p class="eyebrow thanks__kicker">A little joy is on its way</p>
+      <p class="eyebrow thanks__kicker" data-with-order>A little joy is on its way</p>
 
       <!-- Illustration card -->
       <figure class="thanks__art">
@@ -75,19 +84,19 @@
       </figure>
 
       <h1 class="thanks__title" id="thanks-title">Thank you! Sodam will contact you shortly 🤍</h1>
-      <p class="thanks__lead">Your request <span id="thanks-ref" translate="no">—</span> has reached our little kitchen. We’re so happy to be part of your sweet moment.</p>
+      <p class="thanks__lead" data-with-order>Your request <span id="thanks-ref" translate="no">—</span> has reached our little kitchen. We’re so happy to be part of your sweet moment.</p>
 
       <!-- thank-you.js fills the text below from the saved reservation -->
       <aside class="notice thanks__notice" aria-label="Request status">
         <img class="notice__icon" src="assets/icons/heart.svg" alt="" width="20" height="20">
         <div>
           <p class="notice__title" id="thanks-status">Request received · not yet confirmed</p>
-          <p><span id="thanks-summary"></span> <span id="thanks-next">We’ll contact you to confirm availability and your quote. Please wait for our personal confirmation.</span></p>
+          <p data-with-order><span id="thanks-summary"></span> <span id="thanks-next">We’ll contact you to confirm availability and your quote. Please wait for our personal confirmation.</span></p>
         </div>
       </aside>
 
       <!-- thank-you.js marks the steps from the status of the reservation -->
-      <section class="tracker" aria-labelledby="tracker-title">
+      <section class="tracker" data-with-order aria-labelledby="tracker-title">
         <h2 class="eyebrow" id="tracker-title">The road to your little joy</h2>
         <ol class="tracker__list" id="tracker-list"></ol>
         <a class="btn btn--primary tracker__link" id="track-link" href="track-order.html">Track my order <span class="btn__arrow" aria-hidden="true">↗</span></a>
@@ -97,12 +106,12 @@
 
       <!-- Add a detail -->
       <section class="thanks__more" aria-labelledby="more-title">
-        <h2 class="eyebrow" id="more-title">Want to add a little detail?</h2>
-        <p>Message us with your reference <span id="thanks-ref-2" translate="no">—</span>.</p>
+        <h2 class="eyebrow" id="more-title" data-with-order>Want to add a little detail?</h2>
+        <p data-with-order>Message us with your reference <span id="thanks-ref-2" translate="no">—</span>.</p>
 
         <div class="thanks__actions">
-          <!-- thank-you.js sets the href with the number from data/config.json and the request number (see whatsapp.js) -->
-          <a class="btn btn--secondary" id="whatsapp-link" href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener">Message on WhatsApp <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <!-- thank-you.ts shows this one when the WhatsApp number is in config-service.ts -->
+          <a class="btn btn--secondary" id="whatsapp-link" hidden target="_blank" rel="noopener">Message on WhatsApp <span class="btn__arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn--secondary" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener">Instagram @sodam_pastry <span class="btn__arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn--ghost" href="index.html">Back to the little kitchen</a>
         </div>
@@ -117,7 +126,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
           </a>
           <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
           <p class="site-footer__sub">Orders require 48h notice</p>
@@ -144,6 +153,7 @@
 
       <div class="site-footer__bottom">
         <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html">Privacy</a>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
@@ -163,18 +173,13 @@
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
   </div>
-  <script src="js/i18n/fr.js" defer></script>
-  <script src="js/i18n/ar.js" defer></script>
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
-  <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>
-  <script src="js/utils/format.js" defer></script>
-  <script src="js/utils/validator.js" defer></script>
-  <script src="js/utils/whatsapp.js" defer></script>
-  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/services/config-service.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/utils/format.js" defer></script>
+  <script src="js/utils/whatsapp.js" defer></script>
   <script src="js/utils/reservation-draft.js" defer></script>
   <script src="js/services/reservations-service.js" defer></script>
   <script src="js/templates/reservation-templates.js" defer></script>

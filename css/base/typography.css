@@ -53,12 +53,6 @@ body {
 :where(h3) { font-size: var(--fs-h3);      line-height: 1.2; }
 :where(h4) { font-size: var(--fs-h4);      line-height: 1.25; }
 
-/* Size helpers: keep the right HTML level, pick any visual size */
-.type-display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
-.type-h2      { font-size: var(--fs-h2);      line-height: var(--lh-heading); }
-.type-h3      { font-size: var(--fs-h3);      line-height: 1.2; }
-.type-h4      { font-size: var(--fs-h4);      line-height: 1.25; }
-
 /* Section titles: h1 on a page intro, h2 inside a page */
 h1.section-heading__title { font-size: var(--fs-display); line-height: var(--lh-display); }
 h2.section-heading__title { font-size: var(--fs-h2);      line-height: var(--lh-heading); }
@@ -97,7 +91,6 @@ h2.section-heading__title { font-size: var(--fs-h2);      line-height: var(--lh-
 
 
 /* ---------- 3. LEAD PARAGRAPHS (intro text under a title) ---------- */
-.lead,
 .section-heading__intro,
 .hero__lead,
 .login__lead,
@@ -112,7 +105,6 @@ h2.section-heading__title { font-size: var(--fs-h2);      line-height: var(--lh-
 }
 
 /* Paragraphs that follow each other inside a text block */
-.prose p + p,
 .about__text p + p {
   margin-top: var(--space-5);
 }
@@ -187,7 +179,7 @@ h3.receipt__label {
   color: var(--color-text-accent);
 }
 
-.site-footer__script { font-size: 1.125rem; }  /* 18px */
+.site-footer__script { font-size: 1.125rem; color: var(--color-text-accent-strong); }  /* 18px */
 
 
 /* ---------- 6. LINKS WITH A TEXT STYLE ---------- */

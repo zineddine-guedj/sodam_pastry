@@ -63,11 +63,6 @@
 
 /* ---------- Variants ---------- */
 
-/* Inside a cream section or on the owner pages: same look, no extra space below */
-.section-heading--tight {
-  margin-bottom: var(--space-5);
-}
-
 /* Centered version (no rule before the eyebrow) */
 .section-heading--center {
   grid-template-columns: 1fr;

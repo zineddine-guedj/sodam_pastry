@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sodam Pastry · A little cloud of sweetness</title>
   <meta name="description" content="Handmade Korean-inspired pastries from a little kitchen in Algiers. Pavlovas, dome cakes and fruit & flower cream cakes, made to melt at the first bite.">
-  <link rel="icon" href="assets/icons/sodam_logo.svg">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <script src="js/i18n/i18n.js"></script>
 
@@ -32,7 +33,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
@@ -43,10 +44,9 @@
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
           <li><a class="nav__link" href="creations.html">Creations</a></li>
-          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
@@ -117,6 +117,15 @@
       <path class="s-linen" d="M11 27C19 32 29 31 36 26M19 15C23 18 27 18 30 15"/>
     </symbol>
   </svg>
+
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
 
   <main>
 
@@ -190,6 +199,20 @@
             <path class="f-linen" d="M222 380C227 402 214 414 194 420H286C266 414 253 402 258 380Z"/>
             <ellipse class="f-linen" cx="240" cy="421" rx="56" ry="7"/>
             <ellipse class="f-white s-edge" cx="240" cy="373" rx="182" ry="14"/>
+
+            <!-- A few points of sugar drifting beside the cake -->
+            <g class="making__points">
+              <circle class="f-rose" cx="84" cy="322" r="5" style="--delay: -0s; --time: 7s"/>
+              <circle class="f-gold" cx="66" cy="268" r="3.5" style="--delay: -2.6s; --time: 8s"/>
+              <circle class="f-white" cx="90" cy="214" r="4.5" style="--delay: -4.4s; --time: 7.5s"/>
+              <circle class="f-rosewood" cx="72" cy="160" r="3" style="--delay: -1.2s; --time: 9s"/>
+              <circle class="f-rose" cx="104" cy="112" r="4" style="--delay: -5.2s; --time: 8.5s"/>
+              <circle class="f-gold" cx="398" cy="330" r="3.5" style="--delay: -1.6s; --time: 8s"/>
+              <circle class="f-rose" cx="414" cy="276" r="5" style="--delay: -3.8s; --time: 7.5s"/>
+              <circle class="f-rosewood" cx="392" cy="222" r="3" style="--delay: -5.6s; --time: 8.5s"/>
+              <circle class="f-white" cx="410" cy="166" r="4.5" style="--delay: -0.6s; --time: 7s"/>
+              <circle class="f-rose" cx="378" cy="112" r="3.5" style="--delay: -3s; --time: 9s"/>
+            </g>
 
             <g class="making__sway">
             <!-- Sponge, filling, sponge -->
@@ -284,7 +307,7 @@
         </div>
 
         <figure class="handmade__photo" data-reveal>
-          <img src="assets/images/custom-cake.jpg" alt="A hand piping a border of pink cream on a small white cake" width="800" height="1000" loading="lazy">
+          <img src="assets/images/custom-cake.webp" alt="A hand piping a border of pink cream on a small white cake" width="800" height="1000" loading="lazy">
           <figcaption class="handmade__stamp"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#p-cookie"/></svg>100% handmade</figcaption>
         </figure>
       </div>
@@ -295,7 +318,7 @@
       <div class="icing" aria-hidden="true"></div>
       <div class="container about__inner">
         <figure class="polaroid polaroid--about" data-reveal>
-          <img src="assets/images/dessert-box.jpg" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600" loading="lazy">
+          <img src="assets/images/dessert-box.webp" alt="Kraft box of mini pavlovas topped with berries, beside a gift box tied with gingham ribbon" width="800" height="600" loading="lazy">
           <figcaption class="polaroid__caption">from my little kitchen, to your table ♡</figcaption>
           <svg class="sticker sticker--photo" viewBox="0 0 64 64" style="--i: 0" aria-hidden="true"><use href="#p-strawberry"/></svg>
         </figure>
@@ -419,7 +442,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
           </a>
           <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
           <p class="site-footer__sub">Orders require 48h notice</p>
@@ -446,6 +469,7 @@
 
       <div class="site-footer__bottom">
         <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html">Privacy</a>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
@@ -456,18 +480,12 @@
       </div>
     </div>
   </footer>
-  <script src="js/i18n/fr.js" defer></script>
-  <script src="js/i18n/ar.js" defer></script>
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
-  <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>
-  <script src="js/utils/format.js" defer></script>
-  <script src="js/utils/validator.js" defer></script>
-  <script src="js/utils/whatsapp.js" defer></script>
-  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/services/config-service.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/utils/format.js" defer></script>
   <script src="js/services/creations-service.js" defer></script>
   <script src="js/templates/creation-template.js" defer></script>
   <script src="js/pages/home.js" defer></script>

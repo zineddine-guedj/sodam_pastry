@@ -1,0 +1,2 @@
+# Apache (MAMP and most hosts): the page shown for a wrong address
+ErrorDocument 404 /404.html

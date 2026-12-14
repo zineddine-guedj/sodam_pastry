@@ -5,7 +5,7 @@
     if (!form)
         return;
     const draft = window.ReservationDraft;
-    const saved = draft?.get() || {};
+    const saved = draft.get();
     const params = new URLSearchParams(location.search);
     const options = form.querySelector('.pastry-options');
     const title = document.getElementById('selection-title');
@@ -48,9 +48,9 @@
     }
     const creationId = params.get('creation');
     const linkedId = creationId || saved.creationId;
-    const linkedCreation = linkedId ? window.CreationsStore?.find(linkedId) : null;
+    const linkedCreation = linkedId ? window.CreationsStore.find(linkedId) : null;
     const linked = linkedCreation?.status === 'published' ? linkedCreation : null;
-    const published = window.CreationsStore?.all().filter(item => item.status === 'published') || [];
+    const published = window.CreationsStore.all().filter(item => item.status === 'published');
     published.forEach(item => {
         if (![...options.querySelectorAll('[name="pastry"]')].some(radio => radio.value === item.id))
             addCreation(item);
@@ -91,9 +91,10 @@
         const selected = radios.find(radio => radio.checked);
         if (selected) {
             title.textContent = t(selected.dataset.name || selected.value);
-            const creation = window.CreationsStore?.find(selected.value);
+            const creation = window.CreationsStore.find(selected.value);
             const byPiece = Boolean(creation && window.SodamConstants.categoriesByPiece.includes(creation.category));
             updateSizes(byPiece);
+            document.getElementById('custom-idea').hidden = selected.value !== 'custom-cake';
             const notice = window.SodamConfig.noticeFor(selected.dataset.category);
             document.getElementById('notice-note').textContent = t('Please reserve at least {notice} ahead.', { notice: notice.label });
             if (selectionCopy)
@@ -114,6 +115,7 @@
     radios.forEach(radio => radio.addEventListener('change', updateSelection));
     document.getElementById('qty-minus')?.addEventListener('click', () => updateQuantity(Number(qty.value) - 1));
     document.getElementById('qty-plus')?.addEventListener('click', () => updateQuantity(Number(qty.value) + 1));
+    qty.addEventListener('change', () => updateQuantity(Number(qty.value))); // given back after a change of language
     updateSelection();
     updateQuantity(saved.quantity || 1);
     if (saved.size) {
@@ -121,18 +123,18 @@
         if (size)
             size.checked = true;
     }
-    form.addEventListener('submit', event => {
-        event.preventDefault();
+    /** Returns false when nothing could be saved. */
+    const save = () => {
         const selected = radios.find(radio => radio.checked);
         const size = form.querySelector('[name="size"]:checked');
         if (!selected || !size)
-            return;
+            return false;
         try {
-            draft?.update({
+            draft.update({
                 pastry: selected.value,
                 pastryName: selected.dataset.name || selected.value,
                 pastryPhoto: selected.closest('.pastry-option')?.querySelector('img')?.src || '',
-                creationId: selected.dataset.creationId || (window.CreationsStore?.find(selected.value) ? selected.value : ''),
+                creationId: selected.dataset.creationId || (window.CreationsStore.find(selected.value) ? selected.value : ''),
                 category: selected.dataset.category,
                 size: size.value,
                 servings: size.dataset.servings,
@@ -151,8 +153,19 @@
                 form.querySelector('.reserve__actions').before(message);
             }
             message.textContent = t('This browser could not save your choices. Please try again.');
-            return;
+            return false;
         }
-        location.href = 'reserve-details.html';
+        return true;
+    };
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (save())
+            location.href = 'reserve-details.html';
     });
+    // The size and the quantity go along to the custom request page
+    const ideaLink = document.getElementById('custom-idea-link');
+    if (saved.idea)
+        ideaLink.querySelector('span').textContent = t('Change my idea');
+    ideaLink.addEventListener('click', event => { if (!save())
+        event.preventDefault(); });
 })();

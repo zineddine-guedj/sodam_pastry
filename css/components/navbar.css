@@ -183,7 +183,7 @@
 .language button:hover { background: var(--color-surface-soft); }
 
 .language button[aria-pressed="true"] {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--gradient-button);
 }
 
@@ -198,6 +198,18 @@
 .nav .btn {
   width: 100%;
   margin-top: var(--space-4);
+}
+
+/* Without JavaScript the button cannot open the menu: show it under the header */
+@media (scripting: none) and (max-width: 1023px) {
+  .site-header { position: static; }
+  .site-header__inner { flex-wrap: wrap; }
+  .nav-toggle { display: none; }
+  .nav { position: static; display: block; width: 100%; padding-inline: 0; border: 0; box-shadow: none; }
+}
+
+@media (scripting: none) {
+  .language, .motion-toggle { display: none; }
 }
 
 /* ---------- Desktop: inline menu ---------- */

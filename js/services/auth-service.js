@@ -1,6 +1,6 @@
 "use strict";
 (function () {
-    const key = window.SodamConstants?.keys.adminSession || 'sodam:admin-session';
+    const key = window.SodamConstants.keys.adminSession;
     function isAuthenticated() {
         try {
             return sessionStorage.getItem(key) === 'active';
@@ -10,12 +10,11 @@
         }
     }
     function signIn(email, password) {
-        if (!window.SodamValidator?.email(email) || !String(password || '').trim())
+        if (!window.SodamValidator.email(email) || !password.trim())
             return false;
         // This is only a demo gate. Replace with server-side authentication before launch.
         try {
             sessionStorage.setItem(key, 'active');
-            sessionStorage.setItem('sodam:admin-email', String(email).trim());
             return true;
         }
         catch (error) {
@@ -25,7 +24,6 @@
     function signOut() {
         try {
             sessionStorage.removeItem(key);
-            sessionStorage.removeItem('sodam:admin-email');
         }
         catch (error) { }
     }
@@ -35,5 +33,5 @@
         location.replace(loginPath);
         return false;
     }
-    window.SodamAuth = { isAuthenticated, signIn, signOut, requireLogin, key };
+    window.SodamAuth = { isAuthenticated, signIn, signOut, requireLogin };
 })();

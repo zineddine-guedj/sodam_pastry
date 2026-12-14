@@ -5,8 +5,8 @@
     if (!form)
         return;
     const draftStore = window.ReservationDraft;
-    const draft = draftStore?.get() || {};
-    const incomplete = draftStore?.firstIncompletePage(draft);
+    const draft = draftStore.get();
+    const incomplete = draftStore.firstIncompletePage(draft);
     if (incomplete && incomplete !== 'reserve-contact.html') {
         location.replace(incomplete);
         return;
@@ -22,12 +22,12 @@
         address.querySelectorAll('input').forEach(input => { input.required = isDelivery; input.disabled = !isDelivery; });
     }
     updateAddress();
-    const summary = window.ReservationTemplates?.summary(draft);
+    const summary = window.ReservationTemplates.summary(draft);
     const when = document.getElementById('when-summary');
-    if (when && summary?.date)
+    if (when)
         when.textContent = `${summary.fulfilment} · ${summary.date} · ${summary.time}`;
     const pastry = document.getElementById('pastry-summary');
-    if (pastry && summary && draft.pastryName)
+    if (pastry)
         pastry.textContent = `${summary.pastry} · ${summary.size}. ${t('Your preferred details are saved for this request.')}`;
     function validate(input) {
         const message = document.getElementById(`${input.id}-message`);
@@ -46,6 +46,8 @@
             error = message.dataset.invalid;
         return validator.message(input, error, !error && value && input.id !== 'email' ? message.dataset.valid || '' : '');
     }
+    const collect = () => Object.fromEntries(fieldIds.map(id => [id, document.getElementById(id)?.value.trim() || '']));
+    draftStore.keepOnLeave(collect);
     fieldIds.forEach(id => {
         const input = document.getElementById(id);
         if (!input)
@@ -68,7 +70,7 @@
             return;
         }
         try {
-            draftStore?.update(Object.fromEntries(fieldIds.map(id => [id, document.getElementById(id)?.value.trim() || ''])));
+            draftStore.update(collect());
         }
         catch (error) {
             formError.textContent = t('This browser could not save your details. Please try again.');

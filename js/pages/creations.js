@@ -2,7 +2,7 @@
 (function () {
     const { t } = window.SodamI18n;
     const grid = document.getElementById('gallery-grid');
-    if (!grid || !window.CreationsStore || !window.CreationTemplate)
+    if (!grid)
         return;
     const count = document.getElementById('results-count');
     const empty = document.getElementById('gallery-empty');
@@ -35,8 +35,8 @@
         count.textContent = `${t(shown.length === 1 ? '{count} little joy' : '{count} little joys', { count: shown.length })} · ${categoryName}`;
         empty.hidden = shown.length > 0;
         empty.innerHTML = t(published.length && activeFilter !== 'all'
-            ? 'No creations in this category yet. <a href="reserve-pastry.html">Dream up something of your own</a>.'
-            : 'No creations here yet. Check back soon, or <a href="reserve-pastry.html">dream up something of your own</a>.');
+            ? 'No creations in this category yet. <a href="custom-request.html">Dream up something of your own</a>.'
+            : 'No creations here yet. Check back soon, or <a href="custom-request.html">dream up something of your own</a>.');
     }
     /* ---------- One line to slide, or all the categories ---------- */
     const bar = document.getElementById('filter-bar');
@@ -72,7 +72,7 @@
         setOpen(false);
     }));
     document.addEventListener('sodam:data-changed', event => {
-        if (!event.detail?.key || event.detail.key === window.CreationsStore.key)
+        if (!event.detail.key || event.detail.key === window.CreationsStore.key)
             render();
     });
     render();

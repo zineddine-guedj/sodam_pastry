@@ -18,7 +18,7 @@
     const heading = el('h2', 'gallery-card__title'); const title = el('a', '', item.title); title.href = detailHref; heading.append(title);
     const description = el('p', 'gallery-card__text', item.description || '');
     article.append(media, category, heading, description);
-    if (item.date) { const time = el('time', 'gallery-card__date', window.SodamFormat?.date(item.date) || item.date); time.dateTime = item.date; article.append(time); }
+    if (item.date) { const time = el('time', 'gallery-card__date', window.SodamFormat.date(item.date)); time.dateTime = item.date; article.append(time); }
     const reserve = el('a', 'gallery-card__link', t('Reserve this')); reserve.href = `reserve-pastry.html?creation=${encodeURIComponent(item.id)}`; article.append(reserve);
     li.append(article); return li;
   }

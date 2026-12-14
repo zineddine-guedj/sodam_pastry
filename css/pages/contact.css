@@ -179,17 +179,6 @@
   font-size: 0.8125rem;
 }
 
-#message-form .field__help a {
-  color: var(--color-text-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-
-#message-form .field__help a:hover {
-  color: var(--color-text);
-}
-
 #message-form .form-success {
   margin-top: var(--space-5);
 }

@@ -20,8 +20,8 @@
         return { title, next };
     }
     function summary(record) {
-        const details = window.ReservationTemplates?.summary(record);
-        return [details?.pastry, details?.size, details?.date, details?.fulfilment].filter(Boolean).join(' · ');
+        const details = window.ReservationTemplates.summary(record);
+        return [details.pastry, details.size, details.date, details.fulfilment].filter(Boolean).join(' · ');
     }
     function render(list, status) {
         const current = steps.findIndex(([key]) => key === status);

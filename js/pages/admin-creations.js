@@ -2,9 +2,9 @@
 (function () {
     const store = window.CreationsStore;
     const form = document.getElementById('creation-form');
-    if (!form || !store)
+    if (!form)
         return;
-    if (!window.SodamAuth?.requireLogin('login.html'))
+    if (!window.SodamAuth.requireLogin('login.html'))
         return;
     // Every element below is part of admin/creations.html
     const $ = (selector) => document.querySelector(selector);
@@ -40,7 +40,6 @@
         chip.textContent = name;
         $('#category-chips').append(chip);
     });
-    const escapeText = (value) => String(value || '');
     function renderPhotos() {
         previews.replaceChildren();
         photos.forEach((src, index) => {
@@ -76,7 +75,7 @@
             info.className = 'creation-row__info';
             const name = document.createElement('h3');
             name.className = 'creation-row__title';
-            name.textContent = escapeText(item.title);
+            name.textContent = item.title;
             const cat = document.createElement('p');
             cat.className = 'creation-row__category';
             cat.textContent = categoryNames[item.category] || item.category;
@@ -84,7 +83,7 @@
             const time = document.createElement('time');
             time.className = 'creation-row__date';
             time.dateTime = item.date || '';
-            time.textContent = item.date ? new Date(`${item.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+            time.textContent = window.SodamFormat.date(item.date);
             const actions = document.createElement('div');
             actions.className = 'creation-row__actions';
             const badge = document.createElement('span');
@@ -167,7 +166,7 @@
         formTitle.textContent = 'Edit creation';
         $('.form-card').classList.add('is-editing');
         status.hidden = true;
-        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        form.scrollIntoView({ block: 'start' }); // smooth, unless the visitor asked for less motion (reset.css)
         title.focus({ preventScroll: true });
     }
     async function addPhotos(files) {
@@ -256,8 +255,6 @@
         try {
             store.upsert(item);
             renderCollection();
-            status.textContent = publishStatus === 'published' ? 'Saved! Your creation is now in the gallery.' : 'Saved as a draft. Visitors cannot see it yet.';
-            status.hidden = false;
             resetForm();
             status.hidden = false;
             status.textContent = publishStatus === 'published' ? 'Saved! Your creation is now in the gallery.' : 'Saved as a draft. Visitors cannot see it yet.';
@@ -277,9 +274,12 @@
         if (button.dataset.action === 'delete') {
             deletingId = row.dataset.id;
             deleteTrigger = button;
-            if (deleteDialog.showModal)
-                deleteDialog.showModal();
+            deleteDialog.showModal();
         }
+    });
+    deleteDialog.addEventListener('click', event => {
+        if (event.target === deleteDialog)
+            deleteDialog.close('keep'); // a click outside the box
     });
     deleteDialog.addEventListener('close', () => {
         const focusTarget = deleteTrigger?.isConnected ? deleteTrigger : $('#collection-title');

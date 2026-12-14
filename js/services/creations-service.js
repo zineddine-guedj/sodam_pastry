@@ -1,25 +1,18 @@
 "use strict";
 /* Browser-only creation storage for the prototype. Replace with an API/database for shared publishing. */
 (function () {
-    const KEY = window.SodamConstants?.keys.creations || 'sodam:creations';
-    const storage = window.SodamStorage;
+    const KEY = window.SodamConstants.keys.creations;
     function all() {
-        const items = storage ? storage.read(KEY, []) : [];
+        const items = window.SodamStorage.read(KEY, []);
         return Array.isArray(items) ? items : [];
     }
     function save(items) {
         try {
-            if (storage)
-                storage.write(KEY, items);
-            else {
-                localStorage.setItem(KEY, JSON.stringify(items));
-                document.dispatchEvent(new CustomEvent('sodam:data-changed', { detail: { key: KEY } }));
-            }
+            window.SodamStorage.write(KEY, items);
         }
         catch (error) {
             throw new Error('Could not save. The browser storage is full; use fewer or smaller photos.');
         }
-        return items;
     }
     function upsert(creation) {
         const items = all();

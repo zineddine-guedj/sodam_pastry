@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Creation · Sodam Pastry</title>
-  <meta name="description" content="A little garden of sweetness, where every bite feels like a summer dream. Soft vanilla sponge, whipped cream and seasonal fruit, handmade in Algiers.">
-  <link rel="icon" href="assets/icons/sodam_logo.svg">
+  <meta name="description" content="A pastry from the Sodam collection, made by hand in Algiers. See its photos and reserve it for your day.">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <script src="js/i18n/i18n.js"></script>
 
@@ -30,7 +31,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
@@ -41,10 +42,9 @@
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link" href="creations.html" aria-current="page">Creations</a></li>
-          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
@@ -57,42 +57,32 @@
     </div>
   </header>
 
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
+
   <main>
     <div class="container detail">
 
       <a class="back-link" href="creations.html"><span aria-hidden="true">←</span> All creations</a>
 
-      <!-- Default content below is for "fruit-flower-cream-cake".
-           creation-detail.js reads ?id= and replaces the fields marked with an id. -->
-      <article class="detail__layout" aria-labelledby="creation-title">
+      <!-- Empty and hidden until creation-detail.ts reads ?id= and fills it. -->
+      <article class="detail__layout" aria-labelledby="creation-title" hidden>
 
         <!-- ============ GALLERY / CAROUSEL ============ -->
         <section class="carousel" aria-roledescription="carousel" aria-label="Photos of this creation">
-          <ul class="carousel__track" id="carousel-track">
-            <li class="carousel__slide" id="slide-1">
-              <img src="assets/images/fruit-cake.jpg" alt="Whipped cream cake topped with strawberries, peach slices and small white flowers, on a ceramic cake stand" width="800" height="800">
-            </li>
-            <li class="carousel__slide" id="slide-2">
-              <img src="assets/images/fruit-cake-2.jpg" alt="The same cake seen from a lower angle, with fruit and flowers on top" width="800" height="800" loading="lazy">
-            </li>
-            <li class="carousel__slide" id="slide-3">
-              <img src="assets/images/fruit-cake-3.jpg" alt="A slice taken from the cake, showing the layers of sponge, cream and fruit" width="800" height="800" loading="lazy">
-            </li>
-          </ul>
+          <ul class="carousel__track" id="carousel-track"></ul>
 
-          <ul class="carousel__thumbs" aria-label="Choose a photo">
-            <li><button class="carousel__thumb is-active" type="button" aria-label="Show photo 1" aria-current="true" data-slide="0"><img src="assets/images/fruit-cake.jpg" alt="" width="96" height="96"></button></li>
-            <li><button class="carousel__thumb" type="button" aria-label="Show photo 2" data-slide="1"><img src="assets/images/fruit-cake-2.jpg" alt="" width="96" height="96" loading="lazy"></button></li>
-            <li><button class="carousel__thumb" type="button" aria-label="Show photo 3" data-slide="2"><img src="assets/images/fruit-cake-3.jpg" alt="" width="96" height="96" loading="lazy"></button></li>
-          </ul>
+          <ul class="carousel__thumbs" aria-label="Choose a photo"></ul>
 
           <div class="carousel__controls">
             <button class="carousel__arrow" type="button" id="carousel-prev" aria-label="Previous photo">←</button>
-            <div class="carousel__dots" aria-hidden="true">
-              <span class="carousel__dot is-active"></span>
-              <span class="carousel__dot"></span>
-              <span class="carousel__dot"></span>
-            </div>
+            <div class="carousel__dots" aria-hidden="true"></div>
             <button class="carousel__arrow" type="button" id="carousel-next" aria-label="Next photo">→</button>
           </div>
 
@@ -101,28 +91,28 @@
 
         <!-- ============ INFO ============ -->
         <div class="detail__info">
-          <p class="eyebrow" id="creation-category">Fruit cakes · Made to order</p>
-          <h1 class="detail__title" id="creation-title">Fruit &amp; Flower Cream Cake</h1>
-          <p class="detail__tagline" id="creation-tagline">A little garden of sweetness, where every bite feels like a summer dream.</p>
+          <p class="eyebrow" id="creation-category"></p>
+          <h1 class="detail__title" id="creation-title"></h1>
+          <p class="detail__tagline" id="creation-tagline"></p>
 
           <dl class="detail__meta">
             <div>
               <dt>Created</dt>
-              <dd><time id="creation-date" datetime="2026-10-20">20 Oct 2026</time></dd>
+              <dd><time id="creation-date"></time></dd>
             </div>
             <div>
               <dt>To share</dt>
-              <dd id="creation-servings">Serving sizes confirmed when you reserve.</dd>
+              <dd id="creation-servings"></dd>
             </div>
           </dl>
 
-          <a class="btn btn--primary btn--block" id="reserve-link" href="reserve-pastry.html?creation=fruit-flower-cream-cake">Reserve this creation <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--primary btn--block" id="reserve-link" href="reserve-pastry.html">Reserve this creation <span class="btn__arrow" aria-hidden="true">↗</span></a>
 
           <aside class="notice" aria-label="Reservation preview">
             <img class="notice__icon" src="assets/icons/heart.svg" alt="" width="20" height="20">
             <div>
               <p class="notice__title">Your creation will be preselected</p>
-              <p id="preselect-text">Fruit &amp; Flower Cream Cake · Medium, 6–8 servings. You can change this at step 1. Please reserve at least 48 hours ahead.</p>
+              <p id="preselect-text"></p>
             </div>
           </aside>
         </div>
@@ -137,7 +127,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
           </a>
           <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
           <p class="site-footer__sub">Orders require 48h notice</p>
@@ -164,6 +154,7 @@
 
       <div class="site-footer__bottom">
         <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html">Privacy</a>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
@@ -183,18 +174,12 @@
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
   </div>
-  <script src="js/i18n/fr.js" defer></script>
-  <script src="js/i18n/ar.js" defer></script>
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
-  <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>
-  <script src="js/utils/format.js" defer></script>
-  <script src="js/utils/validator.js" defer></script>
-  <script src="js/utils/whatsapp.js" defer></script>
-  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/services/config-service.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/utils/format.js" defer></script>
   <script src="js/services/creations-service.js" defer></script>
   <script src="js/components/carousel.js" defer></script>
   <script src="js/pages/creation-detail.js" defer></script>

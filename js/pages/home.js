@@ -4,8 +4,6 @@
     const list = document.getElementById('latest-list');
     const signatures = document.getElementById('signature-list');
     const signaturesEmpty = document.getElementById('signatures-empty');
-    if (!window.CreationsStore || !window.CreationTemplate)
-        return;
     function render() {
         const items = window.CreationsStore.all().filter(item => item.status === 'published')
             .sort((a, b) => (b.date || '').localeCompare(a.date || ''));

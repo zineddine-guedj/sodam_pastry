@@ -5,19 +5,18 @@
     if (!form)
         return;
     const draftStore = window.ReservationDraft;
-    const draft = draftStore?.get() || {};
-    const incomplete = draftStore?.firstIncompletePage(draft);
+    const draft = draftStore.get();
+    const incomplete = draftStore.firstIncompletePage(draft);
     if (incomplete) {
         location.replace(incomplete);
         return;
     }
-    const summary = window.ReservationTemplates?.summary(draft) || {};
-    const set = window.ReservationTemplates?.setText || ((id, value) => { const node = document.getElementById(id); if (node)
-        node.textContent = value || t('Not provided'); });
+    const { summary: summarise, setText: set } = window.ReservationTemplates;
+    const summary = summarise(draft);
     set('receipt-pastry', summary.pastry);
     set('receipt-size', summary.size);
-    set('receipt-when', `${summary.date || ''} · ${summary.time || ''}`);
-    set('receipt-where', `${summary.fulfilment || ''} · ${draft.city || t('Algiers')}`);
+    set('receipt-when', `${summary.date} · ${summary.time}`);
+    set('receipt-where', `${summary.fulfilment} · ${(draft.fulfilment === 'delivery' && draft.city) || t('Algiers')}`);
     set('receipt-name', draft.name);
     set('receipt-phone', ltr(draft.phone || ''));
     set('receipt-address', summary.address, t('Address not provided'));
@@ -40,24 +39,23 @@
     form.addEventListener('submit', event => {
         event.preventDefault();
         // Checked again here: the page may have stayed open past the notice period.
-        const page = draftStore?.firstIncompletePage(draft);
+        const page = draftStore.firstIncompletePage(draft);
         if (page) {
             location.href = page;
             return;
         }
+        const sendButton = document.getElementById('send-btn');
         try {
-            const sendButton = document.getElementById('send-btn');
             sendButton.disabled = true;
             sendButton.setAttribute('aria-busy', 'true');
             const reservation = window.ReservationsStore.create(draft);
             try {
-                sessionStorage.setItem(window.SodamConstants?.keys.lastReservation || 'sodam:last-reservation', reservation.id);
+                sessionStorage.setItem(window.SodamConstants.keys.lastReservation, reservation.id);
             }
             catch (error) { }
             location.href = `thank-you.html?ref=${encodeURIComponent(reservation.id)}`;
         }
         catch (error) {
-            const sendButton = document.getElementById('send-btn');
             sendButton.disabled = false;
             sendButton.removeAttribute('aria-busy');
             problem.textContent = t('We could not save this request in your browser. Please try again or contact us on Instagram.');

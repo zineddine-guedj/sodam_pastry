@@ -164,7 +164,7 @@
   transform: rotate(var(--polaroid-tilt));
   transition:
     transform var(--duration-base) var(--ease),
-    box-shadow var(--duration-base) var(--ease);
+    translate var(--duration-base) var(--ease);
 }
 
 .polaroid img {
@@ -202,22 +202,11 @@
   font-size: 1.0625rem;
 }
 
-.polaroid-list > li {
-  display: flex;
-}
-
-.polaroid-list > li > .polaroid {
-  width: 100%;
-}
-
-.polaroid-list > li:nth-child(even) > .polaroid {
-  --polaroid-tilt: var(--tilt-right);
-}
-
-a.polaroid:hover,
-a.polaroid:focus-visible {
-  transform: rotate(0deg) translateY(-3px);
-  box-shadow: var(--shadow-soft);
+/* Straightens up and lifts a little */
+.polaroid-list > li.polaroid:is(:hover, :focus-within) {
+  --polaroid-tilt: 0deg;
+  translate: 0 -3px;
+  transition-delay: 0s;
 }
 
 
@@ -251,6 +240,11 @@ a.polaroid:focus-visible {
 .notice p:not(.notice__title) {
   font-size: var(--fs-body);
   line-height: 1.65;
+}
+
+
+.notice .btn {
+  margin-top: var(--space-4);
 }
 
 

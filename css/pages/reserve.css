@@ -265,3 +265,15 @@
     margin-inline: var(--space-3);
   }
 }
+
+
+/* ---------- Custom cake: the way to the custom request page ---------- */
+.selection__idea {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  background: var(--gradient-soft);
+  border-radius: var(--radius-md);
+}

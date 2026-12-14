@@ -3,7 +3,7 @@
     const form = document.getElementById('login-form');
     if (!form)
         return;
-    if (window.SodamAuth?.isAuthenticated()) {
+    if (window.SodamAuth.isAuthenticated()) {
         location.replace('creations.html');
         return;
     }
@@ -13,7 +13,7 @@
     const show = (input) => {
         const field = input.closest('.field');
         const node = document.getElementById(`${input.id}-message`);
-        const invalid = !input.value.trim() || (input === email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value));
+        const invalid = !input.value.trim() || (input === email && !window.SodamValidator.email(input.value));
         field.classList.toggle('is-invalid', invalid);
         node.textContent = invalid ? (input.value.trim() ? node.dataset.invalid : node.dataset.empty) : '';
         node.hidden = !invalid;
@@ -29,7 +29,7 @@
             return;
         }
         // Demo-only access: any valid email and non-empty password is accepted.
-        if (!window.SodamAuth?.signIn(email.value, password.value)) {
+        if (!window.SodamAuth.signIn(email.value, password.value)) {
             error.hidden = false;
             return;
         }

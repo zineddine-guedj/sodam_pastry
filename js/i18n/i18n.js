@@ -1,7 +1,7 @@
 "use strict";
 /* Languages: English, French, Arabic.
    Loaded in <head> WITHOUT defer, so the language, the direction and the "animations paused" choice
-   are known before the page is drawn. The dictionaries (fr.ts, ar.ts) come later.
+   are known before the page is drawn. It also loads the dictionary of that language (fr.ts or ar.ts).
    The English text is the key: t('Choose this') finds its translation, or gives the English back. */
 (function () {
     const LANGUAGE_KEY = 'sodam:language';
@@ -51,8 +51,11 @@
         fonts.href = `https://fonts.googleapis.com/css2?${extraFonts[language]}&display=swap`;
         document.head.append(fonts);
     }
-    // Wait for the translation instead of flashing the English text. Never wait for long.
+    // Only the dictionary of this language is downloaded. It is written into the page, so it runs in order,
+    // before the other deferred scripts. Wait for it instead of flashing the English text, but never for long.
     if (language !== 'en') {
+        const folder = document.currentScript.src.replace(/[^/]*$/, '');
+        document.write(`<script defer src="${folder}${language}.js"></script>`);
         root.classList.add('is-translating');
         setTimeout(() => root.classList.remove('is-translating'), 2500);
     }
@@ -95,6 +98,9 @@
         if (next === language)
             return;
         save(LANGUAGE_KEY, next);
+        openAgain();
+    }
+    function openAgain() {
         const address = new URL(location.href);
         address.searchParams.delete('lang');
         if (address.href === location.href)
@@ -111,6 +117,15 @@
             delete root.dataset.motion;
         document.dispatchEvent(new CustomEvent('sodam:motion', { detail: { paused } }));
     }
+    // The Back button can bring a page back as it was before the language or the animations were changed
+    window.addEventListener('pageshow', event => {
+        if (!event.persisted)
+            return;
+        const choice = saved(LANGUAGE_KEY);
+        const languageChanged = !root.dataset.fixedLanguage && isLanguage(choice) && choice !== language;
+        if (languageChanged || (saved(MOTION_KEY) === 'paused') !== isPaused())
+            openAgain();
+    });
     window.SodamI18n = {
         language, locale: locales[language], t, translatePage, setLanguage, isPaused, setPaused,
         add: (name, dictionary) => { dictionaries[name] = dictionary; },

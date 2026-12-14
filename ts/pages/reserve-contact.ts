@@ -3,8 +3,8 @@
   const form = document.getElementById('contact-form');
   if (!form) return;
   const draftStore = window.ReservationDraft;
-  const draft = draftStore?.get() || {};
-  const incomplete = draftStore?.firstIncompletePage(draft);
+  const draft = draftStore.get();
+  const incomplete = draftStore.firstIncompletePage(draft);
   if (incomplete && incomplete !== 'reserve-contact.html') { location.replace(incomplete); return; }
   const fieldIds = ['name', 'phone', 'email', 'street', 'area', 'city'] as const;
   fieldIds.forEach(id => { const input = document.getElementById(id) as HTMLInputElement | null; if (input) input.value = draft[id] || ''; });
@@ -17,11 +17,11 @@
   }
   updateAddress();
 
-  const summary = window.ReservationTemplates?.summary(draft);
+  const summary = window.ReservationTemplates.summary(draft);
   const when = document.getElementById('when-summary');
-  if (when && summary?.date) when.textContent = `${summary.fulfilment} · ${summary.date} · ${summary.time}`;
+  if (when) when.textContent = `${summary.fulfilment} · ${summary.date} · ${summary.time}`;
   const pastry = document.getElementById('pastry-summary');
-  if (pastry && summary && draft.pastryName) pastry.textContent = `${summary.pastry} · ${summary.size}. ${t('Your preferred details are saved for this request.')}`;
+  if (pastry) pastry.textContent = `${summary.pastry} · ${summary.size}. ${t('Your preferred details are saved for this request.')}`;
 
   function validate(input: HTMLInputElement) {
     const message = document.getElementById(`${input.id}-message`);
@@ -36,6 +36,8 @@
     return validator.message(input, error, !error && value && input.id !== 'email' ? message.dataset.valid || '' : '');
   }
 
+  const collect = (): ReservationDraftData => Object.fromEntries(fieldIds.map(id => [id, (document.getElementById(id) as HTMLInputElement | null)?.value.trim() || '']));
+  draftStore.keepOnLeave(collect);
   fieldIds.forEach(id => {
     const input = document.getElementById(id) as HTMLInputElement | null;
     if (!input) return;
@@ -56,7 +58,7 @@
       return;
     }
     try {
-      draftStore?.update(Object.fromEntries(fieldIds.map(id => [id, (document.getElementById(id) as HTMLInputElement | null)?.value.trim() || ''])));
+      draftStore.update(collect());
     } catch (error) {
       formError.textContent = t('This browser could not save your details. Please try again.');
       formError.hidden = false;

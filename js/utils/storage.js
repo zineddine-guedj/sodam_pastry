@@ -1,6 +1,6 @@
 "use strict";
 (function () {
-    const eventName = window.SodamConstants?.events.dataChanged || 'sodam:data-changed';
+    const eventName = window.SodamConstants.events.dataChanged;
     function read(key, fallback) {
         try {
             const value = localStorage.getItem(key);

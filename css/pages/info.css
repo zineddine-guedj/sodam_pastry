@@ -3,7 +3,7 @@
    Needs css/base/variables.css and the components:
    navbar, section-heading, buttons, footer (and forms, cards, chips, path, tracker).
    Used on how-to-order, custom-request, track-order, questions,
-   delivery, care-guide and about.
+   delivery, care-guide, about, privacy and 404.
    ========================================================= */
 
 .info {
@@ -153,3 +153,24 @@ section:has(> .path) + .prose-card { margin-top: var(--space-16); }
     column-gap: var(--space-16);
   }
 }
+
+
+/* ---------- Page not found ---------- */
+.lost {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding-top: var(--space-12);
+  text-align: center;
+}
+
+.lost__plate   { width: min(100%, 17rem); }
+.lost__shadow  { fill: var(--color-linen); }
+.lost__dish    { fill: var(--color-white); stroke: var(--color-beige); stroke-width: 1.5; }
+.lost__rim     { fill: none; stroke: var(--color-linen); stroke-width: 1.5; }
+.lost__cookie  { fill: var(--color-beige); }
+.lost__chips   { fill: var(--color-rosewood); }
+.lost__crumbs  { fill: var(--color-beige); }
+
+.lost__title { font-size: var(--fs-display); line-height: var(--lh-display); }
+.lost__text  { max-width: 30rem; font-family: var(--font-serif); font-size: var(--fs-intro); line-height: 1.45; }

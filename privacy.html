@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Sodam Pastry</title>
+  <meta name="description" content="What Sodam Pastry asks you for, why, where it is kept, and how to have it removed.">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <script src="js/i18n/i18n.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/section-heading.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/pages/info.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/languages.css">
+</head>
+<body class="page-privacy">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
+        <span class="brand__tagline">A Quiet Abundance of Joy</span>
+        <span class="brand__name" translate="no">Sodam Pastry</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="creations.html">Creations</a></li>
+          <li><a class="nav__link" href="reserve-pastry.html">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
+        <a class="btn btn--primary" href="reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
+
+  <main>
+    <div class="container info info--narrow">
+
+      <header class="section-heading">
+        <p class="eyebrow">Your details, handled with care</p>
+        <img class="section-heading__flower" src="assets/icons/flower.svg" alt="" width="20" height="20">
+        <h1 class="section-heading__title" id="page-title">Privacy</h1>
+        <p class="section-heading__intro">We only ask for what we need to make your pastry and bring it to you.</p>
+      </header>
+
+      <!-- Draft to confirm with the client. Update "What stays in your browser" when the backend receives the reservations. -->
+      <section class="prose-card" aria-labelledby="ask-title">
+        <h2 class="eyebrow" id="ask-title">What we ask for</h2>
+        <ul class="ticks">
+          <li>For a reservation: your name and phone number. Your email is optional, and your address is only needed for a delivery.</li>
+          <li>For your pastry: your allergies, your wishes and your inspiration photos, if you choose to add them.</li>
+          <li>For a message: your name, your email and what you write to us.</li>
+        </ul>
+      </section>
+
+      <section class="prose-card" aria-labelledby="use-title">
+        <h2 class="eyebrow" id="use-title">What we use it for</h2>
+        <ul class="ticks">
+          <li>To prepare your order, contact you about it and deliver it.</li>
+          <li>Allergies are only used to make your pastry safely.</li>
+          <li>No newsletters, and we never sell your details.</li>
+        </ul>
+      </section>
+
+      <section class="prose-card" aria-labelledby="browser-title">
+        <h2 class="eyebrow" id="browser-title">What stays in your browser</h2>
+        <ul class="ticks">
+          <li>Your reservations and messages are saved in this browser, on this device.</li>
+          <li>Your language and your choice for the animations are saved there too.</li>
+          <li>Clearing the data of this website in your browser removes all of it. Remember to do it on a shared device.</li>
+        </ul>
+      </section>
+
+      <section class="prose-card" aria-labelledby="others-title">
+        <h2 class="eyebrow" id="others-title">Other websites</h2>
+        <ul class="ticks">
+          <li>Our fonts come from Google, which receives your internet address when a page opens.</li>
+          <li>Instagram and WhatsApp follow their own privacy rules when you open our links.</li>
+          <li>There are no adverts and no visitor tracking on this website.</li>
+        </ul>
+      </section>
+
+      <section class="next-card" aria-labelledby="next-title">
+        <h2 class="next-card__title" id="next-title">Want to see, correct or delete your details?</h2>
+        <p>Write to us with your reference and we will take care of it.</p>
+        <div class="next-card__actions">
+          <a class="btn btn--primary" href="contact.html">Contact us <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--secondary" href="questions.html">Questions <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__about">
+          <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
+          </a>
+          <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
+          <p class="site-footer__sub">Orders require 48h notice</p>
+          <p class="site-footer__sub">Made to order, in small batches</p>
+          <div class="site-footer__social">
+            <a class="pill" href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener"><img src="assets/icons/instagram.svg" alt="" width="16" height="16"> <span translate="no" dir="ltr">@sodam_pastry</span></a>
+            <!-- main.ts shows this one when the real phone number is in config-service.ts -->
+            <a class="pill" data-phone-link hidden><img src="assets/icons/chat.svg" alt="" width="16" height="16"> <span translate="no"></span></a>
+          </div>
+        </div>
+
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="creations.html">Creations</a>
+          <a href="custom-request.html">Custom request</a>
+          <a href="track-order.html">Track my order</a>
+          <a href="questions.html">Questions</a>
+          <a href="delivery.html">Delivery &amp; exchanges</a>
+          <a href="care-guide.html">Care guide</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="how-to-order.html">How to order</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__bottom">
+        <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html" aria-current="page">Privacy</a>
+        <p class="site-footer__script">a little sweetness, a little joy.</p>
+        <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky reserve bar: visible on mobile and tablet, hidden from 1024px up -->
+  <div class="sticky-reserve">
+    <p class="sticky-reserve__text">
+      <span class="sticky-reserve__title">Made just for you</span>
+      <span class="sticky-reserve__sub">48h notice</span>
+    </p>
+    <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <script src="js/components/preferences.js" defer></script>
+  <script src="js/utils/constant.js" defer></script>
+  <script src="js/utils/storage.js" defer></script>
+  <script src="js/services/config-service.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

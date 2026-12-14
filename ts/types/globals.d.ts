@@ -33,16 +33,6 @@ interface SodamI18nApi {
   ltr(value: string): string;
 }
 
-interface SodamDOMApi {
-  one<T extends Element = HTMLElement>(selector: string, root?: ParentNode): T | null;
-  all<T extends Element = HTMLElement>(selector: string, root?: ParentNode): T[];
-  element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: unknown): HTMLElementTagNameMap[K];
-  setText(target: string | HTMLElement | null, value: unknown, fallback?: string): HTMLElement | null;
-  /** With a selector the handler also receives the matched element. Returns a function that removes the listener. */
-  on(target: string | Element | null, event: string, selector: string, handler: (event: Event, match: Element) => void): () => void;
-  on(target: string | Element | null, event: string, selector: null | undefined, handler: (event: Event) => void): () => void;
-}
-
 interface SodamStorageApi {
   read<T>(key: string, fallback: T): T;
   write<T>(key: string, value: T): T;
@@ -54,7 +44,6 @@ interface SodamFormatApi {
   date(value: string | Date | null | undefined, options?: Intl.DateTimeFormatOptions): string;
   timeRange(value: string | null | undefined): string;
   capitalize(value: string | null | undefined): string;
-  digits(value: string | null | undefined): string;
   firstName(value: string | null | undefined): string;
   reference(): string;
 }
@@ -89,11 +78,9 @@ interface SodamImagesApi {
 }
 
 interface SodamConfigApi {
-  readonly defaults: Readonly<SiteConfig>;
-  load(url?: string): Promise<SiteConfig>;
-  get(): SiteConfig;
   get<K extends keyof SiteConfig>(key: K): SiteConfig[K];
-  set(values: Partial<SiteConfig>): SiteConfig;
+  /** The rules the owner can change in admin/reservations.html. */
+  setRules(rules: Pick<SiteConfig, 'customCakeNoticeDays' | 'dailyLimit' | 'depositPercent'>): void;
   /** Notice needed for a category, as hours and as text ("48 hours", "5 days"). */
   noticeFor(category?: CreationCategory): { hours: number; label: string };
 }
@@ -103,7 +90,6 @@ interface SodamAuthApi {
   signIn(email: string, password: string): boolean;
   signOut(): void;
   requireLogin(loginPath?: string): boolean;
-  readonly key: string;
 }
 
 interface CreationsStoreApi {
@@ -121,22 +107,21 @@ interface ReservationsStoreApi {
   update(id: string | null, changes: Partial<Reservation>): Reservation | null;
   find(id: string | null | undefined): Reservation | null;
   saveAll(items: Reservation[]): Reservation[];
-  /** True when the day (YYYY-MM-DD) has reached the daily limit. */
-  isFull(date: string): boolean;
+  /** The days (YYYY-MM-DD) that have reached the daily limit. */
+  fullDays(): Set<string>;
   readonly key: string;
 }
 
 interface MessagesStoreApi {
-  all(): ContactMessage[];
   create(message: ContactMessageInput): ContactMessage;
-  remove(id: string): void;
-  readonly key: string;
 }
 
 type ReservationStepPage = 'reserve-pastry.html' | 'reserve-details.html' | 'reserve-contact.html';
 
 interface ReservationDraftApi {
   get(): ReservationDraftData;
+  /** Saves what collect() returns when the visitor leaves the page by any link, so "Back" loses nothing. */
+  keepOnLeave(collect: () => ReservationDraftData): void;
   update(values: ReservationDraftData): ReservationDraftData;
   clear(): void;
   /** Earliest moment this draft can be made for, from its pastry's notice period. */
@@ -174,31 +159,32 @@ interface CarouselOptions {
 }
 
 interface SodamCarouselApi {
-  init(options: CarouselOptions): { show(index: number, smooth?: boolean): void };
+  init(options: CarouselOptions): void;
 }
 
+/* A script is only there when the page has its <script> tag, so a page must load every script that its own
+   scripts use. The README lists them. A missing one stops the page with "Cannot read properties of undefined". */
 interface Window {
   // Loaded on every page
   SodamI18n: SodamI18nApi;
   SodamConstants: SodamConstantsApi;
-  SodamDOM: SodamDOMApi;
   SodamStorage: SodamStorageApi;
+  SodamConfig: SodamConfigApi;
+
+  // Loaded only on the pages that need them
   SodamFormat: SodamFormatApi;
   SodamValidator: SodamValidatorApi;
   SodamWhatsApp: SodamWhatsAppApi;
   SodamImages: SodamImagesApi;
-  SodamConfig: SodamConfigApi;
-
-  // Loaded only on the pages that need them
-  SodamAuth?: SodamAuthApi;
-  SodamCarousel?: SodamCarouselApi;
-  CreationsStore?: CreationsStoreApi;
-  ReservationsStore?: ReservationsStoreApi;
-  MessagesStore?: MessagesStoreApi;
-  ReservationDraft?: ReservationDraftApi;
-  CreationTemplate?: CreationTemplateApi;
-  ReservationTemplates?: ReservationTemplatesApi;
-  OrderTracker?: OrderTrackerApi;
+  SodamAuth: SodamAuthApi;
+  SodamCarousel: SodamCarouselApi;
+  CreationsStore: CreationsStoreApi;
+  ReservationsStore: ReservationsStoreApi;
+  MessagesStore: MessagesStoreApi;
+  ReservationDraft: ReservationDraftApi;
+  CreationTemplate: CreationTemplateApi;
+  ReservationTemplates: ReservationTemplatesApi;
+  OrderTracker: OrderTrackerApi;
 }
 
 interface DocumentEventMap {

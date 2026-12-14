@@ -139,6 +139,19 @@
   color: var(--color-text-label);
 }
 
+.site-footer__privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.site-footer__privacy:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .site-footer__bottom [lang="ko"] {
   letter-spacing: 0;
   text-transform: none;
@@ -150,7 +163,7 @@
 }
 
 .site-footer--admin .site-footer__links a:first-child {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
 }
 
 
@@ -205,6 +218,11 @@
 }
 
 /* Keep the footer text clear of the bar */
+/* The field reached with the keyboard is never hidden behind the bar */
+html:has(.sticky-reserve) {
+  scroll-padding-bottom: calc(var(--sticky-bar-height) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
+
 body:has(.sticky-reserve) .site-footer {
   padding-bottom: calc(var(--sticky-bar-height) + var(--space-6) + env(safe-area-inset-bottom, 0px));
 }
@@ -246,6 +264,10 @@ body:has(.sticky-reserve) .site-footer {
   /* No sticky bar on desktop */
   .sticky-reserve {
     display: none;
+  }
+
+  html:has(.sticky-reserve) {
+    scroll-padding-bottom: 0;
   }
 
   body:has(.sticky-reserve) .site-footer {

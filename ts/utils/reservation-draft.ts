@@ -1,22 +1,18 @@
 (function () {
-  const KEY = window.SodamConstants?.keys.reservationDraft || 'sodam:reservation-draft';
+  const KEY = window.SodamConstants.keys.reservationDraft;
   function get(): ReservationDraftData {
-    if (window.SodamStorage) {
-      const value = window.SodamStorage.read<ReservationDraftData>(KEY, {});
-      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-    }
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }
-    catch (error) { return {}; }
+    const value = window.SodamStorage.read<ReservationDraftData>(KEY, {});
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   }
   function update(values: ReservationDraftData) {
-    const value = { ...get(), ...values, updatedAt: new Date().toISOString() };
-    if (window.SodamStorage) window.SodamStorage.write(KEY, value);
-    else localStorage.setItem(KEY, JSON.stringify(value));
-    return value;
+    return window.SodamStorage.write(KEY, { ...get(), ...values, updatedAt: new Date().toISOString() });
   }
-  function clear() {
-    if (window.SodamStorage) window.SodamStorage.remove(KEY);
-    else localStorage.removeItem(KEY);
+  function clear() { window.SodamStorage.remove(KEY); }
+  function keepOnLeave(collect: () => ReservationDraftData) {
+    window.addEventListener('pagehide', () => {
+      if (!get().pastry) return; // the reservation was sent or cleared from another page
+      try { update(collect()); } catch (error) {} // storage full: "Continue" shows the message
+    });
   }
   function earliestStart(draft: ReservationDraftData) {
     return new Date(Date.now() + window.SodamConfig.noticeFor(draft.category).hours * 60 * 60 * 1000);
@@ -24,14 +20,17 @@
   function dateProblem(draft: ReservationDraftData) {
     if (!draft.date || !draft.time) return 'missing';
     if (new Date(`${draft.date}T${draft.time.slice(0, 5)}:00`) < earliestStart(draft)) return 'notice';
-    return window.ReservationsStore?.isFull(draft.date) ? 'full' : null;
+    return window.ReservationsStore.fullDays().has(draft.date) ? 'full' : null;
   }
   /** Page of the first step that still needs attention, or null when the draft is complete. */
   function firstIncompletePage(draft: ReservationDraftData): ReservationStepPage | null {
     if (!draft.pastry || !draft.pastryName) return 'reserve-pastry.html';
     if (!draft.fulfilment || dateProblem(draft)) return 'reserve-details.html';
+    // Checked again: keepOnLeave also saves fields that were not validated yet
+    const { length, phone, email } = window.SodamValidator;
+    const contactReady = length(draft.name, 2) && phone(draft.phone) && email(draft.email);
     const needsAddress = draft.fulfilment === 'delivery' && (!draft.street || !draft.area || !draft.city);
-    return !draft.name || !draft.phone || needsAddress ? 'reserve-contact.html' : null;
+    return !contactReady || needsAddress ? 'reserve-contact.html' : null;
   }
-  window.ReservationDraft = { get, update, clear, earliestStart, dateProblem, firstIncompletePage, key: KEY };
+  window.ReservationDraft = { get, update, clear, keepOnLeave, earliestStart, dateProblem, firstIncompletePage, key: KEY };
 })();

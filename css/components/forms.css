@@ -278,11 +278,6 @@ fieldset.field {
   border-radius: var(--radius-lg);
 }
 
-.calendar__table {
-  width: 100%;
-  table-layout: fixed;
-}
-
 .calendar__head {
   display: flex;
   align-items: center;
@@ -364,7 +359,7 @@ fieldset.field {
 
 .calendar__day.is-selected,
 .calendar__day[aria-pressed="true"] {
-  color: var(--color-text-accent);
+  color: var(--color-text-accent-strong);
   background: var(--color-surface-strong);
   border-color: var(--color-surface-strong);
 }
@@ -554,4 +549,16 @@ fieldset.field {
   .dropzone {
     min-height: 11rem;
   }
+}
+
+/* Links inside the help texts */
+.field__help a {
+  color: var(--color-text-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.field__help a:hover {
+  color: var(--color-text);
 }

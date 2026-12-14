@@ -2,10 +2,11 @@
 (function () {
     const { t } = window.SodamI18n;
     const params = new URLSearchParams(window.location.search);
-    const item = window.CreationsStore?.find(params.get('id'));
+    const item = window.CreationsStore.find(params.get('id'));
     const article = document.querySelector('.detail__layout');
     if (!article)
         return;
+    article.hidden = false;
     if (!item || item.status !== 'published') {
         article.replaceChildren();
         document.title = t('Creation not found · Sodam Pastry');
@@ -22,7 +23,7 @@
         article.append(info);
         return;
     }
-    const labels = window.SodamConstants?.categories || {};
+    const labels = window.SodamConstants.categories;
     const title = document.getElementById('creation-title');
     title.textContent = item.title;
     document.title = `${item.title} · Sodam Pastry`;
@@ -31,7 +32,7 @@
     const date = document.getElementById('creation-date');
     if (item.date) {
         date.dateTime = item.date;
-        date.textContent = window.SodamFormat?.date(item.date, { day: 'numeric', month: 'long', year: 'numeric' }) || item.date;
+        date.textContent = window.SodamFormat.date(item.date, { day: 'numeric', month: 'long', year: 'numeric' });
     }
     document.getElementById('creation-servings').textContent = item.servings || t('Serving sizes confirmed when you reserve.');
     const reserveLink = document.getElementById('reserve-link');
@@ -80,7 +81,7 @@
     const hint = document.querySelector('.carousel__hint');
     if (hint)
         hint.hidden = photos.length < 2;
-    window.SodamCarousel?.init({
+    window.SodamCarousel.init({
         track, thumbs, dots,
         previous: document.getElementById('carousel-prev'),
         next: document.getElementById('carousel-next')

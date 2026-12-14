@@ -130,12 +130,6 @@
   border-color: var(--color-line);
 }
 
-/* Fades out before the script removes it */
-.creation-row.is-removing {
-  opacity: 0;
-  transform: scale(.98);
-}
-
 .creation-row__img {
   grid-area: img;
   width: 4.5rem;

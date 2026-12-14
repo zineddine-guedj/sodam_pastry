@@ -20,7 +20,7 @@
     // "sd 123456", "123456" and "SD-123456" are the same reference
     const cleanReference = (value) => `SD-${value.replace(/\D/g, '')}`;
     function find() {
-        const record = window.ReservationsStore?.find(cleanReference(reference.value));
+        const record = window.ReservationsStore.find(cleanReference(reference.value));
         // The phone number must match too, so nobody can read someone else's order by guessing a reference
         const { normalize } = window.SodamWhatsApp;
         return record && record.phone && normalize(record.phone) === normalize(phone.value) ? record : null;
@@ -60,7 +60,7 @@
     }));
     // The owner moved the order on while this page is open
     document.addEventListener('sodam:data-changed', () => {
-        const record = shownId ? window.ReservationsStore?.find(shownId) : null;
+        const record = shownId ? window.ReservationsStore.find(shownId) : null;
         if (record)
             show(record);
     });

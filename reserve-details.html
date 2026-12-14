@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reserve · The day &amp; the little details · Sodam Pastry</title>
   <meta name="description" content="Step 2 of 4. Choose your date, time window and delivery, and share the small touches that make your pastry yours.">
-  <link rel="icon" href="assets/icons/sodam_logo.svg">
+  <link rel="icon" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <script src="js/i18n/i18n.js"></script>
 
@@ -34,7 +35,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="Sodam Pastry logo" width="64" height="64">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
         <span class="brand__tagline">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
       </a>
@@ -45,10 +46,9 @@
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link" href="creations.html">Creations</a></li>
-          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="reserve-pastry.html" aria-current="page">Reserve</a></li>
+          <li><a class="nav__link" href="how-to-order.html">How to order</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
@@ -60,6 +60,15 @@
       </nav>
     </div>
   </header>
+
+  <!-- Only seen when JavaScript is turned off, so it cannot be translated: the three languages are written here -->
+  <noscript>
+    <div class="no-script" translate="no">
+      <p lang="en">Please turn on JavaScript in your browser to see our creations and send a reservation.</p>
+      <p lang="fr">Activez JavaScript dans votre navigateur pour voir nos créations et envoyer une réservation.</p>
+      <p lang="ar" dir="rtl">يرجى تفعيل جافاسكريبت في متصفحكم لمشاهدة إبداعاتنا وإرسال حجز.</p>
+    </div>
+  </noscript>
 
   <main>
     <div class="container reserve">
@@ -100,7 +109,7 @@
           <img class="notice__icon" src="assets/icons/cake.svg" alt="" width="20" height="20">
           <div>
             <p class="notice__title">Your little joy</p>
-            <p id="pastry-summary">Fruit &amp; Flower Cream Cake · Medium, 6–8 servings · 1 cake</p>
+            <p id="pastry-summary"></p>
           </div>
         </aside>
 
@@ -114,7 +123,7 @@
           <section class="calendar" aria-label="Choose a date">
             <div class="calendar__head">
               <button class="calendar__nav" type="button" id="cal-prev" aria-label="Previous month">‹</button>
-              <h2 class="calendar__month" id="cal-month" aria-live="polite" tabindex="-1">November 2026</h2>
+              <h2 class="calendar__month" id="cal-month" aria-live="polite" tabindex="-1">&nbsp;</h2>
               <button class="calendar__nav" type="button" id="cal-next" aria-label="Next month">›</button>
             </div>
 
@@ -130,52 +139,7 @@
                   <th scope="col" translate="no"><abbr title="Sunday">S</abbr></th>
                 </tr>
               </thead>
-              <tbody id="cal-body">
-                <tr>
-                  <td></td><td></td><td></td><td></td><td></td><td></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-01" disabled>1</button></td>
-                </tr>
-                <tr>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-02" disabled>2</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-03">3</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-04">4</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-05">5</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-06">6</button></td>
-                  <td><button class="calendar__day is-selected" type="button" data-date="2026-11-07" aria-pressed="true">7</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-08">8</button></td>
-                </tr>
-                <tr>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-09">9</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-10">10</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-11">11</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-12">12</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-13">13</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-14">14</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-15">15</button></td>
-                </tr>
-                <tr>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-16">16</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-17">17</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-18">18</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-19">19</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-20">20</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-21">21</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-22">22</button></td>
-                </tr>
-                <tr>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-23">23</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-24">24</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-25">25</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-26">26</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-27">27</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-28">28</button></td>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-29">29</button></td>
-                </tr>
-                <tr>
-                  <td><button class="calendar__day" type="button" data-date="2026-11-30">30</button></td>
-                  <td></td><td></td><td></td><td></td><td></td><td></td>
-                </tr>
-              </tbody>
+              <tbody id="cal-body"></tbody>
             </table>
 
           <p class="calendar__legend"><span class="calendar__legend-dot" aria-hidden="true"></span> Fully booked</p>
@@ -186,8 +150,8 @@
           <section class="form-card" aria-label="Date, time and delivery">
             <div class="field">
               <label class="field__label" for="selected-date">Selected date</label>
-              <input class="field__input" type="text" id="selected-date" name="date_label" value="Saturday, 7 November 2026" readonly required>
-              <input type="hidden" name="date" id="date-value" value="2026-11-07">
+              <input class="field__input" type="text" id="selected-date" name="date_label" readonly required>
+              <input type="hidden" name="date" id="date-value">
             </div>
 
             <fieldset class="field field--chips">
@@ -246,7 +210,7 @@
               <label class="dropzone" for="inspiration">
                 <img class="dropzone__icon" src="assets/icons/image-plus.svg" alt="" width="28" height="28">
                 <span class="dropzone__text">Add a little inspiration · browse files</span>
-                <span class="dropzone__hint">JPG / PNG · up to 10 MB each</span>
+                <span class="dropzone__hint">JPG / PNG · up to 5 photos, 10 MB each</span>
               </label>
               <input class="visually-hidden" type="file" id="inspiration" name="inspiration" accept="image/jpeg,image/png" multiple aria-labelledby="upload-label">
               <p class="field__help" id="upload-status" role="status" aria-live="polite">Photos are optional. Each image is resized before it is saved.</p>
@@ -270,7 +234,7 @@
       <div class="site-footer__top">
         <div class="site-footer__about">
           <a class="brand brand--footer" href="index.html" aria-label="Sodam Pastry, home">
-            <img class="brand__logo" src="assets/icons/sodam_logo.svg" alt="" width="64" height="64">
+            <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
           </a>
           <p class="site-footer__title">Little cakes and pastries, made by hand in a home kitchen in Algiers.</p>
           <p class="site-footer__sub">Orders require 48h notice</p>
@@ -297,6 +261,7 @@
 
       <div class="site-footer__bottom">
         <small translate="no" dir="ltr">© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
+        <a class="site-footer__privacy" href="privacy.html">Privacy</a>
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
@@ -316,22 +281,17 @@
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
   </div>
-  <script src="js/i18n/fr.js" defer></script>
-  <script src="js/i18n/ar.js" defer></script>
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>
-  <script src="js/utils/dom.js" defer></script>
   <script src="js/utils/storage.js" defer></script>
-  <script src="js/utils/format.js" defer></script>
-  <script src="js/utils/validator.js" defer></script>
-  <script src="js/utils/whatsapp.js" defer></script>
-  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/services/config-service.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/utils/format.js" defer></script>
+  <script src="js/utils/validator.js" defer></script>
+  <script src="js/utils/image-utils.js" defer></script>
   <script src="js/utils/reservation-draft.js" defer></script>
   <script src="js/services/reservations-service.js" defer></script>
   <script src="js/templates/reservation-templates.js" defer></script>
-  <script src="js/components/stepper.js" defer></script>
   <script src="js/pages/reserve-details.js" defer></script>
 </body>
 </html>

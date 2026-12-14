@@ -21,9 +21,10 @@
   --color-rosewood:   #9B5A63;  /* Korean text, handwriting, accents */
 
   /* Derived from the palette (the kit has no mid-grey for paragraphs).
-     Both pass WCAG AA contrast on canvas, white and cream. */
+     They pass WCAG AA contrast (4.5) on canvas, white, cream and blush. */
   --color-text-soft:  #5E5A55;  /* paragraph text (soft ink) */
-  --color-taupe-text: #7A6A52;  /* taupe made readable for small text */
+  --color-taupe-text: #6F614B;  /* taupe made readable for small text */
+  --color-rosewood-text: color-mix(in srgb, var(--color-rosewood) 70%, var(--color-ink));  /* rosewood for small text on linen and blush */
 
   /* ---------- 2. SEMANTIC COLOURS (use these in the components) ---------- */
   --color-bg:             var(--color-canvas);
@@ -35,6 +36,7 @@
   --color-text-muted:     var(--color-text-soft);
   --color-text-label:     var(--color-taupe-text);  /* eyebrows, captions */
   --color-text-accent:    var(--color-rosewood);
+  --color-text-accent-strong: var(--color-rosewood-text);  /* selected chips, steps, days */
 
   --color-border:         var(--color-linen);   /* cards, fields */
   --color-border-strong:  var(--color-beige);
