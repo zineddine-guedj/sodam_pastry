@@ -90,6 +90,10 @@
       <path class="s-taupe" d="M32 36C12 26 18 4 32 4S52 26 32 36M32 36C23 24 25 4 32 4S41 24 32 36M32 4V36"/>
       <rect class="f-gold" x="28.500" y="35" width="7" height="26" rx="3.500"/>
     </symbol>
+    <symbol id="p-swirl" viewBox="0 0 40 32" overflow="visible">
+      <path class="f-white s-edge" d="M2 18C1 8 12 2 24 2C34 2 40 9 38 18C36 27 26 31 15 30C7 29 3 25 2 18Z"/>
+      <path class="s-ridge" d="M6 19C8 11 18 7 31 8M10 25C12 16 22 12 35 14M18 28C20 21 27 18 36 20"/>
+    </symbol>
     <symbol id="p-piping" viewBox="0 0 64 64">
       <path class="f-linen" d="M14 5C24 2 40 2 50 5L38 43H26Z"/>
       <path class="s-white" d="M23 9L29 38M41 9L35 38"/>
@@ -358,26 +362,35 @@
   <!-- ============ LITTLE CREME CHANTILLY ============ -->
   <!-- Decoration only. home-motion.js shows it, moves it down the page with the scroll,
        and adds a topping (.has-1, .has-2, .has-3) along the way. -->
-  <div class="chantilly" aria-hidden="true" hidden>
-    <div class="chantilly__body">
-      <span class="chantilly__trail"></span>
-      <span class="chantilly__says">follow me ♡</span>
-      <svg class="chantilly__cream" viewBox="0 0 72 84">
-        <!-- Whipped cream: the same shapes twice, outline first, then plain white -->
-        <g class="chantilly__edge"><circle cx="19" cy="42" r="9"/><circle cx="30" cy="43" r="10"/><circle cx="42" cy="43" r="10"/><circle cx="53" cy="42" r="9"/><circle cx="26" cy="31" r="9"/><circle cx="37" cy="30" r="9.5"/><circle cx="47" cy="32" r="8"/><circle cx="33" cy="20" r="7.5"/><circle cx="41" cy="21" r="6.5"/><path d="M28 18C32 14 34 9 33 4C40 7 45 13 46 20Z"/></g>
-        <g class="f-white"><circle cx="19" cy="42" r="9"/><circle cx="30" cy="43" r="10"/><circle cx="42" cy="43" r="10"/><circle cx="53" cy="42" r="9"/><circle cx="26" cy="31" r="9"/><circle cx="37" cy="30" r="9.5"/><circle cx="47" cy="32" r="8"/><circle cx="33" cy="20" r="7.5"/><circle cx="41" cy="21" r="6.5"/><path d="M28 18C32 14 34 9 33 4C40 7 45 13 46 20Z"/></g>
-        <path class="s-linen" d="M17 37C22 42 29 42 33 37M39 38C44 43 51 42 55 37M27 26C32 31 40 30 44 26"/>
-        <g class="chantilly__topping chantilly__topping--1"><path class="s-rose" d="M22 37L25 39M46 38L49 36M33 29L36 31"/><path class="s-gold" d="M35 40L38 39M27 28L25 31M43 27L46 28"/></g>
-        <g class="chantilly__topping chantilly__topping--2"><use href="#p-berry" x="48" y="21" width="16" height="16"/></g>
-        <g class="chantilly__topping chantilly__topping--3"><use href="#p-strawberry" x="20" y="-5" width="24" height="24"/></g>
-        <!-- Its little cup -->
-        <path class="f-rose" d="M13 51H59L53 79C52 82 50 83 47 83H25C22 83 20 82 19 79Z"/>
-        <rect class="f-white s-edge" x="9" y="47" width="54" height="8" rx="4"/>
-        <ellipse class="chantilly__eye" cx="29" cy="66" rx="2.400" ry="3"/>
-        <ellipse class="chantilly__eye" cx="43" cy="66" rx="2.400" ry="3"/>
-        <path class="s-rosewood" d="M33 70C34 73 38 73 39 70"/>
-        <ellipse class="f-white" cx="24" cy="71" rx="3" ry="1.800" opacity="0.6"/>
-        <ellipse class="f-white" cx="48" cy="71" rx="3" ry="1.800" opacity="0.6"/>
+  <div class="piper" aria-hidden="true" hidden>
+    <svg class="piper__line"></svg>
+    <div class="piper__hand">
+      <span class="piper__says">follow me ♡</span>
+      <!-- The tip of the nozzle is at 40,150: the bag leans and moves around that point -->
+      <svg class="piper__tool" viewBox="0 0 80 156">
+        <defs>
+          <linearGradient id="piper-steel">
+            <stop class="stop-taupe" offset="0"/><stop class="stop-linen" offset="0.22"/><stop class="stop-white" offset="0.4"/><stop class="stop-beige" offset="0.62"/><stop class="stop-taupe" offset="1"/>
+          </linearGradient>
+          <linearGradient id="piper-bag">
+            <stop class="stop-linen" offset="0"/><stop class="stop-white" offset="0.3"/><stop class="stop-white" offset="0.62"/><stop class="stop-linen" offset="1"/>
+          </linearGradient>
+        </defs>
+        <!-- Cream coming out -->
+        <path class="f-white s-edge" d="M30 132C27 140 31 145 36 147C37 152 42 154 43 149C50 146 53 139 50 132Z"/>
+        <path class="s-ridge" d="M35 134C34 139 36 143 39 146M40 134V145M45 134C46 139 44 143 42 146"/>
+        <!-- Bag: gathered top, tie, full body -->
+        <g class="piper__bag">
+          <path class="s-edge" style="fill: url(#piper-bag)" d="M36 24C30 16 25 10 21 3C28 6 32 4 37 1C41 5 46 5 52 2C56 6 59 5 62 4C56 11 50 17 45 24Z"/>
+          <path class="s-edge" style="fill: url(#piper-bag)" d="M35 23C20 30 7 40 8 55C9 70 20 84 25 98H55C60 84 71 70 72 55C73 40 60 30 46 23Z"/>
+          <path class="s-ridge" d="M36 28C27 36 20 45 21 58M45 28C55 36 60 46 59 60M40 29C38 37 37 43 38 52M28 80C29 86 31 91 32 96M51 82C50 87 49 92 48 96M31 6L38 21M49 6L43 21"/>
+          <path class="s-rose" stroke-width="4" d="M34 24C38 26 43 26 47 24"/>
+        </g>
+        <!-- Star nozzle -->
+        <path fill="url(#piper-steel)" class="piper__steel" d="M23 94C33 98 47 98 57 94L50 134L47 129L43.500 136L40 130L36.500 136L33 129L30 134Z"/>
+        <path class="s-taupe" stroke-width="1" d="M33 129L34 120M40 130V120M47 129L46 120" opacity="0.7"/>
+        <path class="s-white" d="M35 101L36.500 118"/>
+        <path class="piper__rim" d="M22.500 94C33 98.500 47 98.500 57.500 94"/>
       </svg>
     </div>
   </div>

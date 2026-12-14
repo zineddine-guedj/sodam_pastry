@@ -91,15 +91,15 @@ Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings an
 
 ## Home page motion
 
-The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. A little cup of crème chantilly follows the visitor down the page and collects toppings. There is no animation library.
+The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. A piping bag follows the visitor down the page and pipes a line of crème chantilly. There is no animation library.
 
 | Part | Where |
 |---|---|
 | Pastry drawings and cake | Inline SVG in `index.html`, coloured only with the design tokens |
 | Styles and entrance animations | `css/pages/home.css` |
-| Scroll, petals, mouse movement, and the little chantilly | `ts/pages/home-motion.ts` |
+| Scroll, petals, mouse movement, and the piping bag | `ts/pages/home-motion.ts` |
 
-- Each cake `.piece` moves between its `data-from` and `data-to` (0 is when the section comes into view, 1 its end). The length of the scene is the height of `.making.is-live`.
+- Each cake `.piece` moves between its `data-from` and `data-to` (0 is when the section comes into view, 1 its end). The length of the scene is the height of `.making.is-live`. The cake is made once per visit to the page: scrolling back up never takes it apart.
 - Add `data-reveal` to an element, or `data-reveal-group` to a list, to make it appear on scroll.
 - With reduced motion or without JavaScript, the page shows the finished cake and all the text. Keep it that way when adding effects.
 

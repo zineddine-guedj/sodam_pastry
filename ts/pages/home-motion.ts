@@ -96,8 +96,9 @@
 
   const pointer = { x: 0, y: 0 };
   // "now" follows "goal" a little behind, so wheel steps feel soft
-  const now = { scroll: window.scrollY, cake: 0, page: 0, x: 0, y: 0 };
+  const now = { cake: 0, page: 0, x: 0, y: 0 };
   let frame = 0;
+  let baked = 0; // the furthest the cake has come: it is made once and never taken apart
 
   // Starts while the section is still coming up, so the cake is under way when the stage stops
   const cakeGoal = () => {
@@ -105,7 +106,8 @@
     const lead = window.innerHeight * 0.45;
     const travel = making.offsetHeight - stage.offsetHeight;
     const passed = parseFloat(getComputedStyle(stage).top) - making.getBoundingClientRect().top;
-    return clamp((lead + passed) / (lead + travel));
+    baked = Math.max(baked, clamp((lead + passed) / (lead + travel)));
+    return baked;
   };
 
   function paintCake(progress: number) {
@@ -121,45 +123,69 @@
     });
     stage?.style.setProperty('--party', clamp((progress - 0.82) / 0.08).toFixed(3));
   }
+  // The pastries float by themselves (home.css). This only adds a nudge from the mouse.
   function paintTreats() {
     treats.forEach(({ node, depth }) => {
       const x = now.x * depth * 26;
-      const y = now.y * depth * 20 - now.scroll * depth * 0.35;
+      const y = now.y * depth * 20;
       node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
     });
   }
 
-  /* ---------- Little creme chantilly: travels down with the page and gets dressed on the way ---------- */
-  const chantilly = document.querySelector<HTMLElement>('.chantilly');
-  const says = document.querySelector<HTMLElement>('.chantilly__says');
+  /* ---------- Piping bag: travels down with the page and pipes a line of creme chantilly ---------- */
+  const piper = document.querySelector<HTMLElement>('.piper');
+  const line = document.querySelector<SVGSVGElement>('.piper__line');
+  const says = document.querySelector<HTMLElement>('.piper__says');
   const pageGoal = () => clamp(window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight));
-  function paintChantilly(progress: number, gap: number) {
-    if (!chantilly || !says) return;
-    const room = window.innerHeight - chantilly.offsetTop - chantilly.offsetWidth * 1.17 - 32;
+  let swirls: SVGUseElement[] = [];
+  let pitch = 1; // distance between two swirls
+  let room = 0; // length of the finished line
+
+  // One swirl after the other, each lying on the one before
+  function layLine() {
+    if (!piper || !line) return;
+    const size = piper.offsetWidth;
+    pitch = size * 0.6;
+    room = Math.max(0, window.innerHeight - piper.offsetTop - size * 0.7);
+    swirls = Array.from({ length: Math.floor(room / pitch) }, (_, index) => {
+      const swirl = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      swirl.setAttribute('href', '#p-swirl');
+      swirl.setAttribute('y', (index * pitch).toFixed(1));
+      swirl.setAttribute('width', String(size));
+      swirl.setAttribute('height', String(size * 0.8));
+      return swirl;
+    });
+    line.replaceChildren(...swirls);
+  }
+  function paintPiper(progress: number, gap: number) {
+    if (!piper || !says) return;
+    const drawn = progress * room;
     const hurry = Math.max(-1, Math.min(1, gap * 12)); // how far behind the scroll it is
-    chantilly.style.setProperty('--y', `${(16 + progress * room).toFixed(1)}px`);
-    chantilly.style.setProperty('--trail', clamp((progress * room - 40) / 60).toFixed(2));
-    chantilly.style.setProperty('--lean', `${(hurry * -14).toFixed(2)}deg`);
-    chantilly.style.setProperty('--stretch', (1 + Math.abs(hurry) * 0.16).toFixed(3));
-    [0.3, 0.6, 0.88].forEach((at, index) => chantilly.classList.toggle(`has-${index + 1}`, progress >= at));
+    swirls.forEach((swirl, index) => swirl.classList.toggle('is-piped', drawn >= (index + 0.4) * pitch));
+    // The hand goes round once per swirl, and steadies when it has to rush
+    const turn = drawn / pitch * Math.PI * 2;
+    piper.style.setProperty('--x', `${(Math.sin(turn) * pitch * 0.2 * (1 - Math.abs(hurry))).toFixed(2)}px`);
+    piper.style.setProperty('--y', `${drawn.toFixed(1)}px`);
+    piper.style.setProperty('--lean', `${(hurry * -9).toFixed(2)}deg`);
+    piper.style.setProperty('--squeeze', (Math.abs(hurry) * 0.12).toFixed(3));
     const home = progress > 0.985;
-    chantilly.classList.toggle('is-home', home);
-    chantilly.classList.toggle('is-talking', home || progress < 0.04);
+    piper.classList.toggle('is-home', home);
+    piper.classList.toggle('is-talking', home || progress < 0.04);
     if (home) says.textContent = 'see you soon ♡';
     else if (progress < 0.04) says.textContent = 'follow me ♡';
   }
   function tick() {
-    const goal = { scroll: window.scrollY, cake: cakeGoal(), page: pageGoal(), x: pointer.x, y: pointer.y };
+    const goal = { cake: cakeGoal(), page: pageGoal(), x: pointer.x, y: pointer.y };
     let moving = false;
     (Object.keys(goal) as (keyof typeof goal)[]).forEach(key => {
       const gap = goal[key] - now[key];
-      const settled = Math.abs(gap) < (key === 'scroll' ? 0.3 : 0.0005);
+      const settled = Math.abs(gap) < 0.0005;
       now[key] = settled ? goal[key] : now[key] + gap * 0.14;
       if (!settled) moving = true;
     });
     paintTreats();
     paintCake(now.cake);
-    paintChantilly(now.page, goal.page - now.page);
+    paintPiper(now.page, goal.page - now.page);
     frame = moving ? requestAnimationFrame(tick) : 0;
   }
   const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
@@ -171,11 +197,12 @@
   setLive();
   now.cake = cakeGoal();
   now.page = pageGoal();
-  if (chantilly) chantilly.hidden = false;
+  if (piper) piper.hidden = false;
+  layLine();
   paintCake(now.cake);
 
   window.addEventListener('scroll', wake, { passive: true });
-  window.addEventListener('resize', wake);
+  window.addEventListener('resize', () => { layLine(); wake(); });
   if (window.matchMedia('(hover: hover)').matches) {
     hero?.addEventListener('pointermove', event => {
       pointer.x = event.clientX / window.innerWidth - 0.5;
