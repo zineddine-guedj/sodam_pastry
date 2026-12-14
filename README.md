@@ -83,6 +83,7 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 │   └── utils/                        # storage, validation, formatting
 ├── data/                             # empty, not used yet
 ├── tools/                            # translation checker
+├── CHECKLIST.md                      # what is left to finish the public pages
 ├── package.json                      # build scripts
 └── tsconfig.json                     # TypeScript settings
 ```
@@ -213,39 +214,16 @@ The phone, WhatsApp number, email and hours are in `ts/services/config-service.t
 
 ## Roadmap
 
-### 1. Finish the content (needs the client)
+The public pages come first: everything left to do is in [CHECKLIST.md](CHECKLIST.md). The backend follows.
 
-- [ ] Real phone, WhatsApp number, email and hours in `config-service.ts`. Then remove the visible "Placeholder — replace." from `contact.html`.
-- [ ] Approve the rules: 3 orders a day, 5 days for custom cakes, 30% deposit, boxes of 6, 12 and 24.
-- [ ] Confirm which categories are really made, and the sizes of each pastry. A dessert box currently has the same sizes as a cake.
-- [ ] Approve the privacy page, and have it checked against Algerian data protection law.
-- [ ] Approve the draft texts of the delivery, care guide, questions, about, how-to-order and confirmation pages, and the claims in "Everything is made by hand" (no frozen cakes, fruit prepared the same day).
-- [ ] More real photos: the five current ones are used several times.
-- [ ] Prices or "from" prices, delivery areas and customer reviews.
-- [ ] Have the French and Arabic texts read by someone fluent.
-
-### 2. Finish the public pages
-
-- [ ] A "skip to content" link.
-- [ ] Let the owner choose the signature creations. They are currently just the three newest.
-
-### 3. Get found and shared
-
-- [ ] Open Graph image and tags, so links look good on Instagram and WhatsApp.
-- [ ] Canonical and `hreflang` links, `sitemap.xml`, `robots.txt`, local business structured data.
-
-### 4. Test before the backend
-
-- [ ] Safari, a real iPhone and a real Android phone, and a screen reader. So far only Chrome on a Mac has been tested.
-- [ ] Automated tests of the reservation flow in this repository, plus `npm run check:i18n` on every push.
-- [ ] Optionally self-host the Google Fonts in `assets/fonts/`.
-
-### 5. Backend and owner studio
+### Backend and owner studio
 
 - [ ] Shared database, image storage, and real admin authentication.
 - [ ] Daily limit, notice and order tracking checked on the server.
 - [ ] Notify the owner of each reservation and contact message, and add an admin inbox for messages.
 - [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
+- [ ] Update the privacy page: reservations will no longer stay in the visitor's browser.
+- [ ] Optionally self-host the Google Fonts in `assets/fonts/`.
 - [ ] Shared templates for the header and footer, which are now copied into every page.
 
 ## Credits
