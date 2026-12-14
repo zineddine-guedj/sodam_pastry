@@ -40,10 +40,15 @@
     root.dir = language === 'ar' ? 'rtl' : 'ltr';
     if (saved(MOTION_KEY) === 'paused')
         root.dataset.motion = 'paused';
-    if (language === 'ar') {
+    // Arabic needs its own fonts. The handwriting font has no accents, so French uses another one.
+    const extraFonts = {
+        ar: 'family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400&family=Tajawal:wght@400;500;700',
+        fr: 'family=Patrick+Hand'
+    };
+    if (extraFonts[language]) {
         const fonts = document.createElement('link');
         fonts.rel = 'stylesheet';
-        fonts.href = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400&family=Tajawal:wght@400;500;700&display=swap';
+        fonts.href = `https://fonts.googleapis.com/css2?${extraFonts[language]}&display=swap`;
         document.head.append(fonts);
     }
     // Wait for the translation instead of flashing the English text. Never wait for long.

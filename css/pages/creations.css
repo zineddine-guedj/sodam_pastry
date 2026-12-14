@@ -16,10 +16,77 @@
   margin-bottom: var(--space-6);
 }
 
-/* Filter chips under the intro text */
-.page-creations .chips {
-  margin: 0 0 var(--space-6);
+/* Categories: one line to slide, with a button that shows them all */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 -7px var(--space-5); /* the ring of the first chip lines up with the text */
 }
+
+.page-creations .chips {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 7px; /* room for the ring */
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  --before: 0rem;
+  --after: 0rem;
+  --way: to right;
+  -webkit-mask-image: linear-gradient(var(--way), transparent, black var(--before) calc(100% - var(--after)), transparent);
+  mask-image: linear-gradient(var(--way), transparent, black var(--before) calc(100% - var(--after)), transparent);
+}
+
+.page-creations .chips::-webkit-scrollbar { display: none; }
+.page-creations .chips.has-before { --before: 3rem; }
+.page-creations .chips.has-after  { --after: 3rem; }
+[dir="rtl"] .page-creations .chips { --way: to left; }
+
+.filter-bar.is-open { align-items: flex-start; }
+.filter-bar.is-open .chips { flex-wrap: wrap; overflow: visible; }
+
+.filter-bar .chip {
+  flex: none;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.chip__count {
+  font-size: 0.8125rem;
+  color: var(--color-text-label);
+}
+
+.chip__count:empty { display: none; }
+
+/* Selected: rose, with a ring around it */
+.filter-bar .chip.is-active {
+  background: var(--color-blush-strong);
+  border-color: transparent;
+  outline: 2px dashed var(--color-rosewood);
+  outline-offset: 3px;
+}
+
+.filter-bar .chip.is-active .chip__count { color: inherit; }
+
+.filter-bar .chip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.filter-bar__toggle {
+  width: var(--tap-target);
+  margin-block: 7px;
+  margin-inline-end: 7px;
+  padding: 0;
+}
+
+.filter-bar__toggle[aria-expanded="true"] { background: var(--color-blush); }
 
 /* "6 little joys · All creations" */
 .results-count {
@@ -121,7 +188,7 @@
 
 /* ---------- Desktop ---------- */
 @media (min-width: 1024px) {
-  .page-creations .chips {
+  .filter-bar {
     margin-bottom: var(--space-8);
   }
 

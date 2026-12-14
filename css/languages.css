@@ -8,6 +8,9 @@
 /* The page waits for its translation instead of showing English first */
 .is-translating body { visibility: hidden; }
 
+/* The handwriting font has no accented letters */
+:root:lang(fr) { --font-hand: "Patrick Hand", "Gaegu", cursive; }
+
 /* French labels are longer: the tagline waits for a wider screen */
 @media (max-width: 1439px) {
   :root:lang(fr) .site-header .brand__tagline { display: none; }

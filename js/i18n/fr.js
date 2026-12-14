@@ -541,6 +541,8 @@
         'Medium': 'Moyen',
         'Large': 'Grand',
         'you': 'Bonjour',
-        'All': 'Tout'
+        'All': 'Tout',
+        'Show all categories': 'Voir toutes les catégories',
+        'Show one line of categories': 'Voir les catégories sur une ligne'
     });
 })();

@@ -161,14 +161,11 @@
       <a class="hero__scroll hero__rise" style="--i: 12" href="#making">stay a little, find your sweetness <span class="hero__scroll-arrow" aria-hidden="true">↓</span></a>
     </section>
 
-    <!-- ============ A CAKE, MADE WHILE YOU SCROLL ============ -->
-    <!-- Without JavaScript, or with reduced motion, this is a finished cake and three short captions.
-         home-motion.js adds .is-live: the stage sticks and each .piece moves in between
-         its data-from and data-to (0 = the section comes into view, 1 = its end). -->
+    <!-- ============ HOW THE CAKE IS MADE ============ -->
+    <!-- The flame flickers and the cake sways a little (home.css). -->
     <section class="making" id="making" aria-labelledby="making-title">
       <div class="making__stage">
         <div class="icing" aria-hidden="true"></div>
-        <canvas class="petals" data-petals="34" aria-hidden="true"></canvas>
 
         <div class="container making__inner">
           <h2 class="eyebrow making__kicker" id="making-title">How a little joy is made</h2>
@@ -194,27 +191,28 @@
             <ellipse class="f-linen" cx="240" cy="421" rx="56" ry="7"/>
             <ellipse class="f-white s-edge" cx="240" cy="373" rx="182" ry="14"/>
 
+            <g class="making__sway">
             <!-- Sponge, filling, sponge -->
-            <g class="piece piece--drop" data-from="0.08" data-to="0.27">
+            <g>
               <rect class="f-beige" x="112" y="298" width="256" height="72" rx="12"/>
               <path class="s-taupe s-crumbs" d="M136.500 322H345M148 338H333M136.500 354H345"/>
             </g>
-            <g class="piece piece--spread" data-from="0.23" data-to="0.33">
+            <g>
               <rect class="f-white" x="104" y="280" width="272" height="24" rx="12"/>
               <path class="s-rose s-fruit" d="M137 293H344"/>
             </g>
-            <g class="piece piece--drop" data-from="0.28" data-to="0.44">
+            <g>
               <rect class="f-beige" x="114" y="212" width="252" height="72" rx="12"/>
               <path class="s-taupe s-crumbs" d="M136.500 236H345M148 252H333M136.500 268H345"/>
             </g>
 
             <!-- Candle -->
-            <g class="piece piece--drop" data-from="0.72" data-to="0.84">
+            <g>
               <rect class="f-white s-edge" x="235" y="96" width="10" height="82" rx="3"/>
               <path class="s-rose" d="M236 112L244 106M236 128L244 122M236 144L244 138M236 160L244 154"/>
               <path class="s-taupe" d="M240 96V89"/>
             </g>
-            <g class="piece piece--pop" data-from="0.83" data-to="0.9">
+            <g>
               <g class="flame">
                 <circle class="f-gold flame__glow" cx="240" cy="78" r="26"/>
                 <path class="f-gold" d="M240 92C229 90 231 78 240 62C249 78 251 90 240 92Z"/>
@@ -223,44 +221,27 @@
             </g>
 
             <!-- Cream running down the sides -->
-            <g class="piece piece--pour" data-from="0.42" data-to="0.56">
+            <g>
               <path class="f-white s-edge" d="M106 222C106 207 118 202 134 202H346C362 202 374 207 374 222V258C374 271 355 271 355 258V244C355 234 337 234 337 244V250C337 263 318 263 318 250V241C318 231 299 231 299 241V274C299 287 280 287 280 274V244C280 234 262 234 262 244V254C262 267 243 267 243 254V242C243 232 226 232 226 242V266C226 279 207 279 207 266V244C207 234 190 234 190 244V250C190 263 171 263 171 250V241C171 231 154 231 154 241V276C154 289 135 289 135 276V246C135 236 125 236 125 246V252C125 265 106 265 106 252Z"/>
             </g>
-            <g class="piece piece--pop" data-from="0.500" data-to="0.570"><use href="#p-dollop" x="108" y="163" width="48" height="44"/></g>
-            <g class="piece piece--pop" data-from="0.512" data-to="0.582"><use href="#p-dollop" x="144" y="163" width="48" height="44"/></g>
-            <g class="piece piece--pop" data-from="0.524" data-to="0.594"><use href="#p-dollop" x="180" y="163" width="48" height="44"/></g>
-            <g class="piece piece--pop" data-from="0.536" data-to="0.606"><use href="#p-dollop" x="216" y="163" width="48" height="44"/></g>
-            <g class="piece piece--pop" data-from="0.548" data-to="0.618"><use href="#p-dollop" x="252" y="163" width="48" height="44"/></g>
-            <g class="piece piece--pop" data-from="0.560" data-to="0.630"><use href="#p-dollop" x="288" y="163" width="48" height="44"/></g>
-            <g class="piece piece--pop" data-from="0.572" data-to="0.642"><use href="#p-dollop" x="324" y="163" width="48" height="44"/></g>
+            <use href="#p-dollop" x="108" y="163" width="48" height="44"/>
+            <use href="#p-dollop" x="144" y="163" width="48" height="44"/>
+            <use href="#p-dollop" x="180" y="163" width="48" height="44"/>
+            <use href="#p-dollop" x="216" y="163" width="48" height="44"/>
+            <use href="#p-dollop" x="252" y="163" width="48" height="44"/>
+            <use href="#p-dollop" x="288" y="163" width="48" height="44"/>
+            <use href="#p-dollop" x="324" y="163" width="48" height="44"/>
 
             <!-- Fruit and flowers -->
-            <g class="piece piece--fall" data-from="0.580" data-to="0.680"><use href="#p-strawberry" x="161" y="127" width="50" height="50"/></g>
-            <g class="piece piece--fall" data-from="0.592" data-to="0.692"><use href="#p-strawberry" x="269" y="127" width="50" height="50"/></g>
-            <g class="piece piece--fall" data-from="0.604" data-to="0.704"><use href="#p-berry" x="136" y="154" width="28" height="28"/></g>
-            <g class="piece piece--fall" data-from="0.616" data-to="0.716"><use href="#p-berry" x="316" y="154" width="28" height="28"/></g>
-            <g class="piece piece--fall" data-from="0.628" data-to="0.728"><use href="#p-flower" x="218" y="144" width="44" height="44"/></g>
-            <g class="piece piece--fall" data-from="0.640" data-to="0.740"><use href="#p-berry" x="204" y="166" width="24" height="24"/></g>
-            <g class="piece piece--fall" data-from="0.652" data-to="0.752"><use href="#p-flower" x="109" y="169" width="26" height="26"/></g>
-            <g class="piece piece--fall" data-from="0.664" data-to="0.764"><use href="#p-flower" x="345" y="169" width="26" height="26"/></g>
-            <g class="piece piece--fall" data-from="0.676" data-to="0.776"><use href="#p-berry" x="254" y="166" width="24" height="24"/></g>
-
-            <!-- A puff of hearts when the candle is lit -->
-            <g class="piece piece--burst" data-from="0.85" data-to="1">
-              <circle class="f-rose" cx="348" cy="78" r="4"/>
-              <path class="f-gold" transform="translate(310 105) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
-              <circle class="f-rosewood" cx="307" cy="146" r="4"/>
-              <path class="f-beige" transform="translate(257 139) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
-              <circle class="f-rose" cx="216" cy="162" r="4"/>
-              <path class="f-gold" transform="translate(191 127) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
-              <circle class="f-rosewood" cx="143" cy="115" r="4"/>
-              <path class="f-beige" transform="translate(162 78) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
-              <circle class="f-rose" cx="143" cy="41" r="4"/>
-              <path class="f-gold" transform="translate(191 29) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
-              <circle class="f-rosewood" cx="216" cy="-6" r="4"/>
-              <path class="f-beige" transform="translate(257 17) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
-              <circle class="f-rose" cx="307" cy="10" r="4"/>
-              <path class="f-gold" transform="translate(310 51) scale(.5)" d="M0 14C0 14-15 5-15-5C-15-14-4-15 0-7C4-15 15-14 15-5C15 5 0 14 0 14Z"/>
+            <use href="#p-strawberry" x="161" y="127" width="50" height="50"/>
+            <use href="#p-strawberry" x="269" y="127" width="50" height="50"/>
+            <use href="#p-berry" x="136" y="154" width="28" height="28"/>
+            <use href="#p-berry" x="316" y="154" width="28" height="28"/>
+            <use href="#p-flower" x="218" y="144" width="44" height="44"/>
+            <use href="#p-berry" x="204" y="166" width="24" height="24"/>
+            <use href="#p-flower" x="109" y="169" width="26" height="26"/>
+            <use href="#p-flower" x="345" y="169" width="26" height="26"/>
+            <use href="#p-berry" x="254" y="166" width="24" height="24"/>
             </g>
           </svg>
         </div>
@@ -397,7 +378,7 @@
       </div>
     </section>
 
-    <!-- ============ A DASHED LINE OF CREAM ============ -->
+    <!-- ============ A THIN LINE OF CREME CHANTILLY ============ -->
     <!-- Decoration only. home-motion.js shows it, draws the line through the sections and moves the bag. -->
     <div class="trail" aria-hidden="true" hidden>
       <svg class="trail__line"></svg>

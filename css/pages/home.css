@@ -3,7 +3,7 @@
    Needs css/base/variables.css and the components:
    navbar, section-heading, cards, buttons, footer.
    Mobile-first. Centred hero with floating pastries, then a cake
-   that is made while you scroll, then the content sections.
+   with a flickering candle, then the content sections.
    Motion is added by js/pages/home-motion.js. Everything is visible
    and still without it, or when the visitor prefers reduced motion.
    ========================================================= */
@@ -263,92 +263,17 @@
   overflow: visible;
 }
 
-/* Every piece is in place by default (--t: 1). The script plays --t from 0 to 1. */
-.piece {
-  --t: 1;
-  transform-box: fill-box;
-}
-
-.piece--drop {
-  --squash: 0; /* flattens for a moment as it lands */
-  transform: translateY(calc((1 - var(--t)) * -150px)) scale(calc(1 + var(--squash) * 0.4), calc(1 - var(--squash)));
-  transform-origin: center bottom;
-}
-.piece--fall   { transform: translateY(calc((1 - var(--t)) * -95px)) rotate(calc((1 - var(--t)) * -100deg)); transform-origin: center; }
-.piece--spread { transform: scaleX(var(--t)); transform-origin: center; }
-.piece--pour   { transform: scaleY(var(--t)); transform-origin: top; }
-.piece--pop    { transform: scale(var(--t)); transform-origin: center bottom; }
-.piece--drop,
-.piece--fall   { opacity: calc(var(--t) * 2.5); }
-
-.piece--burst  { transform: scale(var(--t)); transform-origin: center; opacity: calc((1 - var(--t)) * 3); }
-
 .flame__glow { opacity: 0.22; }
 
-/* Live version: the stage sticks while the section scrolls by */
-.making.is-live {
-  height: 175vh;
-}
 
-.making.is-live .making__stage {
-  position: sticky;
-  top: var(--header-height);
-  height: calc(100vh - var(--header-height));
-  height: calc(100svh - var(--header-height));
-  padding-block: 5.5rem var(--space-6);
-}
-
-.making.is-live .making__inner {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.making.is-live .making__captions {
-  flex: none;
-  margin-top: var(--space-3);
-}
-
-.making.is-live .making__caption {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 250ms var(--ease),
-    transform 450ms var(--ease);
-}
-
-.making.is-live .making__caption.is-past {
-  transform: translateY(-1.25rem);
-}
-
-.making.is-live .making__caption.is-current {
-  opacity: 1;
-  transform: none;
-  transition-delay: 60ms;
-}
-
-.making.is-live .making__cake {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  max-height: 34rem;
-  margin-block: auto 0;
-}
-
-.making.is-live .petals {
-  opacity: var(--party, 0);
-}
-
-
-/* ---------- The dashed line of cream drawn through the page (home-motion.js) ---------- */
+/* ---------- The thin line of creme chantilly piped through the page (home-motion.js) ---------- */
 .trail {
   position: absolute;
   inset: 0;
   overflow: hidden;
   overflow: clip;
   pointer-events: none;
-  --cream: 3.5px;
+  --cream: 5.2px;
   --bag: 1.4rem;
 }
 
@@ -359,16 +284,17 @@
   height: 100%;
 }
 
-/* Little strokes of rose cream with a light in the middle */
+/* Tiny puffs of cream: a soft shade below, a light above */
 .trail__line path {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.trail__edge  { stroke: color-mix(in srgb, var(--color-dusty-rose) 72%, var(--color-rosewood)); stroke-width: var(--cream); }
-.trail__cream { stroke: var(--color-blush); stroke-width: calc(var(--cream) * 0.3); }
-.trail__cover { stroke: white; stroke-width: calc(var(--cream) + 8px); stroke-dasharray: 1; }
+.trail__shade { stroke: color-mix(in srgb, var(--color-dusty-rose) 60%, var(--color-beige)); stroke-width: var(--cream); opacity: 0.75; transform: translate(0.6px, 1.3px); }
+.trail__cream { stroke: color-mix(in srgb, var(--color-dusty-rose) 14%, var(--color-white)); stroke-width: var(--cream); }
+.trail__light { stroke: var(--color-white); stroke-width: calc(var(--cream) * 0.45); transform: translate(-0.7px, -0.9px); }
+.trail__cover { stroke: white; stroke-width: 14px; stroke-dasharray: 1; }
 
 /* Placed by the tip of its nozzle */
 .trail__bag {
@@ -661,19 +587,11 @@
   .making__captions {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  .making.is-live .making__captions {
-    grid-template-columns: 1fr;
-  }
-
-  .making.is-live .making__stage {
-    padding-top: 7rem;
-  }
 }
 
 @media (min-width: 1024px) {
   .trail {
-    --cream: 4.5px;
+    --cream: 6.4px;
     --bag: 2.5rem;
   }
 
@@ -768,6 +686,13 @@
   .is-asleep,
   .is-asleep * {
     animation-play-state: paused !important;
+  }
+
+  /* The cake sways gently on its stand */
+  .making__sway {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: sway 4s ease-in-out infinite alternate;
   }
 
   .flame {
@@ -912,6 +837,11 @@
 
 @keyframes nudge {
   to { translate: 0 0.35rem; }
+}
+
+@keyframes sway {
+  from { transform: rotate(-1deg); }
+  to   { transform: rotate(1deg); }
 }
 
 @keyframes flicker {

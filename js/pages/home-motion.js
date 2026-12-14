@@ -1,5 +1,5 @@
 "use strict";
-/* Motion for the home page: scroll reveals, floating pastries, the cake made while you scroll, petals,
+/* Motion for the home page: scroll reveals, floating pastries, petals,
    and the dashed line of cream drawn through the page.
    Does nothing when the visitor prefers reduced motion or paused the animations:
    the page is complete without it. */
@@ -14,8 +14,6 @@
     calm.addEventListener('change', () => { if (calm.matches)
         location.reload(); });
     const clamp = (value) => Math.min(1, Math.max(0, value));
-    const easeOut = (t) => 1 - (1 - t) ** 3;
-    const easeOutBack = (t) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
     /* ---------- Reveal once, when it enters the screen ---------- */
     const reveals = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting)
@@ -89,46 +87,10 @@
     const hero = document.querySelector('.hero');
     const treats = [...document.querySelectorAll('.hero__treat')].map(node => ({ node, depth: Number(node.dataset.depth) }));
     const making = document.querySelector('.making');
-    const stage = document.querySelector('.making__stage');
-    const captions = [...document.querySelectorAll('.making__caption')];
-    const captionStarts = [0, 0.42, 0.62];
-    const pieces = [...document.querySelectorAll('.piece')].map(node => ({
-        node, from: Number(node.dataset.from), to: Number(node.dataset.to),
-        drops: node.classList.contains('piece--drop'),
-        ease: node.classList.contains('piece--pop') ? easeOutBack : easeOut
-    }));
-    // Falls for the first 65% of its time, then flattens and springs back
-    const fall = (t) => Math.min(1, (t / 0.65) ** 2);
-    const squash = (t) => t > 0.65 ? Math.sin((t - 0.65) / 0.35 * Math.PI) * 0.16 : 0;
     const pointer = { x: 0, y: 0 };
     // "now" follows "goal" a little behind, so wheel steps feel soft
-    const now = { cake: 0, tip: 0, lean: 0, x: 0, y: 0 };
+    const now = { tip: 0, lean: 0, x: 0, y: 0 };
     let frame = 0;
-    let baked = 0; // the furthest the cake has come: it is made once and never taken apart
-    // Starts while the section is still coming up, so the cake is under way when the stage stops
-    const cakeGoal = () => {
-        if (!making || !stage || !making.classList.contains('is-live'))
-            return 1;
-        const lead = window.innerHeight * 0.45;
-        const travel = making.offsetHeight - stage.offsetHeight;
-        const passed = parseFloat(getComputedStyle(stage).top) - making.getBoundingClientRect().top;
-        baked = Math.max(baked, clamp((lead + passed) / (lead + travel)));
-        return baked;
-    };
-    function paintCake(progress) {
-        pieces.forEach(({ node, from, to, ease, drops }) => {
-            const t = clamp((progress - from) / (to - from));
-            node.style.setProperty('--t', (drops ? fall(t) : ease(t)).toFixed(4));
-            if (drops)
-                node.style.setProperty('--squash', squash(t).toFixed(4));
-        });
-        const current = captionStarts.filter(start => progress >= start).length - 1;
-        captions.forEach((caption, index) => {
-            caption.classList.toggle('is-current', index === current);
-            caption.classList.toggle('is-past', index < current);
-        });
-        stage?.style.setProperty('--party', clamp((progress - 0.82) / 0.08).toFixed(3));
-    }
     // The pastries float by themselves (home.css). This only adds a nudge from the mouse.
     function paintTreats() {
         treats.forEach(({ node, depth }) => {
@@ -145,8 +107,6 @@
     const bag = document.querySelector('.trail__bag');
     let legs = [];
     let line = [];
-    let furthest = 0; // the lowest place reached. The cream stays there when scrolling back up.
-    let piped = 0;
     const svg = (name, attributes) => {
         const node = document.createElementNS(SVG, name);
         Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
@@ -199,8 +159,7 @@
         const origin = main.getBoundingClientRect().top;
         const width = main.clientWidth;
         const content = (section) => {
-            // The stage of the cake sticks while scrolling, so only the section itself can be measured
-            const box = (section === making ? section : section.querySelector('.container') || section).getBoundingClientRect();
+            const box = (section.querySelector('.container') || section).getBoundingClientRect();
             return { top: box.top - origin, bottom: box.bottom - origin };
         };
         const inner = last.querySelector('.container');
@@ -247,20 +206,20 @@
                 cue = end + 100;
             const d = 'M' + points.map(point => point.map(value => value.toFixed(1)).join(' ')).join('L');
             const length = at - start;
-            const dash = length / Math.max(1, Math.round(length / (width >= 768 ? 22 : 16)));
+            // Soft puffs of cream melting into each other. No outline, only a shade below and a light above.
+            const puff = length / Math.max(1, Math.round(length / (width >= 768 ? 5.6 : 4.6)));
             const mask = svg('mask', { id: `trail-${index}`, maskUnits: 'userSpaceOnUse', x: -80, y: Math.min(...points.map(point => point[1])) - 12, width: width + 160, height: Math.max(...points.map(point => point[1])) - Math.min(...points.map(point => point[1])) + 24 });
             const cover = svg('path', { d, class: 'trail__cover', pathLength: 1 });
             mask.append(cover);
             masks.append(mask);
             const group = svg('g', {});
-            ['edge', 'cream'].forEach(layer => group.append(svg('path', { d, class: `trail__${layer}`, 'stroke-dasharray': `${(dash * 0.52).toFixed(3)} ${(dash * 0.48).toFixed(3)}` })));
+            ['shade', 'cream', 'light'].forEach(layer => group.append(svg('path', { d, class: `trail__${layer}`, 'stroke-dasharray': `0.1 ${(puff - 0.1).toFixed(3)}` })));
             return { group, cover, start, length, from: index === 0 ? y0(points) : from, to: cue };
         });
         trailLine.replaceChildren(masks, ...legs.map(leg => leg.group));
         trailEnd.style.left = `${x}px`;
         trailEnd.style.top = `${y}px`;
         now.tip = tipGoal();
-        piped = lengthAt(furthest);
     }
     const y0 = (points) => points[0]?.[1] ?? 0;
     function lengthAt(place) {
@@ -275,7 +234,6 @@
         const screen = window.innerHeight;
         const left = root.scrollHeight - screen - window.scrollY;
         const place = screen * (1 - 0.38 * clamp(left / (screen * 0.8))) - main.getBoundingClientRect().top;
-        furthest = Math.max(furthest, place);
         return lengthAt(place);
     }
     function placeAt(length) {
@@ -309,9 +267,8 @@
     function paintTrail(gap) {
         if (!trail || !bag || !main)
             return;
-        piped = Math.max(piped, now.tip);
         legs.forEach((leg, index) => {
-            const done = clamp((piped - leg.start) / leg.length);
+            const done = clamp((now.tip - leg.start) / leg.length);
             leg.group.style.display = done > 0 ? '' : 'none';
             // Only the leg being piped needs its mask
             if (done < 1) {
@@ -330,11 +287,11 @@
         bag.style.setProperty('--lean', `${now.lean.toFixed(2)}deg`);
         bag.style.setProperty('--squeeze', (Math.abs(hurry) * 0.14).toFixed(3));
         const total = line.at(-1)?.at ?? 0;
-        trail.classList.toggle('is-served', total > 0 && piped > total - 20);
+        trail.classList.toggle('is-served', total > 0 && now.tip > total - 20);
         trail.classList.toggle('is-resting', total > 0 && now.tip > total - 20);
     }
     function tick() {
-        const goal = { cake: cakeGoal(), tip: tipGoal(), lean: leanGoal(), x: pointer.x, y: pointer.y };
+        const goal = { tip: tipGoal(), lean: leanGoal(), x: pointer.x, y: pointer.y };
         const gapOfTip = goal.tip - now.tip;
         let moving = false;
         Object.keys(goal).forEach(key => {
@@ -345,24 +302,17 @@
                 moving = true;
         });
         paintTreats();
-        paintCake(now.cake);
         paintTrail(gapOfTip);
         frame = moving ? requestAnimationFrame(tick) : 0;
     }
     const wake = () => { if (!frame)
         frame = requestAnimationFrame(tick); };
-    // Very short screens (a phone on its side) keep the still version of the cake
-    const tallEnough = window.matchMedia('(min-height: 30rem)');
-    const setLive = () => { making?.classList.toggle('is-live', tallEnough.matches); wake(); };
-    tallEnough.addEventListener('change', setLive);
-    setLive();
-    now.cake = cakeGoal();
+    wake();
     if (trail)
         trail.hidden = false;
     // The page grows when photos and creations arrive: lay the line again
     if (main)
         new ResizeObserver(() => { layTrail(); wake(); }).observe(main);
-    paintCake(now.cake);
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('resize', wake);
     if (window.matchMedia('(hover: hover)').matches) {

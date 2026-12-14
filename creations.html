@@ -71,8 +71,12 @@
           <p class="section-heading__intro">A soft swirl of cream, a petal, a little fruit. Each creation is made by hand, and no two are quite the same.</p>
         </header>
 
-        <!-- creations.js adds one chip per category, from the list in ts/utils/constant.ts. -->
-        <div class="chips" id="category-filters" role="group" aria-label="Filter creations by category"></div>
+        <!-- One line of categories to slide. The button at the end shows them all.
+             creations.js adds one chip per category, from the list in ts/utils/constant.ts. -->
+        <div class="filter-bar" id="filter-bar">
+          <div class="chips" id="category-filters" role="group" aria-label="Filter creations by category"></div>
+          <button class="chip filter-bar__toggle" type="button" id="filter-toggle" aria-controls="category-filters" aria-expanded="false" aria-label="Show all categories"><img src="assets/icons/sliders.svg" alt="" width="20" height="20"></button>
+        </div>
 
         <p class="results-count" id="results-count" aria-live="polite">0 little joys · All creations</p>
         <p class="script-note">made to be shared ♡</p>

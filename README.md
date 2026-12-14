@@ -118,17 +118,18 @@ The button in the footer of every public page sets `data-motion="paused"` on `<h
 
 ## Home page motion
 
-The home page is built like a cake: a centred hero with floating pastries, then a cake that assembles while you scroll, then sections that gently settle in. A small piping bag draws a dashed line of cream through the page: down the margins, gently across between two sections, and into a cupcake at the end. There is no animation library.
+The home page is built like a cake: a centred hero with floating pastries, then a cake with a flickering candle, then sections that gently settle in. A small piping bag draws a thin line of crème chantilly through the page: down the margins, gently across between two sections, and into a cupcake at the end. There is no animation library.
 
 | Part | Where |
 |---|---|
 | Pastry drawings and cake | Inline SVG in `index.html`, coloured only with the design tokens |
 | Styles and entrance animations | `css/pages/home.css` |
-| Scroll, petals, mouse movement, and the dashed line | `ts/pages/home-motion.ts` |
+| Scroll, petals, mouse movement, and the line of chantilly | `ts/pages/home-motion.ts` |
 
-- Each cake `.piece` moves between its `data-from` and `data-to` (0 is when the section comes into view, 1 its end). The length of the scene is the height of `.making.is-live`. The cake is made once per visit to the page: scrolling back up never takes it apart.
+- The cake is a still drawing. Only its flame and a slight sway move (`.flame` and `.making__sway`).
+- The line follows the scroll both ways: scrolling back up takes the cream back with the bag.
 - Add `data-reveal` to an element, or `data-reveal-group` to a list, to make it appear on scroll.
-- The dashed line is laid from the sections that are visible, so a new `<section>` with a `.container` inside `<main>` is included by itself.
+- The line is laid from the sections that are visible, so a new `<section>` with a `.container` inside `<main>` is included by itself.
 - With reduced motion or without JavaScript, the page shows the finished cake and all the text. Keep it that way when adding effects.
 
 ## Data and prototype limitations

@@ -540,6 +540,8 @@
     'Medium': 'وسط',
     'Large': 'كبير',
     'you': 'مرحباً',
-    'All': 'الكل'
+    'All': 'الكل',
+    'Show all categories': 'عرض كل الفئات',
+    'Show one line of categories': 'عرض الفئات في سطر واحد'
   });
 })();
