@@ -184,7 +184,7 @@
 
 .language button[aria-pressed="true"] {
   color: var(--color-text-accent-strong);
-  background: var(--gradient-button);
+  background: var(--color-surface-strong);
 }
 
 .nav .language { margin-top: var(--space-4); }
