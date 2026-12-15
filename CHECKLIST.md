@@ -38,7 +38,7 @@ What is left before the public pages are complete. Tick a box by changing `[ ]` 
 
 - [ ] Phone, WhatsApp number, email and hours: `ts/services/config-service.ts`
 - [ ] Remove "Placeholder — replace.": `contact.html`
-- [ ] Rules, if they change: `ts/services/config-service.ts`. The deposit updates by itself, but also search the pages for `48`, `5 days` and `a few orders`, which are written in the texts (the "5 days" in the care guide is about cookies).
+- [ ] Rules, if they change: the defaults are in `ts/services/config-service.ts`, and the owner can change them in the studio. The notice and the deposit update the texts by themselves; only "a few orders a day" (`about.html`, `how-to-order.html`) is written in the pages.
 - [ ] Box sizes, if they change: `ts/pages/reserve-pastry.ts`
 - [ ] Categories, if they change: `ts/utils/constant.ts` and `ts/types/models.d.ts`
 - [ ] New photos, as WebP: see "Photos" in the [README](README.md)

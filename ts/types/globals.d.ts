@@ -48,6 +48,8 @@ interface SodamFormatApi {
   capitalize(value: string | null | undefined): string;
   firstName(value: string | null | undefined): string;
   reference(): string;
+  /** 6500 → "6,500 DA" */
+  money(value: number): string;
 }
 
 type TextField = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;

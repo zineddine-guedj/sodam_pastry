@@ -43,6 +43,33 @@ test('the owner chooses the signature creations', async ({ page }) => {
   await expect(titles).toHaveText(['Pastry 4']);
 });
 
+test('a half-written creation is not lost by accident', async ({ page }) => {
+  await signedIn(page);
+  await page.goto('/admin/creations.html');
+  // Nothing typed: leaving asks nothing
+  await page.locator('[data-id="1"] [data-action="edit"]').click();
+  await expect(page.locator('#creation-title')).toHaveValue('Pastry 1');
+
+  await page.locator('#creation-title').fill('Pastry 1, with roses');
+  const asked: string[] = [];
+  page.on('dialog', dialog => { asked.push(dialog.type()); dialog.dismiss(); });
+  await page.locator('[data-id="2"] [data-action="edit"]').click();
+  await expect(page.locator('#creation-title')).toHaveValue('Pastry 1, with roses');
+  expect(asked).toEqual(['confirm']);
+  expect(await page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  })).toBe(true);
+
+  // Once saved, it leaves freely
+  await page.locator('#creation-form button[value="published"]').click();
+  await expect(page.locator('#form-status')).toContainText('Saved');
+  await page.locator('[data-id="2"] [data-action="edit"]').click();
+  await expect(page.locator('#creation-title')).toHaveValue('Pastry 2');
+  expect(asked).toEqual(['confirm']);
+});
+
 test('the owner moves a reservation on, and the customer sees it', async ({ page }) => {
   await signIn(page);
   await page.goto('/admin/reservations.html');
@@ -71,6 +98,33 @@ test('the overview counts what needs the owner and opens one day', async ({ page
   await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(2);
 });
 
+test('the month calendar shows the busy days and opens one', async ({ page }) => {
+  const day = inDays(40);
+  await save(page, {
+    reservations: [1, 2, 3].map(n => reservation(`SD-${n}`, { status: 'confirmed', date: day }))
+      .concat([reservation('SD-4', { status: 'cancelled', date: day })])
+  });
+  await signedIn(page);
+  await page.goto('/admin/index.html');
+  await page.locator('[data-view="month"]').click();
+  await expect(page.locator('#capacity')).toBeHidden();
+  await expect(page).toHaveURL(/view=month/);
+  await expect(page.locator('#month-grid a[aria-current="date"]')).toHaveCount(1);
+  const target = new Date(`${day}T12:00:00`);
+  const now = new Date();
+  const steps = (target.getFullYear() - now.getFullYear()) * 12 + target.getMonth() - now.getMonth();
+  for (let step = 0; step < steps; step++) await page.locator('#month-next').click();
+  const cell = page.locator(`#month-grid a[href$="date=${day}"]`);
+  await expect(cell).toHaveClass(/is-full/);
+  await expect(cell).toHaveAttribute('aria-label', /3 of 3 orders, full/);
+  await expect(page.locator('#month-total')).toContainText('3 orders this month · 1 full day');
+  // A reload keeps the month
+  await page.reload();
+  await expect(page.locator(`#month-grid a[href$="date=${day}"]`)).toBeVisible();
+  await page.locator(`#month-grid a[href$="date=${day}"]`).click();
+  await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(4);
+});
+
 test('reservations can be searched', async ({ page }) => {
   await save(page, { reservations: [reservation('SD-1'), reservation('SD-2', { name: 'Karim Ouali' })] });
   await signedIn(page);
@@ -78,6 +132,60 @@ test('reservations can be searched', async ({ page }) => {
   await page.locator('#reservation-search').fill('karim');
   await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(1);
   await expect(page.locator('#look-name')).toHaveText('Karim Ouali');
+});
+
+test('the owner keeps the price, the deposit and private notes on an order', async ({ page }) => {
+  await signedIn(page);
+  await page.goto('/admin/reservations.html?id=SD-123456');
+  await page.locator('#look-quote').fill('6500');
+  await expect(page.locator('#look-deposit-help')).toHaveText('30% of the quote is 1,950 DA.');
+  await page.locator('#look-deposit').fill('9000');
+  await page.locator('#look-notes').click();
+  await expect(page.locator('#money-status')).toHaveText('The deposit is more than the quote.');
+  await expect(page.locator('#look-deposit')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('#look-deposit').fill('2000');
+  await page.locator('#look-notes').fill('Wants pink roses');
+  await page.locator('#look-notes').blur();
+  await expect(page.locator('#money-status')).toHaveText('Saved for SD-123456.');
+  await expect(page.locator('#look-deposit-help')).toHaveText('Left to pay: 4,500 DA.');
+  const [saved] = await read(page, 'reservations');
+  expect(saved).toMatchObject({ quote: 6500, depositReceived: 2000, ownerNotes: 'Wants pink roses' });
+  await expect(page.locator('.reservation-card[data-id="SD-123456"]')).toContainText('6,500 DA · 2,000 DA received');
+
+  // Kept after a reload, found by the search, and never shown to the customer
+  await page.reload();
+  await expect(page.locator('#look-notes')).toHaveValue('Wants pink roses');
+  await page.locator('#reservation-search').fill('pink roses');
+  await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(1);
+  await page.goto('/thank-you.html?ref=SD-123456');
+  await expect(page.locator('main')).not.toContainText('pink roses');
+  await expect(page.locator('main')).not.toContainText('6,500');
+});
+
+test('the reservations shown are exported to a spreadsheet', async ({ page }) => {
+  await save(page, { reservations: [
+    reservation('SD-1', { name: 'Amel, "Mimi"', quote: 6500, depositReceived: 2000, ownerNotes: 'Wants pink roses\nand a ribbon' }),
+    reservation('SD-2', { name: '=HYPERLINK("x")', status: 'cancelled' })
+  ] });
+  await signedIn(page);
+  await page.goto('/admin/reservations.html');
+  await expect(page.locator('#export-csv')).toHaveText('Export to a spreadsheet · 2');
+  await page.locator('[data-filter="new"]').click();
+  await expect(page.locator('#export-csv')).toHaveText('Export to a spreadsheet · 1');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export-csv').click()]);
+  expect(download.suggestedFilename()).toMatch(/^sodam-reservations-\d{4}-\d{2}-\d{2}\.csv$/);
+  const file = await (await import('node:fs/promises')).readFile(await download.path(), 'utf8');
+  expect(file.startsWith('\uFEFFReference,Status,')).toBe(true);
+  expect(file).toContain('SD-1,New,');
+  expect(file).toContain('"Amel, ""Mimi"""');
+  expect(file).toContain(',6500,2000,4500,"Wants pink roses\nand a ribbon"');
+  expect(file).not.toContain('SD-2');
+  await expect(page.getByRole('status').filter({ hasText: 'exported' })).toContainText('1 reservation exported');
+
+  await page.locator('[data-filter="cancelled"]').click();
+  const [second] = await Promise.all([page.waitForEvent('download'), page.locator('#export-csv').click()]);
+  // A name that looks like a formula stays text
+  expect(await (await import('node:fs/promises')).readFile(await second.path(), 'utf8')).toContain(`"'=HYPERLINK(""x"")"`);
 });
 
 test('the owner reads and deletes a message', async ({ page }) => {

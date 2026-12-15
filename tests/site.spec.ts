@@ -85,3 +85,9 @@ test('the fonts come from this website, in every language', async ({ page }) => 
   expect(await loaded()).toEqual(expect.arrayContaining(['Tajawal', 'Amiri']));
   expect(missing).toEqual([]);
 });
+
+test('every page has the same header, footer and menus as partials/', async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== 'Chrome', 'The files are the same for every browser');
+  const { execFileSync } = await import('node:child_process');
+  expect(() => execFileSync(process.execPath, ['tools/build-pages.ts', '--check'], { stdio: 'pipe' })).not.toThrow();
+});

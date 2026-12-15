@@ -67,6 +67,12 @@ interface Reservation extends ReservationDraftData {
   status: ReservationStatus;
   /** Missing on the demo rows. */
   createdAt?: string;
+  // Only the owner sees these three
+  /** The price agreed with the customer, in DA. */
+  quote?: number;
+  /** In DA. */
+  depositReceived?: number;
+  ownerNotes?: string;
 }
 
 interface ReservationSummary {

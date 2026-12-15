@@ -137,6 +137,8 @@
       return item;
     }));
 
+    renderMonth(perDay, rules);
+
     // ---------- Lists ----------
     fill('reply-list', 'reply-empty', fresh
       .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
@@ -182,6 +184,86 @@
     ]);
   }
 
+  // ---------- The month ----------
+  // Two weeks or the month: the choice stays in the address, so a reload keeps it
+  const params = new URLSearchParams(location.search);
+  let view: 'weeks' | 'month' = params.get('view') === 'month' ? 'month' : 'weeks';
+  const asked = /^(\d{4})-(\d{2})$/.exec(params.get('month') || '');
+  let shownMonth = asked ? new Date(Number(asked[1]), Number(asked[2]) - 1, 1, 12) : new Date(today.getFullYear(), today.getMonth(), 1, 12);
+  const monthGrid = document.getElementById('month-grid')!;
+
+  function renderMonth(perDay: Map<string, number>, rules: ReservationRules) {
+    const year = shownMonth.getFullYear();
+    const month = shownMonth.getMonth();
+    document.getElementById('month-title')!.textContent = format.date(shownMonth, { month: 'long', year: 'numeric' });
+    const length = new Date(year, month + 1, 0).getDate();
+    const lead = (shownMonth.getDay() + 6) % 7; // Monday first
+    let orders = 0;
+    let fullDays = 0;
+    const cells: HTMLLIElement[] = Array.from({ length: lead }, () => {
+      const blank = document.createElement('li');
+      blank.setAttribute('aria-hidden', 'true');
+      return blank;
+    });
+    for (let dayOfMonth = 1; dayOfMonth <= length; dayOfMonth++) {
+      const date = new Date(year, month, dayOfMonth, 12);
+      const key = ymd(date);
+      const count = perDay.get(key) || 0;
+      const closed = config.closedReason(key, rules);
+      const full = !closed && count >= rules.dailyLimit;
+      orders += count;
+      if (full) fullDays++;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = `month__day${closed ? ' is-closed' : full ? ' is-full' : count ? ' is-booked' : ''}${key < todayYmd ? ' is-past' : ''}${key === todayYmd ? ' is-today' : ''}`;
+      link.href = `reservations.html?date=${key}`;
+      const long = format.date(date, { weekday: 'long', day: 'numeric', month: 'long' });
+      link.setAttribute('aria-label', closed ? `${long}: closed, ${closed}${count ? `, ${plural(count, 'order', 'orders')}` : ''}`
+        : `${long}: ${count} of ${rules.dailyLimit} orders${full ? ', full' : ''}`);
+      if (key === todayYmd) link.setAttribute('aria-current', 'date');
+      const number = document.createElement('span');
+      number.className = 'month__date';
+      number.textContent = String(dayOfMonth);
+      const amount = document.createElement('span');
+      amount.className = 'month__count';
+      amount.textContent = closed ? '' : count ? `${count}/${rules.dailyLimit}` : '';
+      [number, amount].forEach(node => node.setAttribute('aria-hidden', 'true'));
+      link.append(number, amount);
+      item.append(link);
+      cells.push(item);
+    }
+    monthGrid.replaceChildren(...cells);
+    document.getElementById('month-total')!.textContent = `${plural(orders, 'order', 'orders')} this month${fullDays ? ` · ${plural(fullDays, 'full day', 'full days')}` : ''}. Cancelled orders are not counted.`;
+  }
+
+  function showView() {
+    document.querySelectorAll<HTMLElement>('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    capacity.hidden = view !== 'weeks';
+    document.getElementById('month')!.hidden = view !== 'month';
+    document.getElementById('capacity-title')!.textContent = view === 'month' ? 'Month by month' : 'The next two weeks';
+    const next = new URLSearchParams(location.search);
+    next.delete('view'); next.delete('month');
+    if (view === 'month') {
+      next.set('view', 'month');
+      const monthKey = ymd(shownMonth).slice(0, 7);
+      if (monthKey !== todayYmd.slice(0, 7)) next.set('month', monthKey);
+    }
+    const query = next.toString();
+    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+  }
+  document.querySelectorAll<HTMLElement>('[data-view]').forEach(button => button.addEventListener('click', () => {
+    view = button.dataset.view as typeof view;
+    showView();
+  }));
+  const moveMonth = (step: number) => {
+    shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + step, 1, 12);
+    render();
+    showView();
+  };
+  document.getElementById('month-prev')!.addEventListener('click', () => moveMonth(-1));
+  document.getElementById('month-next')!.addEventListener('click', () => moveMonth(1));
+
   render();
+  showView();
   document.addEventListener('sodam:data-changed', () => render());
 })();

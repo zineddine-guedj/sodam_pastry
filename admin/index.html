@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Overview · Owner Studio · Sodam Pastry</title>
   <meta name="robots" content="noindex, nofollow">
+  <!-- include head -->
   <link rel="icon" href="../assets/icons/favicon/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="../assets/icons/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="../assets/icons/favicon/favicon-16.png?v=2" sizes="16x16" type="image/png">
@@ -16,6 +17,7 @@
   <link rel="preload" href="../assets/fonts/nunito-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/fonts/fonts.css">
+  <!-- /include head -->
 
   <link rel="stylesheet" href="../css/base/variables.css">
   <link rel="stylesheet" href="../css/base/reset.css">
@@ -35,6 +37,7 @@
   <div class="studio">
 
     <!-- ============ SIDE MENU (a top bar with a menu button on mobile) ============ -->
+    <!-- include studio-side -->
     <header class="studio-side">
       <div class="studio-side__bar">
         <a class="studio-brand" href="index.html" aria-label="Owner Studio overview">
@@ -67,6 +70,7 @@
         </div>
       </nav>
     </header>
+    <!-- /include studio-side -->
 
     <main class="studio-main" id="main" tabindex="-1">
       <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
@@ -115,7 +119,22 @@
             </div>
             <a class="panel__link" href="rules.html">Change the rules <span class="btn__arrow" aria-hidden="true">↗</span></a>
           </header>
+          <div class="view-switch" role="group" aria-label="Show">
+            <button class="chip" type="button" data-view="weeks" aria-pressed="true">Two weeks</button>
+            <button class="chip" type="button" data-view="month" aria-pressed="false">Month</button>
+          </div>
           <ol class="capacity" id="capacity" aria-describedby="capacity-sub"></ol>
+          <!-- admin-overview.js draws the month, Monday first, like the customer calendar -->
+          <div class="month" id="month" hidden>
+            <div class="month__head">
+              <button class="month__nav" type="button" id="month-prev" aria-label="Previous month">‹</button>
+              <h3 class="month__title" id="month-title" aria-live="polite">Month</h3>
+              <button class="month__nav" type="button" id="month-next" aria-label="Next month">›</button>
+            </div>
+            <div class="month__weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <ol class="month__grid" id="month-grid" aria-describedby="capacity-sub"></ol>
+            <p class="month__total" id="month-total"></p>
+          </div>
           <ul class="capacity-legend" aria-label="Legend">
             <li><span class="capacity-legend__swatch" aria-hidden="true"></span> Booked</li>
             <li><span class="capacity-legend__swatch is-full" aria-hidden="true"></span> Full</li>

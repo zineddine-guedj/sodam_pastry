@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{root}index.html" aria-label="Sodam Pastry, home">
+      <img class="brand__logo" src="{root}assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
+      <span class="brand__tagline">A Quiet Abundance of Joy</span>
+      <span class="brand__name" translate="no">Sodam Pastry</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="{root}creations.html"{current:creations.html}>Creations</a></li>
+        <li><a class="nav__link" href="{root}reserve-pastry.html"{current:reserve-pastry.html}>Reserve</a></li>
+        <li><a class="nav__link" href="{root}how-to-order.html"{current:how-to-order.html}>How to order</a></li>
+        <li><a class="nav__link" href="{root}contact.html"{current:contact.html}>Contact</a></li>
+      </ul>
+      <div class="language" role="group" aria-label="Language">
+        <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+      </div>
+      <a class="btn btn--primary" href="{root}reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>

@@ -10,5 +10,7 @@
     function capitalize(value) { const text = String(value || ''); return text.charAt(0).toUpperCase() + text.slice(1); }
     function firstName(value) { return String(value || '').trim().split(/\s+/)[0] || ''; }
     function reference() { return `SD-${String(Date.now()).slice(-6)}`; }
-    window.SodamFormat = { date, timeRange, capitalize, firstName, reference };
+    // Algerian dinars, without decimals: 6500 → "6,500 DA"
+    function money(value) { return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value)} DA`; }
+    window.SodamFormat = { date, timeRange, capitalize, firstName, reference, money };
 })();

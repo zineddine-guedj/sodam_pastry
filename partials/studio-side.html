@@ -1,0 +1,32 @@
+<header class="studio-side">
+  <div class="studio-side__bar">
+    <a class="studio-brand" href="index.html" aria-label="Owner Studio overview">
+      <img class="studio-brand__logo" src="../assets/icons/logo.webp" alt="" width="48" height="48">
+      <span class="studio-brand__text">
+        <span class="studio-brand__name">Owner Studio</span>
+        <span class="studio-brand__sub">Sodam Pastry · <span lang="ko">소담</span></span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav class="studio-nav" id="site-nav" aria-label="Owner menu">
+    <div>
+      <p class="eyebrow studio-nav__group">Studio</p>
+      <ul class="studio-nav__list">
+        <li><a class="studio-nav__link" href="index.html"{current:index.html}><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
+        <li><a class="studio-nav__link" href="reservations.html"{current:reservations.html}><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+        <li><a class="studio-nav__link" href="creations.html"{current:creations.html}><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
+        <li><a class="studio-nav__link" href="messages.html"{current:messages.html}><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
+        <li><a class="studio-nav__link" href="rules.html"{current:rules.html}><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
+      </ul>
+    </div>
+    <div class="studio-nav__foot">
+      <a class="studio-nav__link" href="../index.html"><span class="studio-icon studio-icon--website" aria-hidden="true"></span> View the website</a>
+      <!-- admin-navbar.js clears the "signed in" flag and goes back to login.html -->
+      <button class="btn btn--secondary" type="button" id="sign-out">Sign out</button>
+    </div>
+  </nav>
+</header>

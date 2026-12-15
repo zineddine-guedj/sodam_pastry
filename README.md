@@ -52,7 +52,9 @@ Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
 
 | Command | Use |
 |---|---|
-| `npm run build` | Type-check and compile `ts/` into `js/` |
+| `npm run build` | Type-check and compile `ts/` into `js/`, then copy `partials/` into the pages |
+| `npm run build:pages` | Only copy `partials/` into the pages |
+| `npm run check:pages` | List the pages that differ from `partials/`, without changing them |
 | `npm run watch` | Recompile on every save |
 | `npm run typecheck` | Type-check only |
 | `npm run check:i18n` | Build, then list every text without a French or Arabic translation |
@@ -92,13 +94,26 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 │   ├── types/                        # shared data and window.* types
 │   └── utils/                        # storage, validation, formatting
 ├── data/                             # empty, not used yet
+├── partials/                         # header, footer and menus shared by the pages
 ├── tests/                            # browser tests
-├── tools/                            # translation checker, small web server
+├── tools/                            # page builder, translation checker, small web server
 ├── CHECKLIST.md                      # what is left to finish the public pages
 ├── package.json                      # build scripts
 ├── playwright.config.ts              # browsers used by the tests
 └── tsconfig.json                     # TypeScript settings
 ```
+
+### Shared blocks: `partials/`
+
+The icons, fonts and translation script in each `<head>`, the site header and menu, the footer, the reserve bar on phones and the owner studio menu are written once, in `partials/`. In the pages they sit between two comments, and `npm run build` copies them in:
+
+```html
+<!-- include site-header current="creations.html" -->
+…copied from partials/site-header.html…
+<!-- /include site-header -->
+```
+
+Change them in `partials/`, never in a page: the next build would put the partial back, and `npm test` fails while a page differs. In a partial, `{root}` becomes the way back to the site folder (nothing, `../` in `admin/`, `/` for `404.html` with `root="/"`) and `{current:contact.html}` marks the link of the page being shown. A page is its own current page unless it names another one, as `creation-detail.html` and the reservation steps do. A new page gets the comments, then `npm run build:pages` fills them.
 
 ### Scripts on each page
 
@@ -106,12 +121,13 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 
 ### Owner studio
 
-The admin pages share one frame: a side menu (a menu button on phones) with counters for new reservations and unread messages, kept up to date by `ts/components/admin-navbar.ts`. Its styles and the dashboard pieces (panels, number cards, small lists) are in `css/components/admin-shell.css`. The menu is copied into each admin page, so a new admin page needs its own `<li>` in all of them.
+The admin pages share one frame: a side menu (a menu button on phones) with counters for new reservations and unread messages, kept up to date by `ts/components/admin-navbar.ts`. Its styles and the dashboard pieces (panels, number cards, small lists) are in `css/components/admin-shell.css`. The menu is in `partials/studio-side.html`: a new admin page needs its `<li>` there, then `npm run build:pages`.
 
-- **Overview**: the numbers that need the owner, the next two weeks against the daily limit, requests waiting for a reply, the orders coming up, the latest messages, the rules and the collection.
-- **Reservations**: search, status filters, and `?status=`, `?date=` and `?id=` in the address, so the overview can open one day or one request. A cancelled or completed reservation can be deleted, and the "Cancelled" filter offers to delete them all, each time after a confirmation. Open ones must be cancelled first.
+- **Overview**: the numbers that need the owner, the next two weeks or the whole month against the daily limit (each day opens its reservations), requests waiting for a reply, the orders coming up, the latest messages, the rules and the collection.
+- **Reservations**: search, status filters, and `?status=`, `?date=` and `?id=` in the address, so the overview can open one day or one request. Each reservation keeps a quote, the deposit received and private notes, saved when a field is left; the customer never sees them. "Export to a spreadsheet" downloads the reservations shown as a CSV file, with a UTF-8 mark for Excel and formulas kept as text. On phones and tablets, WhatsApp and the next step stay at the bottom of the screen. A cancelled or completed reservation can be deleted, and the "Cancelled" filter offers to delete them all, each time after a confirmation. Open ones must be cancelled first.
 - **Messages**: notes from the contact page, marked read when opened, answered by email.
 - **Reservation rules**: everything in "Reservation rules" below, with a preview of what customers see.
+- **Creations** and **Reservation rules** ask before a page with unsaved changes is left.
 
 ### Photos
 
@@ -251,7 +267,6 @@ The public pages come first: everything left to do is in [CHECKLIST.md](CHECKLIS
 - [ ] Notify the owner of each reservation and contact message.
 - [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
 - [ ] Update the privacy page: reservations will no longer stay in the visitor's browser.
-- [ ] Shared templates for the header and footer, which are now copied into every page.
 
 ## Credits
 

@@ -164,6 +164,13 @@
     });
   }
 
+  // ---------- Unsaved changes ----------
+  // What the form held when it was opened or saved: leaving with something else asks first
+  const snapshot = () => JSON.stringify([title.value, description.value, servings.value, category.value, date.value, publish.checked, photos]);
+  let saved = '';
+  const isDirty = () => snapshot() !== saved;
+  window.addEventListener('beforeunload', event => { if (isDirty()) event.preventDefault(); });
+
   function resetForm() {
     resetting = true;
     form.reset();
@@ -178,11 +185,13 @@
     formTitle.textContent = 'Add a new creation';
     $('.form-card').classList.remove('is-editing');
     status.hidden = true;
+    saved = snapshot();
   }
 
   function editCreation(id: string) {
     const item = store.find(id);
     if (!item) return;
+    if (isDirty() && !window.confirm('Leave the creation you are writing? Your changes are not saved.')) return;
     idField.value = item.id;
     title.value = item.title || '';
     description.value = item.description || '';
@@ -198,6 +207,7 @@
     formTitle.textContent = 'Edit creation';
     $('.form-card').classList.add('is-editing');
     status.hidden = true;
+    saved = snapshot();
     form.scrollIntoView({ block: 'start' }); // smooth, unless the visitor asked for less motion (reset.css)
     title.focus({ preventScroll: true });
   }
@@ -330,4 +340,5 @@
   document.addEventListener('sodam:data-changed', renderCollection);
   renderPhotos();
   renderCollection();
+  saved = snapshot();
 })();

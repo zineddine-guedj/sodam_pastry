@@ -17,6 +17,8 @@
   let day = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : null;
   let search = '';
   let selectedId: string | null = params.get('id');
+  /** The reservations in the list right now, for the export. */
+  let shown: Reservation[] = [];
   // Still to be made: not cancelled or completed, and not in the past
   const isUpcoming = (record: Reservation) => !['cancelled', 'completed'].includes(record.status) && (record.date || '') >= today;
   const actionStatus = document.createElement('p');
@@ -24,6 +26,68 @@
   actionStatus.setAttribute('role', 'status');
   actionStatus.setAttribute('aria-live', 'polite');
   document.getElementById('closer-look')!.querySelector('.closer-look__actions')!.before(actionStatus);
+  const { money } = window.SodamFormat;
+
+  // ---------- Price, deposit and private notes ----------
+  const moneyForm = document.getElementById('money-form') as HTMLFormElement;
+  const quoteInput = document.getElementById('look-quote') as HTMLInputElement;
+  const depositInput = document.getElementById('look-deposit') as HTMLInputElement;
+  const notesInput = document.getElementById('look-notes') as HTMLTextAreaElement;
+  const moneyStatus = document.getElementById('money-status')!;
+  const depositHelp = document.getElementById('look-deposit-help')!;
+  /** '' is "not set"; anything else must be a whole number of dinars. */
+  const amount = (input: HTMLInputElement) => {
+    const text = input.value.trim();
+    if (!text) return undefined;
+    const value = Number(text);
+    return Number.isInteger(value) && value >= 0 && value <= 10_000_000 ? value : NaN;
+  };
+  function explainDeposit() {
+    const quote = amount(quoteInput);
+    const deposit = amount(depositInput);
+    const percent = window.SodamConfig.rules().depositPercent;
+    const parts: string[] = [];
+    if (quote && percent && !deposit) parts.push(`${percent}% of the quote is ${money(Math.round((quote * percent) / 100 / 50) * 50)}.`);
+    if (quote && deposit && deposit <= quote) parts.push(`Left to pay: ${money(quote - deposit)}.`);
+    depositHelp.textContent = parts.join(' ') || 'Write it once it has arrived.';
+  }
+  function fillMoney(record: Reservation) {
+    const same = moneyForm.dataset.id === record.id;
+    moneyForm.dataset.id = record.id;
+    quoteInput.value = record.quote === undefined ? '' : String(record.quote);
+    depositInput.value = record.depositReceived === undefined ? '' : String(record.depositReceived);
+    notesInput.value = record.ownerNotes || '';
+    if (!same) {
+      moneyStatus.textContent = '';
+      moneyForm.querySelectorAll('.field').forEach(field => field.classList.remove('is-invalid'));
+      [quoteInput, depositInput].forEach(input => input.removeAttribute('aria-invalid'));
+    }
+    explainDeposit();
+  }
+  function saveMoney() {
+    const id = moneyForm.dataset.id;
+    if (!id || !store.find(id)) return;
+    const quote = amount(quoteInput);
+    const deposit = amount(depositInput);
+    const wrong = (input: HTMLInputElement, bad: boolean) => {
+      input.closest('.field')!.classList.toggle('is-invalid', bad);
+      if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    };
+    wrong(quoteInput, Number.isNaN(quote));
+    wrong(depositInput, Number.isNaN(deposit) || (deposit !== undefined && quote !== undefined && deposit > quote));
+    if (Number.isNaN(quote) || Number.isNaN(deposit)) { moneyStatus.textContent = 'Write whole dinars, without spaces or decimals.'; return; }
+    if (deposit !== undefined && quote !== undefined && deposit > quote) { moneyStatus.textContent = 'The deposit is more than the quote.'; return; }
+    const notes = notesInput.value.trim();
+    try {
+      store.update(id, { quote, depositReceived: deposit, ownerNotes: notes || undefined });
+      moneyStatus.textContent = `Saved for ${id}.`;
+    } catch (error) {
+      moneyStatus.textContent = 'Could not save in this browser. Please try again.';
+    }
+  }
+  moneyForm.addEventListener('input', explainDeposit);
+  moneyForm.addEventListener('change', saveMoney);
+  moneyForm.addEventListener('submit', event => { event.preventDefault(); saveMoney(); });
 
   // The sample requests in the HTML are added once, on the first visit, and never again after a delete
   function seedDemoRows() {
@@ -104,8 +168,9 @@
     const whatsapp = document.getElementById('look-whatsapp') as HTMLAnchorElement;
     const message = `Hello ${record.name || 'there'}, I’m contacting you from Sodam Pastry about your reservation ${record.id}.`;
     whatsapp.href = digits ? window.SodamWhatsApp.link(digits, message) : window.SodamWhatsApp.messageLink(message);
+    fillMoney(record);
   }
-  const matches = (record: Reservation) => !search || [record.id, record.name, record.phone, record.email, record.pastryName]
+  const matches = (record: Reservation) => !search || [record.id, record.name, record.phone, record.email, record.pastryName, record.ownerNotes]
     .some(value => (value || '').toLowerCase().includes(search));
   function render() {
     const records = store.all().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
@@ -140,7 +205,13 @@
       const pastryInfo = document.createElement('div');
       const pastryName = document.createElement('p'); pastryName.className = 'reservation-card__title'; pastryName.textContent = record.pastryName || 'Pastry';
       const size = document.createElement('p'); size.className = 'reservation-card__size'; size.textContent = record.size || '';
-      pastryInfo.append(pastryName, size); pastry.append(img, pastryInfo);
+      pastryInfo.append(pastryName, size);
+      if (record.quote !== undefined) {
+        const price = document.createElement('p'); price.className = 'reservation-card__money';
+        price.textContent = `${money(record.quote)}${record.depositReceived ? ` · ${money(record.depositReceived)} received` : ''}`;
+        pastryInfo.append(price);
+      }
+      pastry.append(img, pastryInfo);
       const when = document.createElement('p'); when.className = 'reservation-card__date'; const timeNode = document.createElement('time'); timeNode.dateTime = record.date || ''; timeNode.textContent = showDate(record.date); when.append(timeNode);
       const time = document.createElement('p'); time.className = 'reservation-card__time'; time.textContent = (record.time || '').replace('-', '–');
       const foot = document.createElement('div'); foot.className = 'reservation-card__foot';
@@ -154,6 +225,10 @@
     const deleteCancelled = document.getElementById('delete-cancelled')!;
     deleteCancelled.hidden = filter !== 'cancelled' || counts.cancelled === 0;
     deleteCancelled.textContent = `Delete all cancelled · ${counts.cancelled}`;
+    shown = visible;
+    const exportButton = document.getElementById('export-csv')!;
+    exportButton.hidden = !visible.length;
+    exportButton.textContent = `Export to a spreadsheet · ${visible.length}`;
     const name = filter === 'all' ? 'All reservations' : filter === 'upcoming' ? 'Upcoming reservations' : `${labels[filter]} reservations`;
     document.getElementById('list-label')!.textContent = `${name}${day ? ` · ${showDate(day)}` : ''} · ${byDate ? 'Soonest first' : 'Newest first'}`;
     const dateFilter = document.getElementById('date-filter')!;
@@ -283,6 +358,59 @@
       actionStatus.textContent = 'Could not update this reservation in the browser. Please try again.';
     }
   });
+  // ---------- Export: a CSV file that Excel, Numbers and Google Sheets open ----------
+  const columns: [string, (record: Reservation) => string | number | undefined][] = [
+    ['Reference', record => record.id],
+    ['Status', record => labels[record.status]],
+    ['Requested on', record => record.createdAt?.slice(0, 10)],
+    ['Date', record => record.date],
+    ['Time', record => record.time?.replace('-', '–')],
+    ['Pastry', record => record.pastryName],
+    ['Size', record => record.size],
+    ['Servings', record => record.servings],
+    ['Quantity', record => record.quantity],
+    ['Delivery or pickup', record => (record.fulfilment === 'pickup' ? 'Pickup' : record.fulfilment === 'delivery' ? 'Delivery' : '')],
+    ['Name', record => record.name],
+    ['Phone', record => record.phone],
+    ['Email', record => record.email],
+    ['Street', record => record.street],
+    ['Area', record => record.area],
+    ['City', record => record.city],
+    ['Occasion', record => record.occasion],
+    ['Flavours', record => record.flavours],
+    ['Idea', record => record.idea],
+    ['Cake message', record => record.message],
+    ['Allergies and requests', record => record.allergies],
+    ['Inspiration photos', record => record.inspiration?.length || 0],
+    ['Quote (DA)', record => record.quote],
+    ['Deposit received (DA)', record => record.depositReceived],
+    ['Left to pay (DA)', record => (record.quote === undefined ? undefined : record.quote - (record.depositReceived || 0))],
+    ['Private notes', record => record.ownerNotes]
+  ];
+  function cell(value: string | number | undefined) {
+    if (value === undefined || value === null) return '';
+    let text = String(value);
+    // A spreadsheet runs a cell that starts with = + - @ as a formula: a quote keeps it plain text
+    if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  }
+  function toCsv(records: Reservation[]) {
+    const rows = [columns.map(([title]) => title), ...records.map(record => columns.map(([, value]) => value(record)))];
+    // The byte order mark tells Excel the file is UTF-8, so accents and Arabic names stay readable
+    return `\uFEFF${rows.map(row => row.map(cell).join(',')).join('\r\n')}\r\n`;
+  }
+  document.getElementById('export-csv')!.addEventListener('click', () => {
+    if (!shown.length) return;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([toCsv(shown)], { type: 'text/csv;charset=utf-8' }));
+    link.download = `sodam-reservations-${today}.csv`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    listStatus.textContent = `${shown.length} ${shown.length === 1 ? 'reservation' : 'reservations'} exported. Open the file with Excel, Numbers or Google Sheets.`;
+  });
+
   document.getElementById('view-all')?.addEventListener('click', () => {
     filter = 'all';
     const all = document.querySelector<HTMLElement>('[data-filter="all"]');
