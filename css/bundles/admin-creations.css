@@ -1,0 +1,3158 @@
+/* Made by npm run build from the files below, listed in admin/creations.html. Edit those, not this file. */
+
+/* ==== css/base/variables.css ==== */
+/* =========================================================
+   Sodam Pastry · design tokens (css/base/variables.css)
+   Source: "A quiet little design language" UI kit.
+   Mobile-first: the values below are the 390px design.
+   Tablet and desktop overrides go in css/responsive.css.
+   Breakpoints (reference only): 768px tablet, 1024px desktop.
+   ========================================================= */
+
+:root {
+
+  /* ---------- 1. COLOUR PALETTE (exact hex codes from the kit) ---------- */
+  --color-white:      #FFFFFF;
+  --color-canvas:     #F9F9F7;  /* page background */
+  --color-cream:      #F5EFE6;  /* alternate sections, notices, footer */
+  --color-linen:      #EADFCF;  /* primary button, active chip, borders */
+  --color-beige:      #D9C7AE;
+  --color-taupe:      #A89479;  /* labels, small details (decoration) */
+  --color-ink:        #2B2B2B;  /* headings and main text */
+  --color-gold:       #C9A96E;  /* fine rules and borders only */
+  --color-dusty-rose: #E0B4B4;  /* tiny details, hover touches */
+  --color-rosewood:   #9B5A63;  /* Korean text, handwriting, accents */
+
+  /* Derived from the palette (the kit has no mid-grey for paragraphs).
+     They pass WCAG AA contrast (4.5) on canvas, white, cream and blush. */
+  --color-text-soft:  #5E5A55;  /* paragraph text (soft ink) */
+  --color-taupe-text: #6F614B;  /* taupe made readable for small text */
+  --color-rosewood-text: color-mix(in srgb, var(--color-rosewood) 70%, var(--color-ink));  /* rosewood for small text on linen and blush */
+
+  /* ---------- 2. SEMANTIC COLOURS (use these in the components) ---------- */
+  --color-bg:             var(--color-canvas);
+  --color-surface:        var(--color-white);
+  --color-surface-soft:   var(--color-cream);
+  --color-surface-strong: var(--color-linen);
+
+  --color-text:           var(--color-ink);
+  --color-text-muted:     var(--color-text-soft);
+  --color-text-label:     var(--color-taupe-text);  /* eyebrows, captions */
+  --color-text-accent:    var(--color-rosewood);
+  --color-text-accent-strong: var(--color-rosewood-text);  /* selected chips, steps, days */
+
+  --color-border:         var(--color-linen);   /* cards, fields */
+  --color-border-strong:  var(--color-beige);
+  --color-line:           var(--color-gold);    /* dividers, button borders */
+
+  --color-focus:          var(--color-rosewood);
+  --color-error:          var(--color-rosewood);
+  --color-success:        var(--color-rosewood);
+
+  /* Gradients: only mixes of the colours above */
+  --color-blush:     color-mix(in srgb, var(--color-dusty-rose) 30%, var(--color-canvas));
+  --color-blush-strong: color-mix(in srgb, var(--color-dusty-rose) 55%, var(--color-linen));
+  --gradient-page:   radial-gradient(60rem 26rem at 85% 0, var(--color-blush), transparent 70%), radial-gradient(50rem 24rem at 5% 0, var(--color-cream), transparent 70%);
+  --gradient-soft:   linear-gradient(135deg, var(--color-cream), var(--color-blush));
+  --gradient-footer: linear-gradient(180deg, var(--color-canvas), var(--color-cream) 22%, var(--color-blush) 70%, var(--color-linen));
+
+  /* Gingham pattern from the photos (use with background-size: var(--gingham-size)) */
+  --gingham-size:   28px;
+  --pattern-gingham:
+    linear-gradient(rgba(217, 199, 174, .35) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(217, 199, 174, .35) 50%, transparent 50%);
+
+  /* ---------- 3. TYPOGRAPHY ---------- */
+  --font-serif:  "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;  /* headings */
+  --font-label:  "Montserrat", "Helvetica Neue", Arial, sans-serif;                    /* nav, buttons, labels */
+  --font-sans:   "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;    /* body, soft and rounded */
+  --font-korean: "Noto Serif KR", "Cormorant Garamond", serif;                          /* 소담 */
+  --font-hand:   "Gaegu", "Nanum Pen Script", "Comic Sans MS", cursive;                /* handwritten notes */
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+
+  /* Sizes. Kit: Cormorant 88 / 54 / 38 (desktop / tablet / mobile),
+     Montserrat 10 / 11, body 15 / 1.75 (Nunito looks smaller than the kit's Inter 14) */
+  --fs-display: 2.375rem;  /* 38px  h1                      (tablet 54, desktop 88) */
+  --fs-h2:      2rem;      /* 32px  section titles          (tablet 40, desktop 48) */
+  --fs-h3:      1.75rem;   /* 28px  card titles             (desktop 30) */
+  --fs-h4:      1.25rem;   /* 20px  small headings */
+  --fs-lead:    1rem;      /* 16px  intro paragraphs        (desktop 18) */
+  --fs-intro:   1.3125rem; /* 21px  serif line under a title (desktop 24) */
+  --fs-body:    0.9375rem; /* 15px  body text */
+  --fs-small:   0.8125rem; /* 13px  help text, dates */
+  --fs-label:   0.625rem;  /* 10px  uppercase labels, eyebrows */
+  --fs-button:  0.6875rem; /* 11px  buttons, chips, nav */
+  --fs-script:  1.25rem;   /* 20px  handwritten notes */
+
+  --lh-display: 1.1;
+  --lh-heading: 1.15;
+  --lh-body:    1.75;      /* from the kit */
+  --lh-label:   1.4;
+
+  --tracking-label: 0.15em;  /* kit: +1.5 at 10px */
+  --tracking-wide:  0.2em;   /* kit: +2 at 10px */
+
+  /* ---------- 4. SPACING (4px base) ---------- */
+  --space-1:  0.25rem;  /*   4px */
+  --space-2:  0.5rem;   /*   8px */
+  --space-3:  0.75rem;  /*  12px */
+  --space-4:  1rem;     /*  16px */
+  --space-5:  1.25rem;  /*  20px */
+  --space-6:  1.5rem;   /*  24px */
+  --space-8:  2rem;     /*  32px */
+  --space-10: 2.5rem;   /*  40px */
+  --space-12: 3rem;     /*  48px */
+  --space-16: 4rem;     /*  64px */
+  --space-20: 5rem;     /*  80px */
+  --space-30: 7.5rem;   /* 120px */
+
+  --section-space: var(--space-16);  /* vertical padding of a section (desktop 120) */
+
+  /* ---------- 5. LAYOUT ---------- */
+  --container-max: 75rem;     /* 1200px */
+  --container-pad: 1.25rem;   /* 20px on mobile (tablet 32) */
+  --header-height: 5.75rem;   /* 92px (desktop 108) */
+  --sticky-bar-height: 5rem;  /* 80px "Made just for you" bar */
+  --tap-target:   2.75rem;    /* 44px minimum, from the kit */
+  --button-height: 3rem;      /* 48px */
+  --field-height:  3.25rem;   /* 52px */
+
+  /* ---------- 6. RADII ---------- */
+  --radius-xs:   4px;      /* polaroid frame */
+  --radius-sm:   12px;
+  --radius-md:   16px;     /* photos */
+  --radius-lg:   24px;     /* cards */
+  --radius-field: 20px;    /* inputs */
+  --radius-pill: 999px;    /* buttons, chips */
+
+  /* ---------- 7. BORDERS & SHADOWS ---------- */
+  --border-width:  1px;
+  --border-card:   var(--border-width) solid var(--color-border);
+  --border-gold:   var(--border-width) solid var(--color-line);
+  --border-dashed: var(--border-width) dashed var(--color-line);   /* upload box */
+
+  --shadow-soft:     0 8px 24px rgba(43, 43, 43, .06);
+  --shadow-polaroid: 0 10px 28px rgba(43, 43, 43, .08);
+
+  /* ---------- 8. DETAILS ---------- */
+  --tilt-left:  -1.5deg;   /* polaroids, 1 to 2 degrees */
+  --tilt-right:  1.5deg;
+  --opacity-disabled: .5;  /* disabled buttons */
+
+  /* ---------- 9. MOTION ---------- */
+  --ease:          cubic-bezier(.2, .7, .2, 1);
+  --duration-fast: 150ms;  /* hover */
+  --duration-base: 250ms;
+  --duration-slow: 600ms;  /* fade-up on scroll */
+
+  /* ---------- 10. LAYERS ---------- */
+  --z-sticky: 40;
+  --z-header: 50;
+  --z-modal:  100;
+}
+
+/* Calmer motion for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* ==== css/base/reset.css ==== */
+/* =========================================================
+   Sodam Pastry · reset (css/base/reset.css)
+   Needs css/base/variables.css
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+main {
+  display: block;
+  flex: 1 0 auto;
+  overflow-wrap: anywhere; /* a very long word typed by a customer never widens the page */
+}
+
+/* ---------- Media ---------- */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  font-style: italic; /* alt text stays readable if an image fails */
+}
+
+/* ---------- Links, lists, tables ---------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+abbr[title] {
+  text-decoration: none;
+}
+
+hr {
+  height: 0;
+  border: 0;
+  border-top: var(--border-gold);
+}
+
+/* ---------- Forms ---------- */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+::placeholder {
+  color: var(--color-taupe);
+  opacity: 1;
+}
+
+/* ---------- Dialog (modal) ---------- */
+dialog {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* ---------- Hidden elements stay hidden ---------- */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Keyboard focus ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--container-pad));
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--cream {
+  background: var(--color-surface-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Message shown when JavaScript is turned off */
+.no-script {
+  padding: var(--space-4) var(--container-pad);
+  text-align: center;
+  background: var(--color-surface-soft);
+  border-bottom: var(--border-gold);
+}
+
+/* First stop of the keyboard: jumps over the menu */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-modal);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-gold);
+  border-radius: var(--radius-pill);
+}
+
+.skip-link:not(:focus) { opacity: 0; transform: translateY(-200%); pointer-events: none; }
+main:focus { outline: none; }
+
+/* A soft wash of colour at the top of every page */
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 30rem;
+  background: var(--gradient-page);
+  pointer-events: none;
+}
+
+/* ---------- "Pause animations" in the footer (html[data-motion="paused"]) ---------- */
+[data-motion="paused"] { scroll-behavior: auto; }
+
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Calmer motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==== css/base/typography.css ==== */
+/* =========================================================
+   Sodam Pastry · typography (css/base/typography.css)
+   Needs css/base/variables.css. Mobile-first: sizes come from
+   the variables, so tablet/desktop only change them in
+   css/responsive.css.
+   Element rules use :where() (zero specificity) so any
+   component class can override them without a fight.
+   ========================================================= */
+
+
+/* ---------- 1. BASE TEXT ---------- */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-linen);
+  color: var(--color-ink);
+}
+
+:where(p) {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+:where(strong, b) { font-weight: var(--fw-medium); }
+:where(em, i)     { font-style: italic; }
+:where(small)     { font-size: var(--fs-small); }
+
+/* Korean text (소담) */
+:lang(ko) { font-family: var(--font-korean); }
+
+
+/* ---------- 2. HEADINGS (Cormorant Garamond) ---------- */
+:where(h1, h2, h3, h4) {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: var(--fw-regular);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+:where(h1) { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
+:where(h2) { font-size: var(--fs-h2);      line-height: var(--lh-heading); }
+:where(h3) { font-size: var(--fs-h3);      line-height: 1.2; }
+:where(h4) { font-size: var(--fs-h4);      line-height: 1.25; }
+
+/* Section titles: h1 on a page intro, h2 inside a page */
+h1.section-heading__title { font-size: var(--fs-display); line-height: var(--lh-display); }
+h2.section-heading__title { font-size: var(--fs-h2);      line-height: var(--lh-heading); }
+
+/* Titles of cards, tickets, rows and boxes (card size) */
+.pastry-card__title,
+.pastry-option__title,
+.gallery-card__title,
+.creation-row__title,
+.reservation-card__name,
+.info-card__title,
+.receipt__title,
+.modal__title,
+.empty-state__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+/* Titles of form cards and panels (section size) */
+.form-card__title,
+.collection__title,
+.closer-look__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+}
+
+/* Name of the selected creation on the reservation page */
+.selection__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  color: var(--color-text-accent);
+}
+
+
+/* ---------- 3. LEAD PARAGRAPHS (intro text under a title) ---------- */
+.section-heading__intro,
+.hero__lead,
+.login__lead,
+.thanks__lead,
+.next-steps__text,
+.making__caption p {
+  font-family: var(--font-serif);
+  font-size: var(--fs-intro);
+  font-weight: var(--fw-medium);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* Paragraphs that follow each other inside a text block */
+.about__text p + p {
+  margin-top: var(--space-5);
+}
+
+
+/* ---------- 4. LABELS (Montserrat, uppercase, wide tracking) ---------- */
+.eyebrow,
+.gallery-card__category,
+.contact-card__label,
+.receipt__label,
+.receipt__eyebrow,
+.closer-look__label,
+.reservation-card__ref,
+.reservation-card__time,
+.quantity__label,
+.list-label,
+.dropzone__hint,
+.carousel__hint,
+.results-count,
+.stepper__label,
+.photo-preview__label,
+.hero__note,
+.soft-map__caption,
+.site-footer__sub,
+.sticky-reserve__sub,
+.detail__meta dt {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+/* A label used as a heading (legend, h2, h3) should not add its own margin */
+legend.eyebrow,
+h2.eyebrow,
+h3.closer-look__label,
+h2.contact-card__label,
+h3.receipt__label {
+  margin: 0;
+  padding: 0;
+}
+
+/* Header and footer brand text: a little larger, wider */
+.brand__tagline,
+.brand__name {
+  font-family: var(--font-label);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+
+/* ---------- 5. HANDWRITTEN NOTES (Gaegu, rosewood) ---------- */
+.script-note,
+.polaroid__caption,
+.receipt__script,
+.thanks__script,
+.site-footer__script {
+  font-family: var(--font-hand);
+  font-size: var(--fs-script);
+  font-weight: var(--fw-regular);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-text-accent);
+}
+
+.site-footer__script { font-size: 1.125rem; color: var(--color-text-accent-strong); }  /* 18px */
+
+
+/* ---------- 6. LINKS WITH A TEXT STYLE ---------- */
+
+/* "← Back", "← All creations" */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-family: var(--font-label);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* "More little joys · @sodam_pastry ↗" */
+.text-link {
+  font-size: var(--fs-body);
+  color: var(--color-text-accent);
+  text-decoration: none;
+}
+
+.back-link:hover,
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.back-link:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+
+/* ---------- 7. PLACEHOLDER MARKER ---------- */
+/* "Placeholder — replace." in the contact details.
+   Delete each <span class="placeholder-note"> when the real details are in. */
+.placeholder-note {
+  color: var(--color-text-accent);
+}
+
+/* ==== css/components/buttons.css ==== */
+/* =========================================================
+   Sodam Pastry · buttons (css/components/buttons.css)
+   Needs css/base/variables.css
+   Variants: .btn--primary, .btn--secondary, .btn--ghost, .btn--block
+   Also: .link-button (Edit / Delete / Remove) and the small text
+   links of the cards ("Reserve this")
+   ========================================================= */
+
+/* ---------- Base button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: var(--button-height);
+  padding: 0 var(--space-6);
+  font-family: var(--font-label);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-gold);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease),
+    opacity var(--duration-fast) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Arrow (↗) */
+.btn__arrow {
+  display: inline-block;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  color: var(--color-text-accent);
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.btn:hover .btn__arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Primary: linen fill, gold line ---------- */
+.btn--primary {
+  background: var(--color-surface-strong);
+  border-color: var(--color-line);
+}
+
+.btn--primary:hover {
+  background: var(--color-surface);
+}
+
+/* ---------- Secondary: white fill, gold line ---------- */
+.btn--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+.btn--secondary:hover {
+  background: var(--color-surface-soft);
+}
+
+/* ---------- Ghost: no line, white pill on hover ---------- */
+.btn--ghost {
+  padding-inline: var(--space-4);
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn--ghost:hover {
+  background: var(--color-surface);
+}
+
+/* ---------- Full width ---------- */
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* ---------- Disabled ---------- */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  background: inherit;
+}
+
+.btn--primary:disabled:hover,
+.btn--primary[aria-disabled="true"]:hover {
+  background: var(--color-surface-strong);
+}
+
+.btn--secondary:disabled:hover,
+.btn--secondary[aria-disabled="true"]:hover {
+  background: var(--color-surface);
+}
+
+.btn--ghost:disabled:hover,
+.btn--ghost[aria-disabled="true"]:hover {
+  background: transparent;
+}
+
+.btn:disabled .btn__arrow,
+.btn[aria-disabled="true"] .btn__arrow {
+  transform: none;
+}
+
+/* ---------- Text buttons: Edit / Delete / Remove ---------- */
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: 1;
+  color: var(--color-text-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.link-button:hover {
+  color: var(--color-text);
+}
+
+.link-button[data-action="delete"] {
+  color: var(--color-text-muted);
+}
+
+.link-button[data-action="delete"]:hover {
+  color: var(--color-text-accent);
+}
+
+/* ---------- Small text links inside cards ("Reserve this") ---------- */
+.pastry-card__link,
+.gallery-card__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  font-family: var(--font-label);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.pastry-card__link:hover,
+.gallery-card__link:hover {
+  background: var(--color-surface-soft);
+}
+
+/* ==== css/components/chips.css ==== */
+/* =========================================================
+   Sodam Pastry · chips (css/components/chips.css)
+   Needs css/base/variables.css
+   Contains: .chips, .chip, .chip-radio, .chip--status
+   (new / confirmed / completed / cancelled / published / draft)
+   ========================================================= */
+
+/* ---------- Row of chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+}
+
+/* ---------- Chip (filter, size, time, quick pick) ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-5);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--color-line);
+  color: var(--color-text);
+}
+
+/* Selected */
+.chip.is-active,
+.chip[aria-pressed="true"],
+.chip[aria-current="page"] {
+  color: var(--color-text-accent-strong);
+  background: var(--color-surface-strong);
+  border-color: var(--color-line);
+}
+
+.chip:disabled,
+.chip[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.chip:disabled:hover {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Chip as a radio button ---------- */
+/* <label class="chip-radio"><input type="radio"><span class="chip">…</span></label> */
+.chip-radio {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.chip-radio input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip-radio input:checked + .chip {
+  color: var(--color-text-accent-strong);
+  background: var(--color-surface-strong);
+  border-color: var(--color-line);
+}
+
+.chip-radio input:hover + .chip {
+  border-color: var(--color-line);
+}
+
+.chip-radio input:focus-visible + .chip {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.chip-radio input:disabled + .chip {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* Rows of radio chips inside forms */
+.field--chips,
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.field--chips > legend {
+  width: 100%;
+  margin-bottom: var(--space-1);
+}
+
+/* ---------- Status chips (small tags) ---------- */
+.chip--status {
+  min-height: 0;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  cursor: default;
+  color: var(--color-text-label);
+  background: var(--color-surface-soft);
+  border-color: var(--color-border);
+}
+
+.chip--status:hover {
+  color: var(--color-text-label);
+  border-color: var(--color-border);
+}
+
+/* New request / Published: soft cream with rosewood text */
+.chip--new,
+.chip--published {
+  color: var(--color-text-accent-strong);
+  background: var(--color-surface-soft);
+  border-color: var(--color-border);
+}
+
+.chip--new:hover,
+.chip--published:hover {
+  color: var(--color-text-accent-strong);
+}
+
+/* Confirmed: cream with taupe text */
+.chip--confirmed,
+.chip--deposit-paid {
+  color: var(--color-text-label);
+  background: var(--color-surface-soft);
+  border-color: var(--color-border-strong);
+}
+
+/* Ready: linen, the one to act on */
+.chip--ready {
+  color: var(--color-text-accent-strong);
+  background: var(--color-surface-strong);
+  border-color: var(--color-line);
+}
+
+/* Completed: white with soft text */
+.chip--completed {
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+}
+
+/* Cancelled / Draft: quiet, outlined */
+.chip--cancelled,
+.chip--draft {
+  color: var(--color-text-label);
+  background: transparent;
+  border-color: var(--color-border-strong);
+}
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 768px) {
+  .chip {
+    font-size: 0.8125rem;
+  }
+
+  .chip--status {
+    font-size: 0.75rem;
+  }
+}
+
+/* ==== css/components/forms.css ==== */
+/* =========================================================
+   Sodam Pastry · forms (css/components/forms.css)
+   Needs css/base/variables.css
+   Contains: .form-card, .field (+ states), .dropzone, .calendar,
+   .quantity, .switch, .form-error, .form-success
+   States are set by the JS on the .field wrapper:
+   .is-valid and .is-invalid (messages and icons use [hidden]).
+   ========================================================= */
+
+
+/* ---------- Form card ---------- */
+.form-card {
+  margin-block: var(--space-6);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.form-card__title {
+  margin-bottom: var(--space-6);
+}
+
+.form-card__divider {
+  margin: var(--space-6) 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+
+/* ---------- Field ---------- */
+.field {
+  margin-bottom: var(--space-5);
+  min-width: 0;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  min-height: var(--field-height);
+  padding: 0 var(--space-5);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-field);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
+}
+
+.field__input:hover {
+  border-color: var(--color-line);
+}
+
+.field__input:focus,
+.field__input:focus-visible {
+  outline: none;
+  border-color: var(--color-line);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, .28);
+}
+
+.field__input[readonly] {
+  cursor: default;
+}
+
+.field__input:disabled {
+  opacity: var(--opacity-disabled);
+}
+
+.field__textarea {
+  min-height: 7rem;
+  padding: var(--space-4) var(--space-5);
+  line-height: 1.6;
+}
+
+/* Select with a custom arrow */
+.field__select {
+  padding-inline-end: 3rem;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23A89479' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-5) center;
+  background-size: 12px 8px;
+}
+
+/* Date input */
+.field__input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: .6;
+  cursor: pointer;
+}
+
+/* Help text and messages */
+.field__help {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.field__message {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--color-text-accent);
+}
+
+/* Check / alert icon inside the field */
+.field__status {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--space-4);
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ---------- Field states ---------- */
+.field.is-valid .field__input,
+.field.is-invalid .field__input {
+  padding-inline-end: 3rem;
+  border-color: var(--color-rosewood);
+}
+
+.field.is-valid .field__input:focus,
+.field.is-invalid .field__input:focus {
+  box-shadow: 0 0 0 3px rgba(155, 90, 99, .2);
+}
+
+/* Fieldset used as a field (radio chips, address block) */
+fieldset.field {
+  margin-inline: 0;
+}
+
+.address {
+  display: block;
+  margin: 0 0 var(--space-5);
+}
+
+.address > legend {
+  margin-bottom: var(--space-4);
+}
+
+
+/* ---------- Form messages ---------- */
+.form-error {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text-accent);
+}
+
+.form-success {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text-accent);
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-lg);
+}
+
+
+/* ---------- Upload box (dropzone) ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 10rem;
+  margin-top: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: rgba(245, 239, 230, .55);
+  border: var(--border-dashed);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  background: var(--color-surface-soft);
+  border-color: var(--color-rosewood);
+}
+
+.dropzone__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: var(--space-1);
+}
+
+.dropzone__text {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Keyboard focus lands on the hidden file input, so show it on the box */
+.dropzone:has(+ input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.dropzone__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.dropzone__list li {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.dropzone__list img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.dropzone__list button {
+  min-height: var(--tap-target);
+  justify-self: start;
+  color: var(--color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.dropzone__list:empty {
+  display: none;
+}
+
+
+/* ---------- Calendar ---------- */
+.calendar {
+  margin-block: var(--space-3) var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.calendar__month {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.calendar__nav {
+  display: grid;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-taupe-text);
+  border-radius: 50%;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.calendar__nav:hover:not(:disabled) {
+  background: var(--color-surface-soft);
+}
+
+.calendar__nav:disabled {
+  opacity: .35;
+}
+
+.calendar__table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.calendar__table th {
+  padding: var(--space-2) 0 var(--space-3);
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-label);
+  text-align: center;
+  color: var(--color-text-label);
+}
+
+.calendar__table td {
+  padding: 2px 0;
+  text-align: center;
+}
+
+.calendar__day {
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  max-width: var(--tap-target);
+  height: var(--tap-target);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1;
+  color: var(--color-text);
+  border: var(--border-width) solid transparent;
+  border-radius: 50%;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.calendar__day:hover:not(:disabled) {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border-strong);
+}
+
+.calendar__day.is-today {
+  border-color: var(--color-line);
+}
+
+.calendar__day.is-selected,
+.calendar__day[aria-pressed="true"] {
+  color: var(--color-text-accent-strong);
+  background: var(--color-surface-strong);
+  border-color: var(--color-surface-strong);
+}
+
+.calendar__day:disabled {
+  color: var(--color-taupe);
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.calendar__day.is-full {
+  position: relative;
+  text-decoration: line-through;
+}
+
+/* The kitchen is closed: a day off or a holiday */
+.calendar__day.is-closed {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-taupe);
+}
+
+.calendar__day.is-full::after,
+.calendar__legend-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--color-rosewood);
+  border-radius: 50%;
+}
+
+.calendar__day.is-full::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+}
+
+.calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+}
+
+.calendar__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A small crossed-out day, drawn like the closed days in the calendar */
+.calendar__legend-closed {
+  color: var(--color-taupe);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-taupe);
+}
+
+.calendar__legend + .calendar__note {
+  margin-top: var(--space-1);
+}
+
+.calendar__note {
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+
+/* ---------- Quantity (− 1 cake +) ---------- */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.quantity__label {
+  margin-inline-end: var(--space-1);
+}
+
+.quantity__btn {
+  display: grid;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 50%;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.quantity__btn:hover:not(:disabled) {
+  background: var(--color-surface-soft);
+  border-color: var(--color-line);
+}
+
+.quantity__btn:disabled {
+  opacity: var(--opacity-disabled);
+}
+
+.quantity__value {
+  min-width: 4.5rem;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--color-text);
+}
+
+
+/* ---------- Switch (publish to gallery) ---------- */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.switch-row__text {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 3.25rem;
+  height: 1.875rem;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch__track {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface-strong);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--duration-base) var(--ease),
+    border-color var(--duration-base) var(--ease);
+}
+
+.switch__track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(43, 43, 43, .18);
+  transform: translateY(-50%);
+  transition: transform var(--duration-base) var(--ease);
+}
+
+.switch input:checked + .switch__track {
+  background: var(--color-beige);
+  border-color: var(--color-beige);
+}
+
+.switch input:checked + .switch__track::after {
+  transform: translate(1.375rem, -50%);
+}
+
+.switch input:focus-visible + .switch__track {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.switch input:disabled + .switch__track {
+  opacity: var(--opacity-disabled);
+}
+
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 768px) {
+  .form-card {
+    padding: var(--space-8);
+  }
+
+  .calendar {
+    padding: var(--space-6);
+  }
+
+  .calendar__day {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .dropzone {
+    min-height: 11rem;
+  }
+}
+
+/* Links inside the help texts */
+.field__help a {
+  color: var(--color-text-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.field__help a:hover {
+  color: var(--color-text);
+}
+
+/* ==== css/components/cards.css ==== */
+/* =========================================================
+   Sodam Pastry · cards (css/components/cards.css)
+   Needs css/base/variables.css
+   Contains: .card-grid, .pastry-card, .gallery-card, .polaroid,
+   .notice, .empty-state
+   Mobile-first: 1 column by default, more columns from 768px / 1024px.
+   ========================================================= */
+
+
+/* ---------- Grid ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Polaroid list ("Latest creations"): 2 columns even on mobile */
+.card-grid--4 {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.gallery__item {
+  display: flex;
+}
+
+
+/* ---------- Pastry card (home: "Our signatures") ---------- */
+.pastry-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  transition:
+    box-shadow var(--duration-base) var(--ease),
+    transform var(--duration-base) var(--ease);
+}
+
+.pastry-card:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.pastry-card__img {
+  width: 100%;
+  aspect-ratio: 7 / 6;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.pastry-card__title {
+  margin: var(--space-4) var(--space-2) 0;
+}
+
+.pastry-card__text {
+  margin: var(--space-2) var(--space-2) 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.pastry-card__link {
+  margin-top: auto;
+}
+
+.pastry-card__text + .pastry-card__link {
+  margin-top: var(--space-4);
+}
+
+
+/* ---------- Gallery card (creations page) ---------- */
+.gallery-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  transition:
+    box-shadow var(--duration-base) var(--ease),
+    transform var(--duration-base) var(--ease);
+}
+
+.gallery-card:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-card__media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.gallery-card__media img {
+  width: 100%;
+  aspect-ratio: 19 / 20;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+.gallery-card:hover .gallery-card__media img {
+  transform: scale(1.03);
+}
+
+.gallery-card__category {
+  margin: var(--space-5) var(--space-2) 0;
+}
+
+.gallery-card__title {
+  margin: var(--space-2) var(--space-2) 0;
+}
+
+.gallery-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gallery-card__title a:hover {
+  color: var(--color-text-accent);
+}
+
+.gallery-card__text {
+  margin: var(--space-3) var(--space-2) 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.gallery-card__date {
+  display: block;
+  margin: var(--space-3) var(--space-2) 0;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  line-height: var(--lh-label);
+  color: var(--color-text-label);
+}
+
+.gallery-card__link {
+  margin-top: auto;
+}
+
+.gallery-card__date + .gallery-card__link {
+  margin-top: var(--space-4);
+}
+
+
+/* ---------- Polaroid ---------- */
+.polaroid {
+  --polaroid-tilt: var(--tilt-left);
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(var(--polaroid-tilt));
+  transition:
+    transform var(--duration-base) var(--ease),
+    translate var(--duration-base) var(--ease);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-md);
+}
+
+.polaroid__caption {
+  display: block;
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  text-align: center;
+}
+
+/* About photo */
+.polaroid--about {
+  --polaroid-tilt: -1deg;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+}
+
+/* Latest creations: small linked polaroids, tilted left then right */
+.polaroid--small {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+}
+
+.polaroid--small img {
+  aspect-ratio: 1 / 1;
+}
+
+.polaroid--small .polaroid__caption {
+  padding: var(--space-3) var(--space-1) var(--space-2);
+  font-size: 1.0625rem;
+}
+
+/* Straightens up and lifts a little */
+.polaroid-list > li.polaroid:is(:hover, :focus-within) {
+  --polaroid-tilt: 0deg;
+  translate: 0 -3px;
+  transition-delay: 0s;
+}
+
+
+/* ---------- Notice (gentle information box) ---------- */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-lg);
+}
+
+.notice__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 2px;
+}
+
+.notice__title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  color: var(--color-text-accent);
+}
+
+.notice p:not(.notice__title) {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+}
+
+
+.notice .btn {
+  margin-top: var(--space-4);
+}
+
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.empty-state .btn {
+  margin-top: var(--space-2);
+}
+
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  .card-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .card-grid,
+  .card-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .card-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pastry-card,
+  .gallery-card {
+    padding: var(--space-4);
+  }
+
+  .pastry-card__title,
+  .gallery-card__title {
+    margin-inline: var(--space-3);
+  }
+
+  .pastry-card__text,
+  .gallery-card__text,
+  .gallery-card__category,
+  .gallery-card__date {
+    margin-inline: var(--space-3);
+  }
+
+  .notice {
+    padding: var(--space-6);
+  }
+}
+
+/* ==== css/components/admin-shell.css ==== */
+/* =========================================================
+   Sodam Pastry · owner studio frame (css/components/admin-shell.css)
+   Needs css/base/variables.css.
+   The side menu, the page heading, and the dashboard pieces
+   shared by the studio pages: panels, number cards, small lists.
+   Mobile-first: a top bar with a menu button, then a fixed
+   side menu from 1024px.
+   ========================================================= */
+
+.page-admin {
+  background: var(--color-bg);
+}
+
+/* ---------- Frame ---------- */
+.studio {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- Side menu (top bar on mobile) ---------- */
+.studio-side {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-surface-soft);
+  border-bottom: var(--border-card);
+}
+
+.studio-side__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.25rem;
+  padding-inline: var(--container-pad);
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.studio-brand__logo {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  background: var(--color-bg);
+  border-radius: 50%;
+}
+
+.studio-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.studio-brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.1;
+}
+
+.studio-brand__sub {
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+/* Menu button: the bars come from admin-navbar.css on the login page, so they are drawn here too */
+.studio-side .nav-toggle {
+  position: relative;
+  flex: none;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.studio-side .nav-toggle:hover {
+  background: var(--color-surface-strong);
+}
+
+.studio-side .nav-toggle__bars {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 0;
+  transform: translate(-50%, 0);
+}
+
+.studio-side .nav-toggle__bars::before,
+.studio-side .nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: top var(--duration-base) var(--ease), transform var(--duration-base) var(--ease);
+}
+
+.studio-side .nav-toggle__bars::before { top: -4px; }
+.studio-side .nav-toggle__bars::after  { top: 2.5px; }
+
+.studio-side .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { top: -0.75px; transform: rotate(45deg); }
+.studio-side .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after  { top: -0.75px; transform: rotate(-45deg); }
+
+/* The menu itself: a drop-down on mobile */
+.studio-nav {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-height: calc(100dvh - 4.25rem);
+  overflow-y: auto;
+  padding: var(--space-4) var(--container-pad) var(--space-6);
+  background: var(--color-surface-soft);
+  border-bottom: var(--border-gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.studio-nav.is-open {
+  display: flex;
+}
+
+.studio-nav__group {
+  margin: 0 0 var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.studio-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.studio-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+
+.studio-nav__link:hover {
+  background: var(--color-blush);
+}
+
+.studio-nav__link[aria-current="page"] {
+  color: var(--color-text-accent-strong);
+  font-weight: var(--fw-semibold);
+  background: var(--color-surface-strong);
+  box-shadow: inset 3px 0 0 var(--color-rosewood);
+}
+
+[dir="rtl"] .studio-nav__link[aria-current="page"] {
+  box-shadow: inset -3px 0 0 var(--color-rosewood);
+}
+
+/* Icons: the SVG files are used as masks so they take the text colour */
+.studio-icon {
+  flex: none;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.studio-icon--overview     { --icon: url("../../assets/icons/flower-round.svg"); }
+.studio-icon--reservations { --icon: url("../../assets/icons/calendar-heart.svg"); }
+.studio-icon--creations    { --icon: url("../../assets/icons/cake.svg"); }
+.studio-icon--messages     { --icon: url("../../assets/icons/mail.svg"); }
+.studio-icon--rules        { --icon: url("../../assets/icons/sliders.svg"); }
+.studio-icon--website      { --icon: url("../../assets/icons/sparkle.svg"); }
+.studio-icon--inbox        { --icon: url("../../assets/icons/inbox.svg"); }
+.studio-icon--calendar     { --icon: url("../../assets/icons/calendar.svg"); }
+.studio-icon--day          { --icon: url("../../assets/icons/clipboard.svg"); }
+
+/* Counter next to a menu item */
+.studio-nav__badge {
+  margin-inline-start: auto;
+  min-width: 1.5rem;
+  padding: 0.125rem var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-white);
+  background: var(--color-rosewood);
+  border-radius: var(--radius-pill);
+}
+
+.studio-nav__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--border-card);
+}
+
+.studio-nav__foot .btn {
+  width: 100%;
+}
+
+
+/* ---------- Main area ---------- */
+.studio-main {
+  min-width: 0;
+  padding: var(--space-8) var(--container-pad) var(--space-16);
+}
+
+.studio-main:focus {
+  outline: none;
+}
+
+.studio-main > .notice {
+  margin-bottom: var(--space-6);
+}
+
+/* Page heading: title on the left, actions on the right */
+.studio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.studio-head__text {
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.studio-head .studio-head__title {
+  margin: var(--space-2) 0 0;
+  font-size: 2.25rem;
+  line-height: var(--lh-heading);
+}
+
+.studio-head__intro {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+}
+
+.studio-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+
+/* ---------- Panels ---------- */
+.panel {
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.panel__title,
+.studio-main .form-card__title,
+.studio-main .collection__title,
+.studio-main .closer-look__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.panel__head > :first-child {
+  min-width: 0;
+}
+
+/* "Time for a new copy" (reservations page) */
+.backup-nudge {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-small);
+  background: var(--color-blush);
+  border-radius: var(--radius-sm);
+}
+
+.backup-nudge a {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-accent-strong);
+}
+
+/* Two links in one panel head */
+.panel__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-4);
+}
+
+.panel__head .panel__link {
+  flex: none;
+}
+
+.panel__sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+/* "See all ↗": a small label link */
+.panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-family: var(--font-label);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-accent-strong);
+}
+
+.panel__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.panel__empty {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--fs-body);
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+
+/* ---------- Number cards ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+
+.kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  transition: box-shadow var(--duration-base) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+
+a.kpi:hover {
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.kpi__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+.kpi__label .studio-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-rosewood);
+}
+
+.kpi__number {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  color: var(--color-text-accent);
+}
+
+.kpi__note {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* A number that needs the owner: a soft blush card */
+.kpi.is-attention {
+  background: var(--color-blush);
+  border-color: var(--color-dusty-rose);
+}
+
+
+/* ---------- Small lists inside panels ---------- */
+.mini-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-list > li + li {
+  border-top: var(--border-card);
+}
+
+.mini-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-2);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+}
+
+a.mini-list__item:hover {
+  background: var(--color-bg);
+}
+
+.mini-list__thumb {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: cover;
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-sm);
+}
+
+.mini-list__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mini-list__title {
+  overflow: hidden;
+  font-weight: var(--fw-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-list__sub {
+  overflow: hidden;
+  font-size: var(--fs-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.mini-list__meta {
+  flex: none;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  text-align: end;
+  white-space: pre-line;
+  color: var(--color-text-muted);
+}
+
+/* Unread or new: a small rosewood dot before the title */
+.dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-rosewood);
+  border-radius: 50%;
+}
+
+
+/* ---------- Toolbar: search and filters above a list ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+.search .field__input {
+  min-height: var(--tap-target);
+  padding-inline-start: var(--space-5);
+  border-radius: var(--radius-pill);
+}
+
+/* A filter that came from a link (a day, for example), with a way out */
+.active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding-inline: var(--space-4) var(--space-2);
+  font-size: var(--fs-small);
+  background: var(--color-surface-strong);
+  border-radius: var(--radius-pill);
+}
+
+.active-filter button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.125rem;
+  border-radius: 50%;
+}
+
+.active-filter button:hover {
+  background: var(--color-surface);
+}
+
+
+/* ---------- List and details side by side (reservations, messages) ---------- */
+.desk {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.desk__list {
+  min-width: 0;
+}
+
+
+/* ---------- Facts: a term and its value, in rows ---------- */
+.facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.facts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.facts__item + .facts__item {
+  border-top: var(--border-card);
+}
+
+.facts dt {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  text-align: end;
+  color: var(--color-text);
+}
+
+
+/* ---------- Legend for the day charts ---------- */
+.capacity-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.capacity-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.capacity-legend__swatch {
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--color-blush-strong);
+  border-radius: 4px;
+}
+
+.capacity-legend__swatch.is-open {
+  background: var(--color-surface);
+  border: var(--border-card);
+}
+
+.capacity-legend__swatch.is-full {
+  background: var(--color-rosewood);
+}
+
+.capacity-legend__swatch.is-closed {
+  background: repeating-linear-gradient(135deg, var(--color-beige) 0 2px, var(--color-surface-soft) 2px 5px);
+}
+
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .studio-head .studio-head__title {
+    font-size: 2.75rem;
+  }
+}
+
+
+/* ---------- Desktop: fixed side menu ---------- */
+@media (min-width: 1024px) {
+  /* The side menu's colour runs down the whole page, also below the sticky menu */
+  .studio {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    background: linear-gradient(to right, var(--color-surface-soft) 16rem, transparent 16rem);
+  }
+
+  [dir="rtl"] .studio {
+    background: linear-gradient(to left, var(--color-surface-soft) 16rem, transparent 16rem);
+  }
+
+  .studio-side {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    padding: var(--space-6) var(--space-4);
+    border-bottom: 0;
+    border-inline-end: var(--border-card);
+  }
+
+  .studio-side__bar {
+    min-height: 0;
+    padding: 0 var(--space-2) var(--space-8);
+  }
+
+  .studio-side .nav-toggle {
+    display: none;
+  }
+
+  .studio-nav,
+  .studio-nav.is-open {
+    position: static;
+    display: flex;
+    flex: 1 1 auto;
+    max-height: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .studio-nav__foot {
+    margin-top: auto;
+  }
+
+  .studio-main {
+    padding: var(--space-10) var(--space-10) var(--space-16);
+  }
+}
+
+/* List on the left, details on the right, once there is room for both */
+@media (min-width: 1200px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem);
+  }
+
+  .desk > .panel {
+    position: sticky;
+    top: var(--space-6);
+    max-height: calc(100vh - var(--space-12));
+    max-height: calc(100dvh - var(--space-12));
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .studio-main {
+    padding-inline: var(--space-16);
+  }
+}
+
+/* Without JavaScript the menu stays open */
+@media (scripting: none) {
+  .studio-nav {
+    position: static;
+    display: flex;
+  }
+
+  .studio-side .nav-toggle {
+    display: none;
+  }
+}
+
+/* ==== css/components/modal.css ==== */
+/* =========================================================
+   Sodam Pastry · modal (css/components/modal.css)
+   Needs css/base/variables.css
+   Markup: <dialog class="modal"><form method="dialog" class="modal__box">…
+   Open with dialog.showModal(), close with dialog.close().
+   ========================================================= */
+
+/* ---------- Dialog ---------- */
+.modal {
+  width: min(32rem, calc(100% - 2 * var(--container-pad)));
+  max-height: calc(100dvh - 2 * var(--container-pad));
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+}
+
+/* Backdrop: soft linen, like the UI kit */
+.modal::backdrop {
+  background: rgba(234, 223, 207, .82);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.modal[open] {
+  animation: modal-in var(--duration-base) var(--ease);
+}
+
+.modal[open]::backdrop {
+  animation: modal-fade var(--duration-base) var(--ease);
+}
+
+/* Page behind the modal does not scroll */
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Box ---------- */
+.modal__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: inherit;
+  margin: 0;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.modal__box > .eyebrow {
+  margin-right: var(--space-10);
+}
+
+.modal__title {
+  margin-right: var(--space-6);
+}
+
+/* ---------- Close button (×) ---------- */
+.modal__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  border-radius: 50%;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.modal__close:hover {
+  color: var(--color-text);
+  background: var(--color-surface-soft);
+}
+
+/* ---------- Buttons ---------- */
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* ---------- Animation ---------- */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 768px) {
+  .modal__box {
+    padding: var(--space-10) var(--space-8) var(--space-8);
+  }
+}
+
+/* ==== css/pages/admin-creations.css ==== */
+/* =========================================================
+   Sodam Pastry · owner "Manage creations" page
+   (css/pages/admin-creations.css)
+   Needs css/components/admin-shell.css and the components:
+   forms, chips, modal, buttons.
+   Mobile-first: the form, then the collection. The list becomes
+   2 columns on tablet, then wide one-line rows; from 1440px the
+   form and the collection sit side by side.
+   ========================================================= */
+
+/* ---------- Page: form and collection ---------- */
+.creations-layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.creations-layout > .form-card,
+.creations-layout > .collection {
+  margin: 0;
+}
+
+.studio-main .form-card__title {
+  margin-bottom: var(--space-6);
+}
+
+.creation-row__title {
+  font-size: 1.375rem;
+}
+
+/* Rows sit inside a white panel: a soft background instead of a second border */
+.collection.panel .creation-row {
+  background: var(--color-bg);
+  border-color: transparent;
+}
+
+.collection.panel .creation-row.is-editing {
+  border-color: var(--color-line);
+}
+
+/* Form card while a creation is being edited */
+.page-admin-creations .form-card.is-editing {
+  border-color: var(--color-line);
+}
+
+
+/* ---------- Photo previews (inside the upload field) ---------- */
+.photo-previews {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-previews:empty {
+  display: none;
+}
+
+.photo-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.photo-preview__img {
+  width: 100%;
+  aspect-ratio: 9 / 8;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.photo-preview__label {
+  margin-top: var(--space-1);
+}
+
+.photo-preview .link-button {
+  min-height: var(--tap-target);
+  margin-top: calc(var(--space-2) * -1);
+  padding-left: 0;
+  font-size: var(--fs-small);
+}
+
+
+/* ---------- Publish switch ---------- */
+.switch-field {
+  margin-top: var(--space-6);
+}
+
+
+/* ---------- Collection ---------- */
+.collection {
+  margin-top: var(--space-12);
+}
+
+.collection__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.collection__count {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-label);
+}
+
+.collection__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- One creation row (a card on mobile) ---------- */
+.creation-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  grid-template-areas:
+    "img     info"
+    "date    date"
+    "actions actions";
+  column-gap: var(--space-4);
+  row-gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-base) var(--ease),
+    opacity var(--duration-base) var(--ease),
+    transform var(--duration-base) var(--ease);
+}
+
+.creation-row:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.creation-row.is-editing {
+  border-color: var(--color-line);
+}
+
+#signature-status { margin-bottom: var(--space-4); }
+
+.creation-row__img {
+  grid-area: img;
+  width: 4.5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.creation-row__info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.creation-row__category {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+.creation-row__date {
+  grid-area: date;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.creation-row__actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-3);
+  padding-top: var(--space-2);
+}
+
+/* Status chip on the left, Edit / Delete after it */
+.creation-row__actions .chip--status {
+  margin-right: auto;
+}
+
+/* Drafts look a little quieter */
+.creation-row.is-draft .creation-row__img {
+  opacity: .75;
+}
+
+
+/* ---------- Tablet: two columns ---------- */
+@media (min-width: 768px) {
+  .collection__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+
+  .photo-previews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .creation-row {
+    grid-template-columns: 5rem 1fr;
+    padding: var(--space-6);
+  }
+
+  .creation-row__img {
+    width: 5rem;
+    height: 5.5rem;
+  }
+}
+
+
+/* ---------- Desktop: comfortable width, wide one-line rows ---------- */
+@media (min-width: 1024px) {
+  .photo-previews {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .collection__list {
+    grid-template-columns: 1fr;
+  }
+
+  .creation-row {
+    grid-template-columns: 5rem minmax(0, 1fr) auto auto;
+    grid-template-areas: "img info date actions";
+    column-gap: var(--space-6);
+  }
+
+  .creation-row__actions {
+    padding-top: 0;
+    gap: var(--space-5);
+  }
+
+  .creation-row__actions .chip--status {
+    margin-right: var(--space-2);
+  }
+}
+
+
+/* ---------- Wide screens: form and collection side by side ---------- */
+@media (min-width: 1440px) {
+  .creations-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .photo-previews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Back to the two-line row: the column is narrower */
+  .creation-row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-areas:
+      "img  info"
+      "img  date"
+      "actions actions";
+    row-gap: var(--space-2);
+  }
+}
+
+/* ==== css/responsive.css ==== */
+/* =========================================================
+   Sodam Pastry · responsive (css/responsive.css)
+   Linked LAST on every page. Mobile-first: only min-width queries.
+   Most layout changes already sit inside each component and page file;
+   this file changes the design tokens for bigger screens.
+   Breakpoints: 768px tablet, 1024px desktop (Figma frames 768 / 1440).
+   ========================================================= */
+
+@media (min-width: 768px) {
+  :root {
+    --fs-display: 3.375rem;            /* 54px (UI kit) */
+    --fs-h2: 2.5rem;                   /* 40px */
+    --container-pad: 2rem;             /* 32px */
+    --section-space: var(--space-20);  /* 80px */
+  }
+
+  /* Page titles other than the hero stay smaller than the hero title */
+  h1:not(.hero__title) {
+    font-size: 3rem;                   /* 48px */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: 5.5rem;              /* 88px (UI kit) */
+    --fs-h2: 3rem;                     /* 48px */
+    --fs-h3: 1.875rem;                 /* 30px */
+    --fs-lead: 1.125rem;               /* 18px */
+    --fs-intro: 1.5rem;                /* 24px */
+    --section-space: var(--space-30);  /* 120px */
+    --header-height: 6.75rem;          /* 108px */
+  }
+
+  h1:not(.hero__title) {
+    font-size: 4rem;                   /* 64px */
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .reserve__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .page-admin-creations .collection__head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .page-admin-creations .collection__count {
+    white-space: normal;
+  }
+
+  .page-admin-creations .creation-row {
+    padding: var(--space-4);
+  }
+
+  .page-admin-creations .creation-row__actions {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .modal__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --container-pad: 1rem;
+  }
+
+  /* Long French labels go on two lines */
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .calendar {
+    padding-inline: var(--space-2);
+  }
+
+  .calendar__table th,
+  .calendar__table td {
+    padding-inline: 0;
+  }
+
+  .calendar__day {
+    height: 2.75rem;
+    font-size: var(--fs-small);
+  }
+
+  .quantity {
+    flex-wrap: wrap;
+  }
+
+  .quantity__label {
+    flex-basis: 100%;
+  }
+}

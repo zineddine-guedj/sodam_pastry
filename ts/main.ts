@@ -125,7 +125,29 @@ function fillNotices() {
 }
 
 
+/* ---------- 7. Nothing focused hides under the sticky header ---------- */
+// css/base/reset.css leaves room with scroll-padding-top, but Safari ignores it when a script moves the focus,
+// for example to the first mistake in a form. Then the page moves just enough (WCAG 2.4.11).
+function keepFocusInView() {
+  document.addEventListener('focusin', event => {
+    const target = event.target as HTMLElement;
+    if (target === document.body || target.id === 'main') return;
+    requestAnimationFrame(() => {
+      const box = target.getBoundingClientRect();
+      for (const header of document.querySelectorAll<HTMLElement>('.site-header, .studio-side')) {
+        if (!/sticky|fixed/.test(getComputedStyle(header).position)) continue;
+        const bar = header.getBoundingClientRect();
+        const overlaps = box.top < bar.bottom && box.bottom > bar.top && box.left < bar.right && box.right > bar.left;
+        // Only a bar across the top: on a computer the studio menu is a column beside the page
+        if (overlaps && bar.top <= 0 && bar.width >= innerWidth / 2) window.scrollBy({ top: box.top - bar.bottom - 16, behavior: 'instant' });
+      }
+    });
+  });
+}
+
+
 /* ---------- Start ---------- */
+keepFocusInView();
 fillNotices();
 showPhone();
 initMobileMenu();

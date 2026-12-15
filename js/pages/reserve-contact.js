@@ -52,7 +52,9 @@
         const input = document.getElementById(id);
         if (!input)
             return;
-        input.addEventListener('blur', () => validate(input));
+        // An empty field is pointed out at "Continue", not when leaving it (see contact.ts)
+        input.addEventListener('blur', () => { if (input.value.trim())
+            validate(input); });
         input.addEventListener('input', () => { if (!document.getElementById(`${id}-message`).hidden)
             validate(input); });
     });

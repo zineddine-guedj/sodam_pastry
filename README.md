@@ -52,10 +52,10 @@ Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
 
 | Command | Use |
 |---|---|
-| `npm run build` | Type-check and compile `ts/` into `js/`, then copy `partials/` into the pages |
-| `npm run build:pages` | Only copy `partials/` into the pages |
-| `npm run check:pages` | List the pages that differ from `partials/`, without changing them |
-| `npm run watch` | Recompile on every save |
+| `npm run build` | Type-check and compile `ts/` into `js/`, then copy `partials/` into the pages and join each page's styles into one file |
+| `npm run build:pages` | Only copy `partials/` into the pages and remake the style files |
+| `npm run check:pages` | List the pages and style files that are out of date, without changing them |
+| `npm run watch` | Recompile the TypeScript, the pages and the style files on every save |
 | `npm run typecheck` | Type-check only |
 | `npm run check:i18n` | Build, then list every text without a French or Arabic translation |
 | `npm test` | Build, then try the site in Chrome and Safari's engine, at computer and phone sizes |
@@ -63,9 +63,11 @@ Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
 
 Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committed so the site can be served without a build, so run `npm run build` before committing.
 
+The same goes for styles: pages load `css/bundles/<page>.css`, made by the build from the files in `css/`. With Live Server or MAMP, keep `npm run watch` running while you change a style, or run `npm run build` after, or the page keeps the old one.
+
 ### Tests
 
-`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. `tests/accessibility.spec.ts` runs [axe-core](https://github.com/dequelabs/axe-core) on every page in the three languages and on the owner studio, at computer and phone sizes, and fails on any problem it finds: missing names and labels, wrong roles, low contrast. It cannot judge everything: a person with VoiceOver still checks the site before launch. The other tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's overview, reservations, messages and rules, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
+`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. `tests/accessibility.spec.ts` runs [axe-core](https://github.com/dequelabs/axe-core) on every page in the three languages and on the owner studio, at computer and phone sizes, and fails on any problem it finds: missing names and labels, wrong roles, low contrast. It also checks the open phone menu, forms sent empty, a chosen day in the calendar and the studio's dialogs, and that a field reached with the keyboard is never hidden under the sticky header (`ts/main.ts` scrolls it into view, because Safari ignores `scroll-padding-top` when a script moves the focus). It cannot judge everything: a person with VoiceOver still checks the site before launch. The other tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's overview, reservations, messages and rules, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
 
 ## Project structure
 
@@ -79,6 +81,7 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 │   └── patterns/                     # optional decorative patterns
 ├── css/
 │   ├── base/                         # reset, variables, typography
+│   ├── bundles/                      # one style file per page, made by the build, do not edit
 │   ├── fonts/                        # @font-face rules: every page, French, Arabic
 │   ├── components/                   # shared component styles
 │   ├── pages/                        # page-specific styles
@@ -115,6 +118,21 @@ The icons, fonts and translation script in each `<head>`, the site header and me
 
 Change them in `partials/`, never in a page: the next build would put the partial back, and `npm test` fails while a page differs. In a partial, `{root}` becomes the way back to the site folder (nothing, `../` in `admin/`, `/` for `404.html` with `root="/"`) and `{current:contact.html}` marks the link of the page being shown. A page is its own current page unless it names another one, as `creation-detail.html` and the reservation steps do. A new page gets the comments, then `npm run build:pages` fills them.
 
+### One style file per page
+
+Each page lists the style files it needs, in order, in a comment in its `<head>`. The build joins them into one file in `css/bundles/` (`admin-index.css` for `admin/index.html`), points the `url()`s at the right place, and puts a short fingerprint in the link so browsers load the new file after a change:
+
+```html
+<!-- styles
+  css/base/variables.css
+  css/pages/home.css
+-->
+<link rel="stylesheet" href="css/bundles/index.css?v=d38ad2ed">
+<!-- /styles -->
+```
+
+To give a page another style file, add it to that list and run `npm run build:pages`. One file instead of ten or more lets the page show sooner. `css/fonts/fonts.css` stays apart, in `partials/head.html`, and the French and Arabic font files are still added only for those languages.
+
 ### Scripts on each page
 
 `js/i18n/i18n.js` is in the `<head>`. At the end of the body, every page loads `constant`, `storage`, `config-service` and `main`, with `preferences` first on the public pages. Then come only the scripts that page needs, with its own `js/pages/…` file last. When a page script starts using another `window.*` object, add the `<script>` tag that creates it, before the page script. TypeScript cannot notice a missing tag.
@@ -124,9 +142,9 @@ Change them in `partials/`, never in a page: the next build would put the partia
 The admin pages share one frame: a side menu (a menu button on phones) with counters for new reservations and unread messages, kept up to date by `ts/components/admin-navbar.ts`. Its styles and the dashboard pieces (panels, number cards, small lists) are in `css/components/admin-shell.css`. The menu is in `partials/studio-side.html`: a new admin page needs its `<li>` there, then `npm run build:pages`.
 
 - **Keep a copy** (on the overview): downloads one `.json` file with the reservations, creations, messages and rules, and says when the last copy was made. "Restore a copy" checks the file, says what it holds and what it replaces, and asks before changing anything. A file too large for the browser changes nothing.
-- **Overview**: the numbers that need the owner, the next two weeks or the whole month against the daily limit (each day opens its reservations), requests waiting for a reply, the orders coming up, the latest messages, the rules and the collection.
+- **Overview**: the numbers that need the owner, the next two weeks or the whole month against the daily limit (in the two weeks a day opens its reservations, in the month its day sheet), requests waiting for a reply, the orders coming up (with a link to today's day sheet), the latest messages, the rules and the collection.
 - **Day sheet** (`day.html?date=…`): every order of one day by time window, what to make in all, the money to collect, and boxes to tick. "Print the sheet" gives a black and white page without the menu. The reservations list links to it when one day is chosen.
-- **Reservations**: search, status filters, and `?status=`, `?date=` and `?id=` in the address, so the overview can open one day or one request. Each reservation keeps a quote, the deposit received and private notes, saved when a field is left; the customer never sees them. "Export to a spreadsheet" downloads the reservations shown as a CSV file, with a UTF-8 mark for Excel and formulas kept as text. On phones and tablets, WhatsApp and the next step stay at the bottom of the screen. A cancelled or completed reservation can be deleted, and the "Cancelled" filter offers to delete them all, each time after a confirmation. Open ones must be cancelled first.
+- **Reservations**: search, status filters, and `?status=`, `?date=` and `?id=` in the address, so the overview can open one day or one request. Each reservation keeps a quote, the deposit received and private notes, saved when a field is left; the customer never sees them. "Export to a spreadsheet" downloads the reservations shown as a CSV file, with a UTF-8 mark for Excel and formulas kept as text. On phones and tablets, WhatsApp and the next step stay at the bottom of the screen. When there are reservations and no copy from the last 14 days, the page reminds the owner to download one. A cancelled or completed reservation can be deleted, and the "Cancelled" filter offers to delete them all, each time after a confirmation. Open ones must be cancelled first.
 - **Messages**: notes from the contact page, marked read when opened, answered by email.
 - **Reservation rules**: everything in "Reservation rules" below, with a preview of what customers see.
 - **Creations** and **Reservation rules** ask before a page with unsaved changes is left.

@@ -300,6 +300,28 @@
   min-width: 0;
 }
 
+/* "Time for a new copy" (reservations page) */
+.backup-nudge {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-small);
+  background: var(--color-blush);
+  border-radius: var(--radius-sm);
+}
+
+.backup-nudge a {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-accent-strong);
+}
+
+/* Two links in one panel head */
+.panel__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-4);
+}
+
 .panel__head .panel__link {
   flex: none;
 }

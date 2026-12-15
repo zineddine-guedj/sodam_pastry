@@ -428,7 +428,20 @@
     strip.textContent = `${rule.dailyLimit} ${rule.dailyLimit === 1 ? 'order' : 'orders'} a day · ${rule.depositPercent}% deposit`;
   }
 
+  // ---------- A reminder to keep a copy (made on the overview) ----------
+  function nudge() {
+    const last = window.SodamStorage.read<string | null>(window.SodamConstants.keys.lastBackup, null);
+    const days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86_400_000) : null;
+    const late = store.all().length > 0 && (days === null || days >= 14);
+    document.getElementById('backup-nudge')!.hidden = !late;
+    document.getElementById('backup-nudge-text')!.textContent = days === null
+      ? 'These reservations live only in this browser, and no copy has been made yet.'
+      : `Your last copy is ${days} days old.`;
+  }
+  document.addEventListener('sodam:data-changed', nudge);
+
   seedDemoRows();
+  nudge();
   paintFilters();
   render();
 })();

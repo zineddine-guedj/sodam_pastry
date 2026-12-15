@@ -14,7 +14,10 @@
         return validator.message(input, error);
     }
     fields.forEach(input => {
-        input.addEventListener('blur', () => validate(input));
+        // An empty field is pointed out when sending, not when leaving it: a message appearing then would push
+        // the Send button down, under a finger already on its way to it
+        input.addEventListener('blur', () => { if (input.value.trim())
+            validate(input); });
         input.addEventListener('input', () => { const output = document.getElementById(`${input.id}-message`); if (!output.hidden)
             validate(input); });
     });

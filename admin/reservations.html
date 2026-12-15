@@ -20,17 +20,21 @@
   <link rel="stylesheet" href="../css/fonts/fonts.css">
   <!-- /include head -->
 
-  <link rel="stylesheet" href="../css/base/variables.css">
-  <link rel="stylesheet" href="../css/base/reset.css">
-  <link rel="stylesheet" href="../css/base/typography.css">
-  <link rel="stylesheet" href="../css/components/buttons.css">
-  <link rel="stylesheet" href="../css/components/chips.css">
-  <link rel="stylesheet" href="../css/components/forms.css">
-  <link rel="stylesheet" href="../css/components/cards.css">
-  <link rel="stylesheet" href="../css/components/admin-shell.css">
-  <link rel="stylesheet" href="../css/components/modal.css">
-  <link rel="stylesheet" href="../css/pages/admin-reservations.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <!-- styles
+    css/base/variables.css
+    css/base/reset.css
+    css/base/typography.css
+    css/components/buttons.css
+    css/components/chips.css
+    css/components/forms.css
+    css/components/cards.css
+    css/components/admin-shell.css
+    css/components/modal.css
+    css/pages/admin-reservations.css
+    css/responsive.css
+  -->
+  <link rel="stylesheet" href="../css/bundles/admin-reservations.css?v=bde1360f">
+  <!-- /styles -->
 </head>
 <body class="page-admin page-admin-reservations">
 
@@ -87,6 +91,9 @@
           <a class="btn btn--secondary" href="rules.html">Reservation rules <span class="btn__arrow" aria-hidden="true">↗</span></a>
         </div>
       </header>
+
+      <!-- admin-reservations.js shows this when no copy was downloaded in 14 days -->
+      <p class="backup-nudge" id="backup-nudge" hidden><span id="backup-nudge-text"></span> <a href="index.html#backup-title">Download a copy</a></p>
 
       <div class="toolbar">
         <div class="search">

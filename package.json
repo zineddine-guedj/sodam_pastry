@@ -8,7 +8,7 @@
     "build": "tsc && node tools/build-pages.ts",
     "build:pages": "node tools/build-pages.ts",
     "check:pages": "node tools/build-pages.ts --check",
-    "watch": "tsc --watch",
+    "watch": "tsc --watch --preserveWatchOutput & node tools/build-pages.ts --watch",
     "typecheck": "tsc --noEmit",
     "check:i18n": "npm run build && node tools/check-translations.ts",
     "serve": "node tools/serve.ts",

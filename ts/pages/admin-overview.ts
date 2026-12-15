@@ -109,7 +109,7 @@
     // ---------- The next two weeks ----------
     const perDay = new Map<string, number>();
     all.forEach(record => { if (record.date && record.status !== 'cancelled') perDay.set(record.date, (perDay.get(record.date) || 0) + 1); });
-    document.getElementById('capacity-sub')!.textContent = `Orders per day, out of your limit of ${rules.dailyLimit}.`;
+    document.getElementById('capacity-sub')!.textContent = `Orders per day, out of your limit of ${rules.dailyLimit}. ${view === 'month' ? 'A day opens its day sheet.' : 'A day opens its reservations.'}`;
     capacity.replaceChildren(...Array.from({ length: 14 }, (_, index) => {
       const date = addDays(today, index);
       const key = ymd(date);
@@ -223,7 +223,7 @@
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.className = `month__day${closed ? ' is-closed' : full ? ' is-full' : count ? ' is-booked' : ''}${key < todayYmd ? ' is-past' : ''}${key === todayYmd ? ' is-today' : ''}`;
-      link.href = `reservations.html?date=${key}`;
+      link.href = `day.html?date=${key}`; // planning a busy day: the whole sheet, with what to make
       const long = format.date(date, { weekday: 'long', day: 'numeric', month: 'long' });
       describe(link, closed ? `${long}: closed, ${closed}${count ? `, ${plural(count, 'order', 'orders')}` : ''}`
         : `${long}: ${count} of ${rules.dailyLimit} orders${full ? ', full' : ''}`);
@@ -248,6 +248,7 @@
     capacity.hidden = view !== 'weeks';
     document.getElementById('month')!.hidden = view !== 'month';
     document.getElementById('capacity-title')!.textContent = view === 'month' ? 'Month by month' : 'The next two weeks';
+    render();
     const next = new URLSearchParams(location.search);
     next.delete('view'); next.delete('month');
     if (view === 'month') {
@@ -264,13 +265,11 @@
   }));
   const moveMonth = (step: number) => {
     shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + step, 1, 12);
-    render();
-    showView();
+    showView(); // draws again
   };
   document.getElementById('month-prev')!.addEventListener('click', () => moveMonth(-1));
   document.getElementById('month-next')!.addEventListener('click', () => moveMonth(1));
 
-  render();
-  showView();
+  showView(); // draws the overview
   document.addEventListener('sodam:data-changed', () => render());
 })();

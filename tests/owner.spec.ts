@@ -122,7 +122,9 @@ test('the month calendar shows the busy days and opens one', async ({ page }) =>
   await page.reload();
   await expect(page.locator(`#month-grid a[href$="date=${day}"]`)).toBeVisible();
   await page.locator(`#month-grid a[href$="date=${day}"]`).click();
-  await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(4);
+  // A day of the month opens its day sheet: the cancelled order is not on it
+  await expect(page).toHaveURL(new RegExp(`day\\.html\\?date=${day}`));
+  await expect(page.locator('.day-order')).toHaveCount(3);
 });
 
 test('the owner downloads a copy and restores it', async ({ page }) => {
@@ -195,6 +197,24 @@ test('the day sheet lists one day for the kitchen', async ({ page }) => {
   await expect(orders).toHaveCount(0);
   await expect(page.locator('#sheet-empty')).toBeVisible();
   await expect(page.locator('#day-print')).toBeDisabled();
+});
+
+test('the reservations page reminds the owner to keep a copy', async ({ page }) => {
+  await signedIn(page);
+  await page.goto('/admin/reservations.html');
+  await expect(page.locator('#backup-nudge')).toContainText('no copy has been made yet');
+  await page.evaluate(() => localStorage.setItem('sodam:last-backup', JSON.stringify(new Date(Date.now() - 20 * 86_400_000).toISOString())));
+  await page.reload();
+  await expect(page.locator('#backup-nudge')).toContainText('Your last copy is 20 days old.');
+  await page.locator('#backup-nudge a').click();
+  await expect(page).toHaveURL(/index\.html#backup-title/);
+  await Promise.all([page.waitForEvent('download'), page.locator('#backup-download').click()]);
+  await page.goto('/admin/reservations.html');
+  await expect(page.locator('#backup-nudge')).toBeHidden();
+  // From the overview, "Coming up" opens today's day sheet
+  await page.goto('/admin/index.html');
+  await page.locator('section[aria-labelledby="upcoming-title"] a[href="day.html"]').click();
+  await expect(page.locator('#day-title')).toHaveText('Today in the kitchen');
 });
 
 test('reservations can be searched', async ({ page }) => {
