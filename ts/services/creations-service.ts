@@ -9,30 +9,44 @@
     try { window.SodamStorage.write(KEY, items); }
     catch (error) { throw new Error('Could not save. The browser storage is full; use fewer or smaller photos.'); }
   }
-  // Three sample creations are added once in each browser, after the creations already there. The owner can
-  // change or delete them in the studio; they never come back.
+  // Three sample creations, with the client's Instagram captions, are added once in each browser, after the
+  // creations already there. The owner can change or delete them in the studio; deleted, they never come back.
   // Their texts are translated (see check:i18n); a text the owner writes is shown as written.
   const samples: Array<Omit<Creation, 'photos' | 'updatedAt'> & { photo: string }> = [
-    { id: 'fig-and-blackberry-cream-cake', category: 'fruit-cakes', date: '2026-09-28', status: 'published', servings: '',
+    { id: 'fig-and-blackberry-cream-cake', category: 'fruit-cakes', date: '2026-09-11', status: 'published', servings: '',
       title: 'Fig and blackberry cream cake', photo: 'fig-cream-cake.webp',
-      description: 'Soft sponge in a ring of whipped cream, heaped with fresh figs, blackberries, grapes, peaches and plums, mint and rose petals.' },
-    { id: 'flower-birthday-cake', category: 'custom-cakes', date: '2026-10-12', status: 'published', servings: '',
-      title: 'Flower birthday cake', photo: 'flower-birthday-cake.webp',
-      description: 'A blush dome cake for an 18th birthday, piped in pinks with cherries and dried raspberries, and dressed with fresh roses and chrysanthemums.' },
-    { id: 'fig-and-grape-mini-pavlovas', category: 'pavlova', date: '2026-09-14', status: 'published', servings: '',
-      title: 'Fig and grape mini pavlovas', photo: 'fig-mini-pavlovas.webp',
-      description: 'Crisp meringue clouds with whipped cream, fresh figs, red grapes, thin apple slices and a little lime zest.' }
+      description: 'A little garden of sweetness, where every bite feels like a summer dream. Whipped clouds, ripe fruits and tiny petals, made with a little love and a lot of magic.' },
+    { id: 'flower-birthday-cake', category: 'dome-cakes', date: '2026-08-19', status: 'published', servings: '',
+      title: 'Flower dome cake', photo: 'flower-birthday-cake.webp',
+      description: 'Sweetness, shaped to perfection.' },
+    { id: 'fig-and-grape-mini-pavlovas', category: 'pavlova', date: '2026-08-18', status: 'published', servings: '',
+      title: 'Individual fig pavlova', photo: 'fig-mini-pavlovas.webp',
+      description: 'A little cloud of sweetness, made to melt at the first bite.' }
   ];
+  // The texts of earlier versions: a sample that still holds them was not changed by the owner, so it is brought up to date
+  const earlier: Record<string, string[]> = {
+    'fig-and-blackberry-cream-cake': ['Fig and blackberry cream cake|Soft sponge in a ring of whipped cream, heaped with fresh figs, blackberries, grapes, peaches and plums, mint and rose petals.'],
+    'flower-birthday-cake': ['Flower birthday cake|A blush dome cake for an 18th birthday, piped in pinks with cherries and dried raspberries, and dressed with fresh roses and chrysanthemums.'],
+    'fig-and-grape-mini-pavlovas': ['Fig and grape mini pavlovas|Crisp meringue clouds with whipped cream, fresh figs, red grapes, thin apple slices and a little lime zest.']
+  };
+  const SAMPLES_VERSION = 2;
   const SAMPLES_ADDED = window.SodamConstants.keys.samplesAdded;
-  if (!window.SodamStorage.read(SAMPLES_ADDED, false)) {
+  const added = window.SodamStorage.read<boolean | number>(SAMPLES_ADDED, false);
+  if (added !== SAMPLES_VERSION) {
     // A full address, so the photo opens from the site folder and from admin/ alike
     const folder = new URL('../../assets/images/', (document.currentScript as HTMLScriptElement).src);
-    const items = all();
-    const missing = samples.filter(sample => !items.some(item => item.id === sample.id)).map(({ photo, ...item }): Creation =>
+    const fresh = samples.map(({ photo, ...item }): Creation =>
       ({ ...item, photos: [new URL(photo, folder).href], updatedAt: new Date().toISOString() }));
+    let items = all();
+    if (!added) items = [...items, ...fresh.filter(sample => !items.some(item => item.id === sample.id))];
+    else items = items.map(item => {
+      const sample = fresh.find(one => one.id === item.id);
+      const untouched = sample && earlier[item.id]?.includes(`${item.title}|${item.description}`);
+      return untouched ? { ...item, title: sample.title, description: sample.description, category: sample.category, date: sample.date } : item;
+    });
     try {
-      window.SodamStorage.write(KEY, [...items, ...missing]);
-      window.SodamStorage.write(SAMPLES_ADDED, true);
+      window.SodamStorage.write(KEY, items);
+      window.SodamStorage.write(SAMPLES_ADDED, SAMPLES_VERSION);
     } catch { /* storage full: tried again on the next visit */ }
   }
   const { t } = window.SodamI18n;

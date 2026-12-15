@@ -270,7 +270,7 @@ The category list lives in `ts/utils/constant.ts`, with its type in `ts/types/mo
 
 ### Sample creations
 
-Three creations with the client's photos (a fig cream cake, a flower birthday cake and fig mini pavlovas) are added once in each browser, after the creations already there, by `ts/services/creations-service.ts`. Their texts are translated; what the owner writes is shown as written. The owner can change or delete them, and they don't come back, nor on top of a restored copy. With the backend, they become ordinary creations in the database.
+Three creations with the client's Instagram photos and captions (a fig cream cake, a flower dome cake and an individual fig pavlova) are added once in each browser, after the creations already there, by `ts/services/creations-service.ts`. Their texts are translated; what the owner writes is shown as written. The owner can change or delete them, and they don't come back, nor on top of a restored copy. After a change to their texts, raise `SAMPLES_VERSION` and add the old texts to `earlier`: samples the owner hasn't changed then get the new ones. With the backend, they become ordinary creations in the database.
 
 ### Business settings
 

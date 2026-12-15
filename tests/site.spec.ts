@@ -140,11 +140,23 @@ test('the sample creations are added once, after the ones already there, in the 
   await save(page, { language: 'fr', creations: [creation('a', '2026-01-01')], 'samples-added': false });
   await page.goto('/creations.html');
   await expect(page.locator('.gallery__item')).toHaveCount(4);
-  const card = page.locator('.gallery-card', { hasText: 'Mini-pavlovas aux figues et aux raisins' });
-  await expect(card).toContainText('zeste de citron vert');
+  const card = page.locator('.gallery-card', { hasText: 'Pavlova individuelle aux figues' });
+  await expect(card).toContainText('fondre dès la première bouchée');
   await expect.poll(() => card.locator('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBeGreaterThan(0);
   // Deleted by the owner, they never come back
   await page.evaluate(() => localStorage.setItem('sodam:creations', '[]'));
   await page.reload();
   await expect(page.locator('.gallery__item')).toHaveCount(0);
+});
+
+test('the sample creations the owner has not changed get the new texts', async ({ page }) => {
+  await save(page, { 'samples-added': true, creations: [
+    creation('flower-birthday-cake', '2026-10-12', { title: 'Flower birthday cake', category: 'custom-cakes',
+      description: 'A blush dome cake for an 18th birthday, piped in pinks with cherries and dried raspberries, and dressed with fresh roses and chrysanthemums.' }),
+    creation('fig-and-grape-mini-pavlovas', '2026-09-14', { title: 'Our pavlovas', description: 'Written by the owner.' })
+  ] });
+  await page.goto('/creations.html');
+  await expect(page.locator('.gallery__item')).toHaveCount(2);
+  await expect(page.locator('.gallery-card', { hasText: 'Flower dome cake' })).toContainText('Sweetness, shaped to perfection.');
+  await expect(page.locator('.gallery-card', { hasText: 'Our pavlovas' })).toContainText('Written by the owner.');
 });

@@ -583,12 +583,12 @@
         'You can add up to {max} photos. Remove one to add another.': 'Vous pouvez ajouter jusqu’à {max} photos. Retirez-en une pour en ajouter une autre.',
         'Change my idea': 'Modifier mon idée',
         'Skip to content': 'Aller au contenu',
-        // Sample creations (ts/services/creations-service.ts)
+        // Sample creations (ts/services/creations-service.ts), from the client's Instagram captions
         'Fig and blackberry cream cake': 'Gâteau à la crème, figues et mûres',
-        'Soft sponge in a ring of whipped cream, heaped with fresh figs, blackberries, grapes, peaches and plums, mint and rose petals.': 'Génoise moelleuse dans une couronne de crème fouettée, couverte de figues fraîches, de mûres, de raisins, de pêches et de prunes, de menthe et de pétales de rose.',
-        'Flower birthday cake': 'Gâteau d’anniversaire fleuri',
-        'A blush dome cake for an 18th birthday, piped in pinks with cherries and dried raspberries, and dressed with fresh roses and chrysanthemums.': 'Un gâteau dôme rose poudré pour des 18 ans, décoré de crème rose, de cerises et de framboises séchées, et habillé de roses et de chrysanthèmes frais.',
-        'Fig and grape mini pavlovas': 'Mini-pavlovas aux figues et aux raisins',
-        'Crisp meringue clouds with whipped cream, fresh figs, red grapes, thin apple slices and a little lime zest.': 'Des nuages de meringue croustillante avec de la crème fouettée, des figues fraîches, des raisins rouges, de fines lamelles de pomme et un peu de zeste de citron vert.',
+        'A little garden of sweetness, where every bite feels like a summer dream. Whipped clouds, ripe fruits and tiny petals, made with a little love and a lot of magic.': 'Un petit jardin de douceur, où chaque bouchée a le goût d’un rêve d’été. Des nuages de crème fouettée, des fruits mûrs et de minuscules pétales, faits avec un peu d’amour et beaucoup de magie.',
+        'Flower dome cake': 'Gâteau dôme fleuri',
+        'Sweetness, shaped to perfection.': 'La douceur, façonnée à la perfection.',
+        'Individual fig pavlova': 'Pavlova individuelle aux figues',
+        'A little cloud of sweetness, made to melt at the first bite.': 'Un petit nuage de douceur, fait pour fondre dès la première bouchée.',
     });
 })();
