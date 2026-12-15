@@ -91,3 +91,30 @@ test('every page has the same header, footer and menus as partials/', async ({},
   const { execFileSync } = await import('node:child_process');
   expect(() => execFileSync(process.execPath, ['tools/build-pages.ts', '--check'], { stdio: 'pipe' })).not.toThrow();
 });
+
+test('the notice is written with the right Arabic and French plural', async ({ page }) => {
+  const rules = (noticeHours: number, customCakeNoticeDays: number) => ({
+    noticeHours, customCakeNoticeDays, dailyLimit: 3, depositPercent: 30,
+    timeSlots: ['10:00-12:00', '14:00-16:00', '16:00-18:00'], closedWeekdays: [], closedDates: []
+  });
+  const footer = page.locator('.site-footer__sub').first();
+  const answer = page.locator('[data-notice^="At least"]');
+
+  await save(page, { config: rules(72, 11) });
+  await page.goto('/questions.html?lang=ar');
+  await expect(footer).toHaveText('الطلب قبل 3 أيام على الأقل');
+  await expect(answer).toContainText('و11 يومًا للكعكة الخاصة');
+
+  await save(page, { config: rules(24, 3) });
+  await page.goto('/questions.html?lang=ar');
+  await expect(footer).toHaveText('الطلب قبل 24 ساعة على الأقل');
+  await expect(answer).toContainText('و3 أيام للكعكة الخاصة');
+
+  await save(page, { config: rules(48, 2) });
+  await page.goto('/questions.html?lang=ar');
+  await expect(footer).toHaveText('الطلب قبل 48 ساعة على الأقل');
+
+  await save(page, { config: rules(168, 7) });
+  await page.goto('/questions.html?lang=fr');
+  await expect(footer).toHaveText('Commandes 7 jours à l’avance');
+});

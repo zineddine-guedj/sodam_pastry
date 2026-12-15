@@ -72,9 +72,14 @@ if (process.argv.includes('--list')) {
     let found: Record<string, string> = {};
     new Function('window', read(`js/i18n/${language}.js`))(add);
     const missing = [...keys].filter(([key]) => !found[key]);
-    const unused = Object.keys(found).filter(key => !keys.has(key));
+    // 'text|few': a plural form of 'text' (see t() in i18n.ts). It may leave out the {count}, as Arabic does for one and two.
+    const plural = /\|(zero|one|two|few|many|other)$/;
+    const base = (key: string) => (plural.test(key) && keys.has(key.replace(plural, '')) ? key.replace(plural, '') : key);
+    const unused = Object.keys(found).filter(key => !keys.has(base(key)));
     const values = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
-    const broken = Object.entries(found).filter(([key, text]) => values(key) !== values(text));
+    const broken = Object.entries(found).filter(([key, text]) => base(key) === key
+      ? values(key) !== values(text)
+      : values(text).split(',').some(name => name && !values(key).includes(name)));
     missing.forEach(([key, place]) => console.log(`${language}  missing  (${place})  ${key}`));
     unused.forEach(key => console.log(`${language}  not used  ${key}`));
     broken.forEach(([key]) => console.log(`${language}  wrong {values}  ${key}`));

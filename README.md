@@ -123,7 +123,9 @@ Change them in `partials/`, never in a page: the next build would put the partia
 
 The admin pages share one frame: a side menu (a menu button on phones) with counters for new reservations and unread messages, kept up to date by `ts/components/admin-navbar.ts`. Its styles and the dashboard pieces (panels, number cards, small lists) are in `css/components/admin-shell.css`. The menu is in `partials/studio-side.html`: a new admin page needs its `<li>` there, then `npm run build:pages`.
 
+- **Keep a copy** (on the overview): downloads one `.json` file with the reservations, creations, messages and rules, and says when the last copy was made. "Restore a copy" checks the file, says what it holds and what it replaces, and asks before changing anything. A file too large for the browser changes nothing.
 - **Overview**: the numbers that need the owner, the next two weeks or the whole month against the daily limit (each day opens its reservations), requests waiting for a reply, the orders coming up, the latest messages, the rules and the collection.
+- **Day sheet** (`day.html?date=…`): every order of one day by time window, what to make in all, the money to collect, and boxes to tick. "Print the sheet" gives a black and white page without the menu. The reservations list links to it when one day is chosen.
 - **Reservations**: search, status filters, and `?status=`, `?date=` and `?id=` in the address, so the overview can open one day or one request. Each reservation keeps a quote, the deposit received and private notes, saved when a field is left; the customer never sees them. "Export to a spreadsheet" downloads the reservations shown as a CSV file, with a UTF-8 mark for Excel and formulas kept as text. On phones and tablets, WhatsApp and the next step stay at the bottom of the screen. A cancelled or completed reservation can be deleted, and the "Cancelled" filter offers to delete them all, each time after a confirmation. Open ones must be cancelled first.
 - **Messages**: notes from the contact page, marked read when opened, answered by email.
 - **Reservation rules**: everything in "Reservation rules" below, with a preview of what customers see.
@@ -166,6 +168,7 @@ English, French and Arabic. The visitor's choice is saved in the browser; the fi
 
 - Write the **English** text in the HTML, or in `t('…')` in a script. That text is the key in `ts/i18n/fr.ts` and `ts/i18n/ar.ts`.
 - After changing a text, run `npm run check:i18n` and fill in what it lists.
+- A text with a `{count}` can have one form per plural category: `'{count} days|two': 'يومين'`. `t()` picks it with `Intl.PluralRules`, and the plain key is the fallback. Arabic uses `one`, `two`, `few` (3 to 10), `many` (11 to 99) and `other`; French `one` and `other`.
 - `translate="no"` keeps a text as it is.
 - Only the dictionary of the chosen language is downloaded. English needs none.
 - Changing the language reloads the page. What the visitor typed in `<main>` is kept, except chosen files.

@@ -102,6 +102,29 @@
 }
 
 
+/* ---------- Keep a copy ---------- */
+.backup__last {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+}
+
+.backup__last.is-late {
+  color: var(--color-text-accent-strong);
+  font-weight: var(--fw-semibold);
+}
+
+.backup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.backup__status:empty {
+  display: none;
+}
+
+
 /* ---------- Two weeks or the month ---------- */
 .view-switch {
   display: flex;

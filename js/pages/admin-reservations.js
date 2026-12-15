@@ -285,6 +285,9 @@
         exportButton.textContent = `Export to a spreadsheet · ${visible.length}`;
         const name = filter === 'all' ? 'All reservations' : filter === 'upcoming' ? 'Upcoming reservations' : `${labels[filter]} reservations`;
         document.getElementById('list-label').textContent = `${name}${day ? ` · ${showDate(day)}` : ''} · ${byDate ? 'Soonest first' : 'Newest first'}`;
+        const sheetLink = document.getElementById('day-sheet-link');
+        sheetLink.hidden = !day;
+        sheetLink.href = `day.html?date=${day || ''}`;
         const dateFilter = document.getElementById('date-filter');
         dateFilter.hidden = !day;
         document.getElementById('date-filter-text').textContent = day ? `Only ${showDate(day)}` : '';

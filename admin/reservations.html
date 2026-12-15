@@ -59,6 +59,7 @@
           <ul class="studio-nav__list">
             <li><a class="studio-nav__link" href="index.html"><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
             <li><a class="studio-nav__link" href="reservations.html" aria-current="page"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="day.html"><span class="studio-icon studio-icon--day" aria-hidden="true"></span> Day sheet</a></li>
             <li><a class="studio-nav__link" href="creations.html"><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
             <li><a class="studio-nav__link" href="messages.html"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
             <li><a class="studio-nav__link" href="rules.html"><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
@@ -111,6 +112,8 @@
         <div class="list-head__actions">
           <!-- Shown with the "Cancelled" filter -->
           <button class="link-button" type="button" id="delete-cancelled" data-action="delete" hidden>Delete all cancelled</button>
+          <!-- Shown when one day is chosen -->
+          <a class="link-button" id="day-sheet-link" href="day.html" hidden>Day sheet for this day</a>
           <!-- Downloads the reservations shown, with the filters and the search -->
           <button class="link-button" type="button" id="export-csv">Export to a spreadsheet</button>
         </div>

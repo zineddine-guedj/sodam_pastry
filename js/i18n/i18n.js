@@ -56,8 +56,13 @@
         root.classList.add('is-translating');
         setTimeout(() => root.classList.remove('is-translating'), 2500);
     }
+    // A text with a {count} can have one form per plural category, written "text|category", for example
+    // '{count} days|two'. Arabic uses one, two, few (3 to 10), many (11 to 99) and other; French uses one and other.
+    const plurals = new Intl.PluralRules(language);
     function t(text, values = {}) {
-        const translated = dictionaries[language]?.[text] ?? text;
+        const dictionary = dictionaries[language];
+        const form = typeof values.count === 'number' ? dictionary?.[`${text}|${plurals.select(values.count)}`] : undefined;
+        const translated = form ?? dictionary?.[text] ?? text;
         return translated.replace(/\{(\w+)\}/g, (match, name) => String(values[name] ?? match));
     }
     const attributes = ['alt', 'placeholder', 'aria-label', 'title', 'data-empty', 'data-invalid', 'data-valid', 'data-delivery', 'data-pickup'];

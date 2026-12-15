@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../css/components/chips.css">
   <link rel="stylesheet" href="../css/components/forms.css">
   <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/modal.css">
   <link rel="stylesheet" href="../css/components/admin-shell.css">
   <link rel="stylesheet" href="../css/pages/admin-overview.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -58,6 +59,7 @@
           <ul class="studio-nav__list">
             <li><a class="studio-nav__link" href="index.html" aria-current="page"><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
             <li><a class="studio-nav__link" href="reservations.html"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="day.html"><span class="studio-icon studio-icon--day" aria-hidden="true"></span> Day sheet</a></li>
             <li><a class="studio-nav__link" href="creations.html"><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
             <li><a class="studio-nav__link" href="messages.html"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
             <li><a class="studio-nav__link" href="rules.html"><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
@@ -185,10 +187,39 @@
           </header>
           <dl class="facts" id="collection-summary"></dl>
         </section>
+
+        <!-- admin-backup.js: one file with the reservations, creations, messages and rules -->
+        <section class="panel" aria-labelledby="backup-title">
+          <header class="panel__head">
+            <h2 class="panel__title" id="backup-title">Keep a copy</h2>
+          </header>
+          <p class="panel__sub">Everything lives in this browser only. Download a copy now and then, and keep it somewhere safe.</p>
+          <p class="backup__last" id="backup-last">No copy downloaded yet.</p>
+          <div class="backup__actions">
+            <button class="btn btn--secondary" type="button" id="backup-download">Download a copy</button>
+            <button class="btn btn--ghost" type="button" id="backup-restore">Restore a copy</button>
+            <input type="file" id="backup-file" accept=".json,application/json" hidden>
+          </div>
+          <p class="field__help backup__status" id="backup-status" role="status"></p>
+        </section>
         </div>
       </div>
     </main>
   </div>
+
+  <dialog class="modal" id="restore-dialog" aria-labelledby="restore-title" aria-describedby="restore-text">
+    <form method="dialog" class="modal__box">
+      <button class="modal__close" type="submit" value="keep" aria-label="Close">×</button>
+      <p class="eyebrow">A little pause</p>
+      <h2 class="modal__title" id="restore-title">Restore this copy?</h2>
+      <p id="restore-text">It will replace the reservations, creations, messages and rules in this browser.</p>
+      <p>If you may need what is here now, download a copy of it first.</p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="submit" value="keep">Keep what is here <span class="btn__arrow" aria-hidden="true">↗</span></button>
+        <button class="btn btn--primary" type="submit" value="restore">Restore <span class="btn__arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="../js/utils/constant.js" defer></script>
   <script src="../js/utils/storage.js" defer></script>
@@ -201,5 +232,6 @@
   <script src="../js/services/messages-service.js" defer></script>
   <script src="../js/components/admin-navbar.js" defer></script>
   <script src="../js/pages/admin-overview.js" defer></script>
+  <script src="../js/pages/admin-backup.js" defer></script>
 </body>
 </html>

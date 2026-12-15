@@ -193,6 +193,7 @@
 .studio-icon--website      { --icon: url("../../assets/icons/sparkle.svg"); }
 .studio-icon--inbox        { --icon: url("../../assets/icons/inbox.svg"); }
 .studio-icon--calendar     { --icon: url("../../assets/icons/calendar.svg"); }
+.studio-icon--day          { --icon: url("../../assets/icons/clipboard.svg"); }
 
 /* Counter next to a menu item */
 .studio-nav__badge {

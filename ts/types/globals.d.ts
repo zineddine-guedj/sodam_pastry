@@ -4,7 +4,7 @@ interface SodamConstantsApi {
   readonly storagePrefix: string;
   readonly events: { readonly dataChanged: 'sodam:data-changed' };
   readonly keys: Readonly<Record<
-    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config' | 'demoAdded',
+    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config' | 'demoAdded' | 'lastBackup',
     string
   >>;
   /** In display order. The gallery filters and the owner's form are built from this list. */

@@ -125,6 +125,78 @@ test('the month calendar shows the busy days and opens one', async ({ page }) =>
   await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(4);
 });
 
+test('the owner downloads a copy and restores it', async ({ page }) => {
+  await signedIn(page);
+  await page.goto('/admin/index.html');
+  await expect(page.locator('#backup-last')).toHaveText('No copy downloaded yet. It takes a second.');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#backup-download').click()]);
+  expect(download.suggestedFilename()).toMatch(/^sodam-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  const file = await download.path();
+  const copy = JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8'));
+  expect(copy).toMatchObject({ app: 'sodam-pastry', version: 1 });
+  expect(copy.reservations.map((item: { id: string }) => item.id)).toEqual(['SD-123456']);
+  expect(copy.creations).toHaveLength(5);
+  await expect(page.locator('#backup-last')).toContainText('today');
+
+  // Something changes in the browser, then the copy is put back
+  await page.evaluate(() => localStorage.setItem('sodam:reservations', JSON.stringify([])));
+  await page.locator('#backup-file').setInputFiles(file);
+  await expect(page.locator('#restore-dialog')).toBeVisible();
+  await expect(page.locator('#restore-text')).toContainText('It holds 1 reservation, 5 creations and 0 messages');
+  await expect(page.locator('#restore-text')).toContainText('what this browser has now: 0 reservations');
+  await page.locator('#restore-dialog .btn[value="keep"]').click();
+  expect(await read(page, 'reservations')).toEqual([]);
+
+  await page.locator('#backup-file').setInputFiles(file);
+  await page.locator('#restore-dialog .btn[value="restore"]').click();
+  await expect(page.locator('#backup-status')).toContainText('restored: 1 reservation');
+  expect((await read(page, 'reservations'))[0].id).toBe('SD-123456');
+  await expect(page.locator('[data-kpi="new"] .kpi__number')).toHaveText('1');
+
+  // A wrong file changes nothing
+  await page.locator('#backup-file').setInputFiles({ name: 'notes.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"other"}') });
+  await expect(page.locator('#backup-status')).toHaveText('This file is not a copy of Sodam Pastry.');
+  await page.locator('#backup-file').setInputFiles({ name: 'broken.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ ...copy, reservations: [{ id: 'SD-1', status: 'eaten' }] })) });
+  await expect(page.locator('#backup-status')).toHaveText('This copy is damaged: nothing was changed.');
+  await expect(page.locator('#restore-dialog')).toBeHidden();
+  expect((await read(page, 'reservations'))[0].id).toBe('SD-123456');
+});
+
+test('the day sheet lists one day for the kitchen', async ({ page }) => {
+  const day = inDays(6);
+  await save(page, { reservations: [
+    reservation('SD-3', { date: day, time: '16:00-18:00', status: 'confirmed', fulfilment: 'delivery', street: '12 Rue des Jasmins', city: 'Algiers',
+      quote: 6500, depositReceived: 2000, ownerNotes: 'Wants pink roses', allergies: 'No nuts', message: 'Happy birthday, Lina' }),
+    reservation('SD-1', { date: day, time: '10:00-12:00', status: 'new', quantity: 2 }),
+    reservation('SD-2', { date: day, status: 'cancelled' }),
+    reservation('SD-4', { date: inDays(7), status: 'confirmed' })
+  ] });
+  await signedIn(page);
+  await page.goto(`/admin/reservations.html?date=${day}`);
+  await page.locator('#day-sheet-link').click();
+  await expect(page).toHaveURL(new RegExp(`day\\.html\\?date=${day}`));
+
+  const orders = page.locator('.day-order');
+  await expect(orders).toHaveCount(2);
+  await expect(orders.nth(0)).toContainText('10:00–12:00');
+  await expect(orders.nth(0)).toContainText('SD-1 · New, not confirmed yet');
+  await expect(orders.nth(1)).toContainText('Message on the cake: “Happy birthday, Lina”');
+  await expect(orders.nth(1).locator('.day-order__allergies')).toHaveText('Allergies and requests: No nuts');
+  await expect(orders.nth(1)).toContainText('6,500 DA · 2,000 DA received · 4,500 DA to collect');
+  await expect(orders.nth(1)).toContainText('Notes: Wants pink roses');
+  await expect(page.locator('#sheet-summary')).toHaveText('2 orders of 3 · 1 delivery · 1 pickup · 1 not confirmed yet · 4,500 DA to collect');
+  await expect(page.locator('#prep-list')).toHaveText('3 × Individual Pavlova · Medium · 6–8 servings');
+
+  await page.locator('#day-next').click();
+  await expect(page).toHaveURL(new RegExp(`date=${inDays(7)}`));
+  await expect(orders).toHaveCount(1);
+  await page.locator('#day-next').click();
+  await expect(orders).toHaveCount(0);
+  await expect(page.locator('#sheet-empty')).toBeVisible();
+  await expect(page.locator('#day-print')).toBeDisabled();
+});
+
 test('reservations can be searched', async ({ page }) => {
   await save(page, { reservations: [reservation('SD-1'), reservation('SD-2', { name: 'Karim Ouali' })] });
   await signedIn(page);
