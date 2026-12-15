@@ -108,7 +108,7 @@ The pages use 1200 px WebP files of about 30 KB. Make one from a new photo with 
 cwebp -q 80 -resize 1200 0 photo.jpg -o assets/images/photo.webp
 ```
 
-`logo.webp`, `favicon.png` and `apple-touch-icon.png` in `assets/icons/` are made from `sodam_logo.svg`. Make them again if the logo changes.
+`logo.webp` and `apple-touch-icon.png` in `assets/icons/` are made from `sodam_logo.svg`. The tab icon lives in `assets/icons/favicon/`: `favicon.svg` for browsers that take SVG, and `favicon-32.png` and `favicon-16.png` for the others.
 
 ## Design system
 

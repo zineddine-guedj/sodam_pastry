@@ -91,7 +91,7 @@ test('"Back" keeps what was typed', async ({ page }) => {
 test('five inspiration photos at most, and a wrong file is refused', async ({ page }) => {
   await save(page, { 'reservation-draft': draft() });
   await page.goto('/reserve-details.html');
-  const photo = 'assets/icons/favicon.png';
+  const photo = 'assets/icons/favicon/favicon-32.png';
   await page.locator('#inspiration').setInputFiles([photo, 'assets/icons/heart.svg']);
   await expect(page.locator('#upload-status')).toContainText('JPG or PNG');
   await expect(page.locator('#upload-list li')).toHaveCount(1);
