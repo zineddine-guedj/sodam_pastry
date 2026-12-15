@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-fixed-language="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Owner Studio · Sodam Pastry</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/icons/favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/favicon/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+
+  <script src="../js/i18n/i18n.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base/variables.css">
+  <link rel="stylesheet" href="../css/base/reset.css">
+  <link rel="stylesheet" href="../css/base/typography.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/chips.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/admin-shell.css">
+  <link rel="stylesheet" href="../css/pages/admin-overview.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="page-admin page-admin-overview">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="studio">
+
+    <!-- ============ SIDE MENU (a top bar with a menu button on mobile) ============ -->
+    <header class="studio-side">
+      <div class="studio-side__bar">
+        <a class="studio-brand" href="index.html" aria-label="Owner Studio overview">
+          <img class="studio-brand__logo" src="../assets/icons/logo.webp" alt="" width="48" height="48">
+          <span class="studio-brand__text">
+            <span class="studio-brand__name">Owner Studio</span>
+            <span class="studio-brand__sub">Sodam Pastry · <span lang="ko">소담</span></span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="studio-nav" id="site-nav" aria-label="Owner menu">
+        <div>
+          <p class="eyebrow studio-nav__group">Studio</p>
+          <ul class="studio-nav__list">
+            <li><a class="studio-nav__link" href="index.html" aria-current="page"><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
+            <li><a class="studio-nav__link" href="reservations.html"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="creations.html"><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
+            <li><a class="studio-nav__link" href="messages.html"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="rules.html"><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
+          </ul>
+        </div>
+        <div class="studio-nav__foot">
+          <a class="studio-nav__link" href="../index.html"><span class="studio-icon studio-icon--website" aria-hidden="true"></span> View the website</a>
+          <!-- admin-navbar.js clears the "signed in" flag and goes back to login.html -->
+          <button class="btn btn--secondary" type="button" id="sign-out">Sign out</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="studio-main" id="main" tabindex="-1">
+      <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
+      <header class="studio-head">
+        <div class="studio-head__text">
+          <p class="eyebrow" id="today-label">Today</p>
+          <h1 class="studio-head__title" id="greeting">Welcome back</h1>
+          <p class="studio-head__intro">Everything waiting for you in the kitchen, at a glance.</p>
+        </div>
+        <div class="studio-head__actions">
+          <a class="btn btn--secondary" href="creations.html#creation-form">Add a creation <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--primary" href="reservations.html?status=new">Review new requests <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <!-- admin-overview.js fills every number and list below from the saved data -->
+      <ul class="kpis" aria-label="At a glance">
+        <li><a class="kpi" href="reservations.html?status=new" data-kpi="new">
+          <span class="kpi__label"><span class="studio-icon studio-icon--inbox" aria-hidden="true"></span> New requests</span>
+          <span class="kpi__number">0</span>
+          <span class="kpi__note">Waiting for your reply</span>
+        </a></li>
+        <li><a class="kpi" href="reservations.html?status=upcoming" data-kpi="week">
+          <span class="kpi__label"><span class="studio-icon studio-icon--calendar" aria-hidden="true"></span> Next 7 days</span>
+          <span class="kpi__number">0</span>
+          <span class="kpi__note">Orders to prepare</span>
+        </a></li>
+        <li><a class="kpi" href="reservations.html?status=confirmed" data-kpi="deposits">
+          <span class="kpi__label"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Deposits to collect</span>
+          <span class="kpi__number">0</span>
+          <span class="kpi__note">Confirmed, deposit not paid yet</span>
+        </a></li>
+        <li><a class="kpi" href="messages.html" data-kpi="messages">
+          <span class="kpi__label"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Unread messages</span>
+          <span class="kpi__number">0</span>
+          <span class="kpi__note">From the contact page</span>
+        </a></li>
+      </ul>
+
+      <div class="dash-grid">
+        <section class="panel dash-grid__wide" aria-labelledby="capacity-title">
+          <header class="panel__head">
+            <div>
+              <h2 class="panel__title" id="capacity-title">The next two weeks</h2>
+              <p class="panel__sub" id="capacity-sub">Orders per day, out of your daily limit.</p>
+            </div>
+            <a class="panel__link" href="rules.html">Change the rules <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          </header>
+          <ol class="capacity" id="capacity" aria-describedby="capacity-sub"></ol>
+          <ul class="capacity-legend" aria-label="Legend">
+            <li><span class="capacity-legend__swatch" aria-hidden="true"></span> Booked</li>
+            <li><span class="capacity-legend__swatch is-full" aria-hidden="true"></span> Full</li>
+            <li><span class="capacity-legend__swatch is-closed" aria-hidden="true"></span> Closed</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="reply-title">
+          <header class="panel__head">
+            <h2 class="panel__title" id="reply-title">Waiting for your reply</h2>
+            <a class="panel__link" href="reservations.html?status=new">See all <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          </header>
+          <ul class="mini-list" id="reply-list"></ul>
+          <p class="panel__empty" id="reply-empty" hidden>No new requests. A quiet moment in the kitchen.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="upcoming-title">
+          <header class="panel__head">
+            <h2 class="panel__title" id="upcoming-title">Coming up</h2>
+            <a class="panel__link" href="reservations.html?status=upcoming">See all <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          </header>
+          <ul class="mini-list" id="upcoming-list"></ul>
+          <p class="panel__empty" id="upcoming-empty" hidden>Nothing to prepare yet. Confirmed orders appear here by date.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="messages-title">
+          <header class="panel__head">
+            <h2 class="panel__title" id="messages-title">Latest messages</h2>
+            <a class="panel__link" href="messages.html">Open messages <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          </header>
+          <ul class="mini-list" id="message-list"></ul>
+          <p class="panel__empty" id="message-empty" hidden>No messages yet.</p>
+        </section>
+
+        <div class="dash-grid__stack">
+        <section class="panel" aria-labelledby="rules-title">
+          <header class="panel__head">
+            <h2 class="panel__title" id="rules-title">Your rules</h2>
+            <a class="panel__link" href="rules.html">Edit <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          </header>
+          <dl class="facts" id="rules-summary"></dl>
+        </section>
+
+        <section class="panel" aria-labelledby="collection-title">
+          <header class="panel__head">
+            <h2 class="panel__title" id="collection-title">Your collection</h2>
+            <a class="panel__link" href="creations.html">Manage <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          </header>
+          <dl class="facts" id="collection-summary"></dl>
+        </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/utils/constant.js" defer></script>
+  <script src="../js/utils/storage.js" defer></script>
+  <script src="../js/services/config-service.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/utils/format.js" defer></script>
+  <script src="../js/services/auth-service.js" defer></script>
+  <script src="../js/services/creations-service.js" defer></script>
+  <script src="../js/services/reservations-service.js" defer></script>
+  <script src="../js/services/messages-service.js" defer></script>
+  <script src="../js/components/admin-navbar.js" defer></script>
+  <script src="../js/pages/admin-overview.js" defer></script>
+</body>
+</html>

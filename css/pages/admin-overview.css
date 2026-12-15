@@ -1,0 +1,153 @@
+/* =========================================================
+   Sodam Pastry · owner overview (css/pages/admin-overview.css)
+   Needs css/components/admin-shell.css.
+   The panels go in one column on mobile, two on tablet, three on
+   wide screens; "The next two weeks" always takes a full row.
+   ========================================================= */
+
+.dash-grid {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Two small panels, one under the other, in one column */
+.dash-grid__stack {
+  display: grid;
+  gap: inherit;
+  min-width: 0;
+}
+
+
+/* ---------- The next two weeks (one bar per day) ---------- */
+.capacity {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.capacity__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.capacity__day:hover {
+  background: var(--color-bg);
+}
+
+.capacity__count {
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.capacity__bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: min(100%, 1.75rem);
+  height: 6.5rem;
+  overflow: hidden;
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-xs);
+}
+
+.capacity__fill {
+  display: block;
+  width: 100%;
+  background: var(--color-blush-strong);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+}
+
+.capacity__day.is-full .capacity__fill {
+  background: var(--color-rosewood);
+}
+
+.capacity__day.is-full .capacity__count {
+  color: var(--color-text-accent-strong);
+}
+
+.capacity__day.is-closed .capacity__bar {
+  background: repeating-linear-gradient(135deg, var(--color-beige) 0 2px, var(--color-surface-soft) 2px 6px);
+}
+
+.capacity__weekday {
+  white-space: nowrap;
+  font-family: var(--font-label);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-label);
+}
+
+.capacity__date {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  border-radius: 50%;
+}
+
+.capacity__day.is-today .capacity__date {
+  color: var(--color-white);
+  background: var(--color-rosewood);
+}
+
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .dash-grid__wide {
+    grid-column: 1 / -1;
+  }
+
+  .capacity {
+    gap: var(--space-2);
+  }
+
+  .capacity__weekday {
+    font-size: var(--fs-label);
+  }
+}
+
+/* ---------- Wide screens ---------- */
+@media (min-width: 1280px) {
+  .dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dash-grid__wide {
+    grid-column: span 2;
+  }
+
+  /* The chart is wide; the first list sits next to it */
+  .capacity__bar {
+    height: 8rem;
+  }
+}
+
+/* Phones: the chart scrolls sideways instead of squeezing */
+@media (max-width: 767px) {
+  .capacity {
+    grid-template-columns: repeat(14, 2.5rem);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    scroll-snap-type: x proximity;
+  }
+
+  .capacity > li {
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,144 @@
+/* =========================================================
+   Sodam Pastry · owner messages (css/pages/admin-messages.css)
+   Needs css/components/admin-shell.css and modal.css.
+   A list of notes, and the chosen one next to it on wide screens.
+   ========================================================= */
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.message-list:empty {
+  display: none;
+}
+
+.message-list > li + li {
+  border-top: var(--border-card);
+}
+
+.message-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  text-align: start;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.message-row:hover {
+  background: var(--color-bg);
+}
+
+.message-row.is-selected {
+  background: var(--color-surface-soft);
+  box-shadow: inset 3px 0 0 var(--color-rosewood);
+}
+
+[dir="rtl"] .message-row.is-selected {
+  box-shadow: inset -3px 0 0 var(--color-rosewood);
+}
+
+.message-row__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.message-row__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-row.is-unread .message-row__name {
+  font-weight: var(--fw-semibold);
+}
+
+.message-row__date {
+  flex: none;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.message-row__preview {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+
+/* ---------- Nothing chosen yet: only beside the list ---------- */
+.message-placeholder {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .message-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-12);
+    text-align: center;
+    color: var(--color-text-muted);
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--color-border-strong);
+  }
+
+  .message-placeholder img {
+    opacity: .7;
+  }
+}
+
+/* ---------- The chosen message ---------- */
+.message-view:focus {
+  outline: none;
+}
+
+.message-view:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.message-view__email {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--color-text-accent-strong);
+  overflow-wrap: anywhere;
+}
+
+.message-view__email:hover {
+  text-decoration: underline;
+}
+
+.message-view__text {
+  margin: var(--space-6) 0;
+  padding: var(--space-5);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.message-view__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.message-view__actions .btn--ghost {
+  padding-inline: var(--space-3);
+}

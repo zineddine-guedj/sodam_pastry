@@ -153,29 +153,6 @@
   margin-top: var(--space-4);
 }
 
-/* ---------- Studio tabs (Creations | Reservations | Private studio) ---------- */
-.studio-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-12) 0 var(--space-8);
-}
-
-.studio-tabs .chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--tap-target);
-  padding-inline: var(--space-5);
-  text-decoration: none;
-}
-
-.studio-tabs__label {
-  margin-inline-start: var(--space-1);
-  white-space: nowrap;
-}
-
 /* ---------- Desktop: inline menu ---------- */
 @media (min-width: 1024px) {
   .site-header .brand {

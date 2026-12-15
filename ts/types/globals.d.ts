@@ -4,13 +4,15 @@ interface SodamConstantsApi {
   readonly storagePrefix: string;
   readonly events: { readonly dataChanged: 'sodam:data-changed' };
   readonly keys: Readonly<Record<
-    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config',
+    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config' | 'demoAdded',
     string
   >>;
   /** In display order. The gallery filters and the owner's form are built from this list. */
   readonly categories: Readonly<Record<CreationCategory, string>>;
   /** Reserved in boxes of pieces instead of cake sizes. */
   readonly categoriesByPiece: readonly CreationCategory[];
+  /** Every time window the kitchen can offer, in the order of the day. */
+  readonly timeSlots: readonly string[];
   /** In the order an order goes through them. */
   readonly reservationStatuses: Readonly<Record<ReservationStatus, string>>;
 }
@@ -79,8 +81,12 @@ interface SodamImagesApi {
 
 interface SodamConfigApi {
   get<K extends keyof SiteConfig>(key: K): SiteConfig[K];
-  /** The rules the owner can change in admin/reservations.html. */
-  setRules(rules: Pick<SiteConfig, 'customCakeNoticeDays' | 'dailyLimit' | 'depositPercent'>): void;
+  /** A copy of the rules the owner can change in admin/rules.html. */
+  rules(): ReservationRules;
+  /** Checks and saves the rules. Throws an Error with a message for the owner when one is not valid. */
+  setRules(rules: ReservationRules): void;
+  /** Why the kitchen takes no orders that day (YYYY-MM-DD): the owner's note, "Day off", or null when open. */
+  closedReason(date: string, rules?: ReservationRules): string | null;
   /** Notice needed for a category, as hours and as text ("48 hours", "5 days"). */
   noticeFor(category?: CreationCategory): { hours: number; label: string };
 }
@@ -90,6 +96,8 @@ interface SodamAuthApi {
   signIn(email: string, password: string): boolean;
   signOut(): void;
   requireLogin(loginPath?: string): boolean;
+  /** After signing in: the page that asked for it, or the overview. */
+  nextPage(): string;
 }
 
 interface CreationsStoreApi {
@@ -111,6 +119,8 @@ interface ReservationsStoreApi {
   create(record: ReservationDraftData): Reservation;
   update(id: string | null, changes: Partial<Reservation>): Reservation | null;
   find(id: string | null | undefined): Reservation | null;
+  /** Deletes these reservations for good. */
+  remove(ids: string[]): void;
   saveAll(items: Reservation[]): Reservation[];
   /** The days (YYYY-MM-DD) that have reached the daily limit. */
   fullDays(): Set<string>;
@@ -119,6 +129,11 @@ interface ReservationsStoreApi {
 
 interface MessagesStoreApi {
   create(message: ContactMessageInput): ContactMessage;
+  /** Newest first. */
+  all(): ContactMessage[];
+  update(id: string, changes: Partial<ContactMessage>): void;
+  remove(id: string): void;
+  readonly key: string;
 }
 
 type ReservationStepPage = 'reserve-pastry.html' | 'reserve-details.html' | 'reserve-contact.html';
@@ -132,7 +147,7 @@ interface ReservationDraftApi {
   /** Earliest moment this draft can be made for, from its pastry's notice period. */
   earliestStart(draft: ReservationDraftData): Date;
   /** Why the chosen date cannot be used, or null when it is fine. */
-  dateProblem(draft: ReservationDraftData): 'missing' | 'notice' | 'full' | null;
+  dateProblem(draft: ReservationDraftData): 'missing' | 'notice' | 'closed' | 'time' | 'full' | null;
   firstIncompletePage(draft: ReservationDraftData): ReservationStepPage | null;
   readonly key: string;
 }

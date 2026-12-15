@@ -9,15 +9,27 @@
   const nextStatus: Partial<Record<ReservationStatus, ReservationStatus>> = {
     new: 'confirmed', confirmed: 'deposit-paid', 'deposit-paid': 'ready', ready: 'completed', cancelled: 'new'
   };
-  let filter: ReservationStatus | 'all' = 'all';
-  let selectedId: string | null = null;
+  type Filter = ReservationStatus | 'all' | 'upcoming';
+  const params = new URLSearchParams(location.search);
+  const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
+  const isFilter = (value: string | null): value is Filter => value === 'all' || value === 'upcoming' || (value || '') in labels;
+  let filter: Filter = isFilter(params.get('status')) ? params.get('status') as Filter : 'all';
+  let day = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : null;
+  let search = '';
+  let selectedId: string | null = params.get('id');
+  // Still to be made: not cancelled or completed, and not in the past
+  const isUpcoming = (record: Reservation) => !['cancelled', 'completed'].includes(record.status) && (record.date || '') >= today;
   const actionStatus = document.createElement('p');
   actionStatus.className = 'field__help';
   actionStatus.setAttribute('role', 'status');
   actionStatus.setAttribute('aria-live', 'polite');
   document.getElementById('closer-look')!.querySelector('.closer-look__actions')!.before(actionStatus);
 
+  // The sample requests in the HTML are added once, on the first visit, and never again after a delete
   function seedDemoRows() {
+    const flag = window.SodamConstants.keys.demoAdded;
+    if (window.SodamStorage.read(flag, false)) return;
+    window.SodamStorage.write(flag, true);
     if (store.all().length) return;
     const records = [...list.querySelectorAll<HTMLElement>('.reservation-card')].map((card): Reservation => {
       const date = card.querySelector('time')?.dateTime || '';
@@ -85,27 +97,39 @@
     const advance = panel.querySelector<HTMLElement>('[data-action="advance"]')!;
     advance.hidden = !next;
     if (next) set('advance-label', record.status === 'cancelled' ? 'Reopen request' : `Mark ${labels[next].toLowerCase()}`);
-    panel.querySelector<HTMLElement>('[data-action="cancel"]')!.hidden = ['completed', 'cancelled'].includes(record.status);
+    const finished = ['completed', 'cancelled'].includes(record.status);
+    panel.querySelector<HTMLElement>('[data-action="cancel"]')!.hidden = finished;
+    panel.querySelector<HTMLElement>('[data-action="delete"]')!.hidden = !finished;
     const digits = (record.phone || '').replace(/\D/g, '');
     const whatsapp = document.getElementById('look-whatsapp') as HTMLAnchorElement;
     const message = `Hello ${record.name || 'there'}, I’m contacting you from Sodam Pastry about your reservation ${record.id}.`;
     whatsapp.href = digits ? window.SodamWhatsApp.link(digits, message) : window.SodamWhatsApp.messageLink(message);
   }
+  const matches = (record: Reservation) => !search || [record.id, record.name, record.phone, record.email, record.pastryName]
+    .some(value => (value || '').toLowerCase().includes(search));
   function render() {
     const records = store.all().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-    const counts: Record<ReservationStatus | 'all', number> = { all: records.length, new: 0, confirmed: 0, 'deposit-paid': 0, ready: 0, completed: 0, cancelled: 0 };
-    records.forEach(record => { counts[record.status] = (counts[record.status] || 0) + 1; });
+    const counts: Record<Filter, number> = { all: records.length, upcoming: 0, new: 0, confirmed: 0, 'deposit-paid': 0, ready: 0, completed: 0, cancelled: 0 };
+    records.forEach(record => {
+      counts[record.status] = (counts[record.status] || 0) + 1;
+      if (isUpcoming(record)) counts.upcoming++;
+    });
     Object.entries(counts).forEach(([key, value]) => {
       const node = document.querySelector(`[data-count="${key}"]`);
       if (node) node.textContent = String(value);
       const stat = document.getElementById(`count-${key}`);
       if (stat) stat.textContent = String(value).padStart(2, '0');
     });
-    const visible = records.filter(record => filter === 'all' || record.status === filter);
+    const byDate = filter === 'upcoming' || Boolean(day);
+    const visible = records
+      .filter(record => filter === 'all' || (filter === 'upcoming' ? isUpcoming(record) : record.status === filter))
+      .filter(record => !day || record.date === day)
+      .filter(matches)
+      .sort((a, b) => (byDate ? `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`) : 0));
     list.replaceChildren();
     visible.forEach(record => {
       const card = document.createElement('li');
-      card.className = `reservation-card${record.status === 'new' ? ' is-new' : ''}`;
+      card.className = `reservation-card${record.status === 'new' ? ' is-new' : ''}${record.id === selectedId ? ' is-selected' : ''}`;
       card.dataset.id = record.id;
       card.dataset.status = record.status;
       const ref = document.createElement('p'); ref.className = 'reservation-card__ref'; ref.textContent = record.id;
@@ -122,41 +146,125 @@
       const foot = document.createElement('div'); foot.className = 'reservation-card__foot';
       const badge = document.createElement('span'); badge.className = `chip chip--status chip--${record.status}`; badge.textContent = labels[record.status] || 'New';
       const review = document.createElement('button'); review.className = 'link-button'; review.type = 'button'; review.dataset.action = 'review'; review.setAttribute('aria-controls', 'closer-look'); review.textContent = 'Review';
+      review.setAttribute('aria-label', `Review request ${record.id}, ${record.name || 'Customer'}`);
       foot.append(badge, review); card.append(ref, name, pastry, when, time, foot); list.append(card);
     });
     const empty = document.getElementById('empty-state')!;
     empty.hidden = visible.length > 0;
-    document.getElementById('list-label')!.textContent = `${filter === 'all' ? 'All reservations' : `${labels[filter]} reservations`} · Newest first`;
-    const selected = store.find(selectedId) || records[0];
+    const deleteCancelled = document.getElementById('delete-cancelled')!;
+    deleteCancelled.hidden = filter !== 'cancelled' || counts.cancelled === 0;
+    deleteCancelled.textContent = `Delete all cancelled · ${counts.cancelled}`;
+    const name = filter === 'all' ? 'All reservations' : filter === 'upcoming' ? 'Upcoming reservations' : `${labels[filter]} reservations`;
+    document.getElementById('list-label')!.textContent = `${name}${day ? ` · ${showDate(day)}` : ''} · ${byDate ? 'Soonest first' : 'Newest first'}`;
+    const dateFilter = document.getElementById('date-filter')!;
+    dateFilter.hidden = !day;
+    document.getElementById('date-filter-text')!.textContent = day ? `Only ${showDate(day)}` : '';
+    const selected = visible.find(record => record.id === selectedId) || visible[0] || null;
     selectedId = selected?.id || null;
+    list.querySelectorAll('.reservation-card').forEach(card => card.classList.toggle('is-selected', (card as HTMLElement).dataset.id === selectedId));
     renderPanel(selected);
   }
 
-  document.querySelectorAll<HTMLElement>('[data-filter]').forEach(button => button.addEventListener('click', () => {
-    filter = button.dataset.filter as ReservationStatus | 'all';
+  function paintFilters() {
     document.querySelectorAll<HTMLElement>('[data-filter]').forEach(item => {
-      const active = item === button;
+      const active = item.dataset.filter === filter;
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
+  }
+  // Keeps the address in step, so a reload or a shared link opens the same view
+  function remember() {
+    const next = new URLSearchParams();
+    if (filter !== 'all') next.set('status', filter);
+    if (day) next.set('date', day);
+    if (selectedId) next.set('id', selectedId);
+    const query = next.toString();
+    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+  }
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter as Filter;
+    paintFilters();
     render();
+    remember();
   }));
+  document.getElementById('reservation-search')!.addEventListener('input', event => {
+    search = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    render();
+  });
+  document.getElementById('date-filter-clear')!.addEventListener('click', () => {
+    day = null;
+    render();
+    remember();
+    document.getElementById('reservation-search')!.focus();
+  });
   list.addEventListener('click', event => {
     const button = (event.target as Element).closest('[data-action="review"]');
     if (!button) return;
     selectedId = button.closest<HTMLElement>('[data-id]')!.dataset.id!;
+    list.querySelectorAll('.reservation-card').forEach(card => card.classList.toggle('is-selected', (card as HTMLElement).dataset.id === selectedId));
     renderPanel(store.find(selectedId));
+    remember();
     document.getElementById('closer-look')!.focus();
   });
+  // ---------- Deleting: one finished reservation, or every cancelled one ----------
+  const dialog = document.getElementById('delete-dialog') as HTMLDialogElement;
+  const listStatus = document.createElement('p');
+  listStatus.className = 'field__help';
+  listStatus.setAttribute('role', 'status');
+  document.querySelector('.list-head')!.after(listStatus);
+  let pending: { ids: string[]; done: string; trigger: HTMLElement } | null = null;
+  function askToDelete(ids: string[], title: string, text: string, confirm: string, done: string, trigger: HTMLElement) {
+    if (!ids.length) return;
+    pending = { ids, done, trigger };
+    document.getElementById('delete-title')!.textContent = title;
+    document.getElementById('delete-text')!.textContent = text;
+    document.getElementById('confirm-delete')!.firstChild!.textContent = `${confirm} `;
+    listStatus.textContent = '';
+    dialog.showModal();
+  }
+  dialog.addEventListener('close', () => {
+    const job = pending;
+    pending = null;
+    if (!job) return;
+    if (dialog.returnValue !== 'remove') { job.trigger.focus(); return; }
+    try {
+      store.remove(job.ids); // saving re-draws the list
+      if (job.ids.includes(selectedId || '')) { selectedId = null; render(); }
+      remember();
+      listStatus.textContent = job.done;
+    } catch (error) {
+      listStatus.textContent = 'Could not delete in this browser. Please try again.';
+    }
+    (list.querySelector<HTMLElement>('[data-action="review"]') || document.getElementById('reservation-search')!).focus();
+  });
+  document.getElementById('delete-cancelled')!.addEventListener('click', event => {
+    const ids = store.all().filter(record => record.status === 'cancelled').map(record => record.id);
+    const many = ids.length === 1 ? 'the cancelled reservation' : `all ${ids.length} cancelled reservations`;
+    askToDelete(ids, `Delete ${many}?`,
+      'They will be removed from this browser for good, and the customers’ tracking links will no longer find them.',
+      ids.length === 1 ? 'Delete it' : `Delete all ${ids.length}`,
+      `${ids.length} cancelled ${ids.length === 1 ? 'reservation' : 'reservations'} deleted.`, event.currentTarget as HTMLElement);
+  });
+
   document.getElementById('closer-look')!.addEventListener('click', event => {
     const action = (event.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action;
-    const status = store.find(selectedId)?.status;
+    const record = store.find(selectedId);
+    if (action === 'delete' && record && ['completed', 'cancelled'].includes(record.status)) {
+      askToDelete([record.id], `Delete ${record.id}, ${record.name || 'Customer'}?`,
+        'It will be removed from this browser for good, and the customer’s tracking link will no longer find it.',
+        'Delete reservation', `Reservation ${record.id} deleted.`, event.target as HTMLElement);
+      return;
+    }
+    const status = record?.status;
     const next = action === 'cancel' ? 'cancelled' : action === 'advance' && status ? nextStatus[status] : undefined;
     if (!next) return;
     try {
-      store.update(selectedId, { status: next });
+      const id = selectedId;
+      store.update(id, { status: next });
       render();
-      actionStatus.textContent = `Reservation ${selectedId} marked ${labels[next].toLowerCase()}.`;
+      // The request may have left the list (another filter): keep showing it so the owner sees the change
+      if (selectedId !== id) { selectedId = id; renderPanel(store.find(id)); }
+      actionStatus.textContent = `Reservation ${id} marked ${labels[next].toLowerCase()}.`;
     } catch (error) {
       actionStatus.textContent = 'Could not update this reservation in the browser. Please try again.';
     }
@@ -168,22 +276,13 @@
   });
   document.addEventListener('sodam:data-changed', event => { if (!event.detail.key || event.detail.key === store.key) render(); });
 
-  const rules = document.getElementById('rules-form') as HTMLFormElement;
-  const ruleInputs = [...rules.querySelectorAll<HTMLInputElement>('input')];
-  const rulesStatus = document.getElementById('rules-status')!;
-  ruleInputs.forEach(input => { input.value = String(window.SodamConfig.get(input.name as 'dailyLimit')); });
-  rules.addEventListener('submit', event => {
-    event.preventDefault();
-    try {
-      const rule = (name: string) => Number(ruleInputs.find(input => input.name === name)!.value);
-      window.SodamConfig.setRules({ dailyLimit: rule('dailyLimit'), customCakeNoticeDays: rule('customCakeNoticeDays'), depositPercent: rule('depositPercent') });
-      rulesStatus.textContent = 'Saved. New reservations follow these rules.';
-    } catch (error) {
-      rulesStatus.textContent = (error as Error).message;
-    }
-    rulesStatus.hidden = false;
-  });
+  const strip = document.getElementById('rules-strip');
+  if (strip) {
+    const rule = window.SodamConfig.rules();
+    strip.textContent = `${rule.dailyLimit} ${rule.dailyLimit === 1 ? 'order' : 'orders'} a day · ${rule.depositPercent}% deposit`;
+  }
 
   seedDemoRows();
+  paintFilters();
   render();
 })();

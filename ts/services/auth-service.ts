@@ -13,8 +13,15 @@
   }
   function requireLogin(loginPath = 'login.html') {
     if (isAuthenticated()) return true;
-    location.replace(loginPath);
+    // Come back to this page after signing in
+    const page = location.pathname.split('/').pop();
+    location.replace(page && page !== 'login.html' ? `${loginPath}?next=${encodeURIComponent(page + location.search)}` : loginPath);
     return false;
   }
-  window.SodamAuth = { isAuthenticated, signIn, signOut, requireLogin };
+  /** The owner page to open after signing in: only a page of the studio itself. */
+  function nextPage() {
+    const next = new URLSearchParams(location.search).get('next') || '';
+    return /^[a-z-]+\.html(\?[\w=&%.-]*)?$/.test(next) && !next.startsWith('login') ? next : 'index.html';
+  }
+  window.SodamAuth = { isAuthenticated, signIn, signOut, requireLogin, nextPage };
 })();

@@ -375,6 +375,12 @@ fieldset.field {
   text-decoration: line-through;
 }
 
+/* The kitchen is closed: a day off or a holiday */
+.calendar__day.is-closed {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-taupe);
+}
+
 .calendar__day.is-full::after,
 .calendar__legend-dot {
   width: 5px;

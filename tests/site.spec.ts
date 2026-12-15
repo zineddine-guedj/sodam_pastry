@@ -20,6 +20,20 @@ for (const language of ['en', 'fr', 'ar']) {
   });
 }
 
+test('every owner page opens and fits the screen', async ({ page }) => {
+  await save(page, { creations: [creation('a', '2026-01-01')], reservations: [reservation('SD-123456')],
+    messages: [{ id: 'MSG-1', name: 'Hana', email: 'hana@example.com', message: 'Hello', createdAt: new Date().toISOString() }] });
+  await page.evaluate(() => sessionStorage.setItem('sodam:admin-session', 'active'));
+  for (const name of readdirSync('admin').filter(file => file.endsWith('.html') && file !== 'login.html')) {
+    await page.goto(`/admin/${name}`);
+    await expect(page, name).toHaveURL(new RegExp(name));
+    await expect(page.locator('h1'), name).toBeVisible();
+    await expect(page.locator('.studio-nav__link[aria-current="page"]'), name).toHaveCount(1);
+    const tooWide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(tooWide, name).toBeLessThanOrEqual(0);
+  }
+});
+
 test('the skip link goes to the content', async ({ page, browserName, isMobile }) => {
   test.skip(isMobile, 'for a keyboard');
   for (const name of ['/index.html', '/a/wrong/address.html']) {

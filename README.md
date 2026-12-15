@@ -29,15 +29,18 @@ Built with plain HTML, CSS, and TypeScript. The TypeScript in `ts/` compiles to 
 | Privacy | `privacy.html` |
 | Page not found | `404.html` |
 | Admin login | `admin/login.html` |
-| Admin creations | `admin/creations.html` |
+| Admin overview (dashboard) | `admin/index.html` |
 | Admin reservations | `admin/reservations.html` |
+| Admin creations | `admin/creations.html` |
+| Admin messages | `admin/messages.html` |
+| Admin reservation rules | `admin/rules.html` |
 
 ## Run locally with MAMP
 
 1. Open **MAMP → Settings → Server** and set the document root to this project folder.
 2. Start the MAMP servers. The default web server port is `8888`.
 3. Open `http://localhost:8888/` in your browser.
-4. The admin login page is at `http://localhost:8888/admin/login.html`.
+4. The owner studio is at `http://localhost:8888/admin/`. It asks to sign in first, then opens the page that was asked for.
 
 This project is front-end only, so MySQL is not required. You can also use VS Code Live Server instead. Serve the project through a local web server rather than opening the HTML files with `file://`.
 
@@ -60,7 +63,7 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 
 ### Tests
 
-`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. The tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's status changes, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
+`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. The tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's overview, reservations, messages and rules, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
 
 ## Project structure
 
@@ -99,6 +102,15 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 ### Scripts on each page
 
 `js/i18n/i18n.js` is in the `<head>`. At the end of the body, every page loads `constant`, `storage`, `config-service` and `main`, with `preferences` first on the public pages. Then come only the scripts that page needs, with its own `js/pages/…` file last. When a page script starts using another `window.*` object, add the `<script>` tag that creates it, before the page script. TypeScript cannot notice a missing tag.
+
+### Owner studio
+
+The admin pages share one frame: a side menu (a menu button on phones) with counters for new reservations and unread messages, kept up to date by `ts/components/admin-navbar.ts`. Its styles and the dashboard pieces (panels, number cards, small lists) are in `css/components/admin-shell.css`. The menu is copied into each admin page, so a new admin page needs its own `<li>` in all of them.
+
+- **Overview**: the numbers that need the owner, the next two weeks against the daily limit, requests waiting for a reply, the orders coming up, the latest messages, the rules and the collection.
+- **Reservations**: search, status filters, and `?status=`, `?date=` and `?id=` in the address, so the overview can open one day or one request. A cancelled or completed reservation can be deleted, and the "Cancelled" filter offers to delete them all, each time after a confirmation. Open ones must be cancelled first.
+- **Messages**: notes from the contact page, marked read when opened, answered by email.
+- **Reservation rules**: everything in "Reservation rules" below, with a preview of what customers see.
 
 ### Photos
 
@@ -169,13 +181,13 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 
 - **Creations** published in the admin are visible only in that same browser. Every other visitor sees an empty gallery and no creations on the home page.
 - **The daily limit** only counts reservations made in the same browser. The backend must count them for everyone.
-- **Reservations** and **contact messages** never reach the business. Contact messages have no admin page either.
+- **Reservations** and **contact messages** never reach the business. The owner sees them only when they were sent from the owner's own browser.
 - **Order tracking** (`track-order.html`) only finds orders sent from the same browser. The page says so. With the backend, look up the reference and phone number on the server and limit the number of tries.
 - **Photos** are resized and stored as text in `localStorage`, which typically holds about 5 MB per site.
 - **Inspiration photos** are limited to 5 per reservation (`maxPhotos` in `ts/pages/reserve-details.ts`).
 - **The privacy page** describes this browser storage. Update it when the backend receives the reservations.
 - **The admin login is a demo.** Any valid email and any non-empty password are accepted. Do not use it to protect real data.
-- **Demo reservations** are added automatically when the admin reservations list is empty.
+- **Demo reservations** are added once, on the first visit to the admin reservations page when the list is empty (`sodam:demo-added` remembers it), so they do not come back after a delete.
 
 | Data | Storage key |
 |---|---|
@@ -196,14 +208,17 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 | `customCakeNoticeDays` | 5 | Notice for the custom cakes category |
 | `noticeHours` | 48 | Notice for everything else. "48h" is also written in the page text. |
 | `depositPercent` | 30 | Shown to the customer, and asked for after the owner confirms. No payment is taken on the site. |
+| `timeSlots` | all three | The time windows offered: 10:00–12:00, 14:00–16:00, 16:00–18:00 (`timeSlots` in `ts/utils/constant.ts`). |
+| `closedWeekdays` | none | Days of the week without orders, as `Date.getDay()`: 0 is Sunday. |
+| `closedDates` | none | Holidays and other closed periods: `{ from, to, note }`. |
 
-The owner edits the first, second and fourth at the bottom of the admin reservations page. The defaults need the client's approval.
+The owner edits all of them except `noticeHours` in `admin/rules.html`. Closed days and the time windows also apply to the customer calendar in `reserve-details.html`. `SodamConfig.setRules()` checks the values and `closedReason()` says why a day is closed. The defaults need the client's approval.
 
 An order goes through `new` → `confirmed` → `deposit-paid` → `ready` → `completed`, or `cancelled`. The admin moves it one step at a time, and `thank-you.html?ref=…` shows the customer where it is.
 
 The reservation in progress is also saved when the visitor leaves the details or contact step, so "Back" loses nothing. `firstIncompletePage()` checks it again before the review.
 
-For the backend: `fullDays()` in `ts/services/reservations-service.ts` and the checks in `ts/utils/reservation-draft.ts` run in the browser only. Repeat the daily limit and notice checks on the server when a reservation is created.
+For the backend: `fullDays()` in `ts/services/reservations-service.ts` and the checks in `ts/utils/reservation-draft.ts` run in the browser only. Repeat the daily limit, notice, closed days and time window checks on the server when a reservation is created.
 
 ### Categories
 
@@ -217,7 +232,7 @@ The category list lives in `ts/utils/constant.ts`, with its type in `ts/types/mo
 
 ### Business settings
 
-The phone, WhatsApp number, email and hours are in `ts/services/config-service.ts`. Change them there and run `npm run build`. The rules saved in the admin replace the three defaults, in that browser only.
+The phone, WhatsApp number, email and hours are in `ts/services/config-service.ts`. Change them there and run `npm run build`. The rules saved in the admin replace the defaults, in that browser only.
 
 - The footer shows the phone number once it is no longer the placeholder.
 - The confirmation page shows "Message on WhatsApp" once `whatsappNumber` is filled in, for example `'213555123456'`.
@@ -232,7 +247,7 @@ The public pages come first: everything left to do is in [CHECKLIST.md](CHECKLIS
 
 - [ ] Shared database, image storage, and real admin authentication.
 - [ ] Daily limit, notice and order tracking checked on the server.
-- [ ] Notify the owner of each reservation and contact message, and add an admin inbox for messages.
+- [ ] Notify the owner of each reservation and contact message.
 - [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
 - [ ] Update the privacy page: reservations will no longer stay in the visitor's browser.
 - [ ] Optionally self-host the Google Fonts in `assets/fonts/`.

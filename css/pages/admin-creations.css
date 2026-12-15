@@ -1,16 +1,41 @@
 /* =========================================================
    Sodam Pastry · owner "Manage creations" page
    (css/pages/admin-creations.css)
-   Needs css/base/variables.css and the components:
-   admin-navbar, section-heading, forms, chips, modal, buttons.
-   Mobile-first. The tablet and desktop layouts are an assumption
-   (only the 390px frame was available): the list becomes 2 columns,
-   then wide one-line rows, and the cards get a comfortable max width.
+   Needs css/components/admin-shell.css and the components:
+   forms, chips, modal, buttons.
+   Mobile-first: the form, then the collection. The list becomes
+   2 columns on tablet, then wide one-line rows; from 1440px the
+   form and the collection sit side by side.
    ========================================================= */
 
-/* ---------- Page ---------- */
-.page-admin-creations .admin {
-  padding-bottom: var(--space-16);
+/* ---------- Page: form and collection ---------- */
+.creations-layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.creations-layout > .form-card,
+.creations-layout > .collection {
+  margin: 0;
+}
+
+.studio-main .form-card__title {
+  margin-bottom: var(--space-6);
+}
+
+.creation-row__title {
+  font-size: 1.375rem;
+}
+
+/* Rows sit inside a white panel: a soft background instead of a second border */
+.collection.panel .creation-row {
+  background: var(--color-bg);
+  border-color: transparent;
+}
+
+.collection.panel .creation-row.is-editing {
+  border-color: var(--color-line);
 }
 
 /* Form card while a creation is being edited */
@@ -211,11 +236,6 @@
 
 /* ---------- Desktop: comfortable width, wide one-line rows ---------- */
 @media (min-width: 1024px) {
-  .page-admin-creations .admin > .form-card,
-  .page-admin-creations .admin > .collection {
-    max-width: 56rem;
-  }
-
   .photo-previews {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -237,5 +257,27 @@
 
   .creation-row__actions .chip--status {
     margin-right: var(--space-2);
+  }
+}
+
+
+/* ---------- Wide screens: form and collection side by side ---------- */
+@media (min-width: 1440px) {
+  .creations-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .photo-previews {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Back to the two-line row: the column is narrower */
+  .creation-row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-areas:
+      "img  info"
+      "img  date"
+      "actions actions";
+    row-gap: var(--space-2);
   }
 }

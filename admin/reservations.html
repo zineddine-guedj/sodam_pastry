@@ -20,13 +20,11 @@
   <link rel="stylesheet" href="../css/base/reset.css">
   <link rel="stylesheet" href="../css/base/typography.css">
   <link rel="stylesheet" href="../css/components/buttons.css">
-  <link rel="stylesheet" href="../css/components/admin-navbar.css">
-  <link rel="stylesheet" href="../css/components/section-heading.css">
   <link rel="stylesheet" href="../css/components/chips.css">
-  <link rel="stylesheet" href="../css/components/cards.css">
-  <link rel="stylesheet" href="../css/components/tables.css">
-  <link rel="stylesheet" href="../css/components/footer.css">
   <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/admin-shell.css">
+  <link rel="stylesheet" href="../css/components/modal.css">
   <link rel="stylesheet" href="../css/pages/admin-reservations.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
@@ -34,82 +32,68 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ HEADER (owner studio) ============ -->
-  <header class="site-header site-header--admin">
-    <div class="container site-header__inner">
-      <a class="brand" href="../index.html" aria-label="Sodam Pastry, view the website">
-        <img class="brand__logo" src="../assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
-        <span class="brand__name">Owner Studio</span>
-      </a>
+  <div class="studio">
 
-      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
+    <!-- ============ SIDE MENU (a top bar with a menu button on mobile) ============ -->
+    <header class="studio-side">
+      <div class="studio-side__bar">
+        <a class="studio-brand" href="index.html" aria-label="Owner Studio overview">
+          <img class="studio-brand__logo" src="../assets/icons/logo.webp" alt="" width="48" height="48">
+          <span class="studio-brand__text">
+            <span class="studio-brand__name">Owner Studio</span>
+            <span class="studio-brand__sub">Sodam Pastry · <span lang="ko">소담</span></span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
 
-      <nav class="nav" id="site-nav" aria-label="Owner menu">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="creations.html">Creations</a></li>
-          <li><a class="nav__link" href="reservations.html" aria-current="page">Reservations</a></li>
-          <li><a class="nav__link" href="../index.html">View website</a></li>
-        </ul>
-        <!-- admin-navbar.js clears the "logged in" flag and goes back to login.html -->
-        <button class="btn btn--primary" type="button" id="sign-out">Sign out <span class="btn__arrow" aria-hidden="true">↗</span></button>
+      <nav class="studio-nav" id="site-nav" aria-label="Owner menu">
+        <div>
+          <p class="eyebrow studio-nav__group">Studio</p>
+          <ul class="studio-nav__list">
+            <li><a class="studio-nav__link" href="index.html"><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
+            <li><a class="studio-nav__link" href="reservations.html" aria-current="page"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="creations.html"><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
+            <li><a class="studio-nav__link" href="messages.html"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="rules.html"><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
+          </ul>
+        </div>
+        <div class="studio-nav__foot">
+          <a class="studio-nav__link" href="../index.html"><span class="studio-icon studio-icon--website" aria-hidden="true"></span> View the website</a>
+          <!-- admin-navbar.js clears the "signed in" flag and goes back to login.html -->
+          <button class="btn btn--secondary" type="button" id="sign-out">Sign out</button>
+        </div>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
-
-  <main id="main" tabindex="-1">
-    <div class="container admin">
-
-      <!-- Studio tabs -->
-      <nav class="studio-tabs" aria-label="Studio sections">
-        <a class="chip" href="creations.html">Creations</a>
-        <a class="chip is-active" href="reservations.html" aria-current="page">Reservations</a>
-        <span class="studio-tabs__label">Private studio</span>
-      </nav>
-
-      <!-- ============ PAGE INTRO ============ -->
-      <header class="section-heading">
-        <p class="eyebrow">The owner’s little studio</p>
-        <img class="section-heading__flower" src="../assets/icons/flower.svg" alt="" width="20" height="20">
-        <h1 class="section-heading__title" id="page-title">Sweet moments, waiting for you</h1>
-        <p class="section-heading__intro">Read each request, check the little details, then reach out personally to confirm.</p>
+    <main class="studio-main" id="main" tabindex="-1">
+      <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
+      <header class="studio-head">
+        <div class="studio-head__text">
+          <p class="eyebrow">Reservations</p>
+          <h1 class="studio-head__title" id="page-title">Sweet moments, waiting for you</h1>
+          <p class="studio-head__intro">Read each request, check the little details, then reach out personally to confirm.</p>
+        </div>
+        <div class="studio-head__actions">
+          <a class="btn btn--secondary" href="rules.html">Reservation rules <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
-      <!-- ============ SUMMARY NUMBERS ============ -->
-      <!-- admin-reservations.js recounts these from the saved reservations -->
-      <ul class="stats" aria-label="Reservation summary">
-        <li class="stat">
-          <span class="stat__number" id="count-new">02</span>
-          <span class="stat__label">New requests</span>
-        </li>
-        <li class="stat">
-          <span class="stat__number" id="count-confirmed">01</span>
-          <span class="stat__label">Confirmed</span>
-        </li>
-        <li class="stat">
-          <span class="stat__number" id="count-deposit-paid">00</span>
-          <span class="stat__label">Deposit paid</span>
-        </li>
-        <li class="stat">
-          <span class="stat__number" id="count-ready">00</span>
-          <span class="stat__label">Ready</span>
-        </li>
-        <li class="stat">
-          <span class="stat__number" id="count-completed">01</span>
-          <span class="stat__label">Completed</span>
-        </li>
-        <li class="stat">
-          <span class="stat__number" id="count-cancelled">01</span>
-          <span class="stat__label">Cancelled</span>
-        </li>
-      </ul>
+      <div class="toolbar">
+        <div class="search">
+          <label class="visually-hidden" for="reservation-search">Search reservations</label>
+          <input class="field__input" type="search" id="reservation-search" placeholder="Search a name, a reference, a phone…" autocomplete="off">
+        </div>
+        <!-- Shown when the page was opened for one day, from the overview -->
+        <p class="active-filter" id="date-filter" hidden><span id="date-filter-text"></span> <button type="button" id="date-filter-clear" aria-label="Show every day">×</button></p>
+        <p class="rules-strip" id="rules-strip"></p>
+      </div>
 
-      <!-- ============ FILTERS ============ -->
       <div class="chips" role="group" aria-label="Filter reservations by status">
         <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All · <span data-count="all">5</span></button>
+        <button class="chip" type="button" data-filter="upcoming" aria-pressed="false">Upcoming · <span data-count="upcoming">0</span></button>
         <button class="chip" type="button" data-filter="new" aria-pressed="false">New · <span data-count="new">2</span></button>
         <button class="chip" type="button" data-filter="confirmed" aria-pressed="false">Confirmed · <span data-count="confirmed">1</span></button>
         <button class="chip" type="button" data-filter="deposit-paid" aria-pressed="false">Deposit paid · <span data-count="deposit-paid">0</span></button>
@@ -117,220 +101,193 @@
         <button class="chip" type="button" data-filter="completed" aria-pressed="false">Completed · <span data-count="completed">1</span></button>
         <button class="chip" type="button" data-filter="cancelled" aria-pressed="false">Cancelled · <span data-count="cancelled">1</span></button>
       </div>
-
-      <p class="list-label" id="list-label" aria-live="polite">All reservations · Newest first</p>
-
-      <!-- ============ RESERVATIONS LIST ============ -->
-      <!-- Sample requests from the design. admin-reservations.js should build the list from
-           localStorage (reservations saved on reserve-review.html) and data/reservations.json. -->
-      <ul class="reservation-list" id="reservation-list">
-
-        <li class="reservation-card is-new" data-id="SD-0107" data-status="new">
-          <p class="reservation-card__ref">SD-0107</p>
-          <h2 class="reservation-card__name">Yasmine Benali</h2>
-          <div class="reservation-card__pastry">
-            <img class="reservation-card__img" src="../assets/images/fruit-cake.webp" alt="" width="72" height="72" loading="lazy">
-            <div>
-              <p class="reservation-card__title">Fruit &amp; Flower Cream Cake</p>
-              <p class="reservation-card__size">Medium · 6–8 servings</p>
-            </div>
-          </div>
-          <p class="reservation-card__date"><time datetime="2026-11-07">7 Nov 2026</time></p>
-          <p class="reservation-card__time">14:00–16:00</p>
-          <div class="reservation-card__foot">
-            <span class="chip chip--status chip--new">New</span>
-            <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0107, Yasmine Benali">Review</button>
-          </div>
-        </li>
-
-        <li class="reservation-card is-new" data-id="SD-0106" data-status="new">
-          <p class="reservation-card__ref">SD-0106</p>
-          <h2 class="reservation-card__name">Amira Haddad</h2>
-          <div class="reservation-card__pastry">
-            <img class="reservation-card__img" src="../assets/images/pavlova.webp" alt="" width="72" height="72" loading="lazy">
-            <div>
-              <p class="reservation-card__title">Individual Pavlova</p>
-              <p class="reservation-card__size">Box of 6 · 6 servings</p>
-            </div>
-          </div>
-          <p class="reservation-card__date"><time datetime="2026-11-06">6 Nov 2026</time></p>
-          <p class="reservation-card__time">10:00–12:00</p>
-          <div class="reservation-card__foot">
-            <span class="chip chip--status chip--new">New</span>
-            <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0106, Amira Haddad">Review</button>
-          </div>
-        </li>
-
-        <li class="reservation-card" data-id="SD-0105" data-status="confirmed">
-          <p class="reservation-card__ref">SD-0105</p>
-          <h2 class="reservation-card__name">Lina Meziane</h2>
-          <div class="reservation-card__pastry">
-            <img class="reservation-card__img" src="../assets/images/ribbon-cake.webp" alt="" width="72" height="72" loading="lazy">
-            <div>
-              <p class="reservation-card__title">Dome Cake</p>
-              <p class="reservation-card__size">Small · 4–6 servings</p>
-            </div>
-          </div>
-          <p class="reservation-card__date"><time datetime="2026-11-05">5 Nov 2026</time></p>
-          <p class="reservation-card__time">14:00–16:00</p>
-          <div class="reservation-card__foot">
-            <span class="chip chip--status chip--confirmed">Confirmed</span>
-            <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0105, Lina Meziane">Review</button>
-          </div>
-        </li>
-
-        <li class="reservation-card" data-id="SD-0104" data-status="completed">
-          <p class="reservation-card__ref">SD-0104</p>
-          <h2 class="reservation-card__name">Sarah Aït Ali</h2>
-          <div class="reservation-card__pastry">
-            <img class="reservation-card__img" src="../assets/images/dessert-box.webp" alt="" width="72" height="72" loading="lazy">
-            <div>
-              <p class="reservation-card__title">The Little Dessert Box</p>
-              <p class="reservation-card__size">Box of 8 · 4 servings</p>
-            </div>
-          </div>
-          <p class="reservation-card__date"><time datetime="2026-10-30">30 Oct 2026</time></p>
-          <p class="reservation-card__time">16:00–18:00</p>
-          <div class="reservation-card__foot">
-            <span class="chip chip--status chip--completed">Completed</span>
-            <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0104, Sarah Aït Ali">Review</button>
-          </div>
-        </li>
-
-        <li class="reservation-card" data-id="SD-0103" data-status="cancelled">
-          <p class="reservation-card__ref">SD-0103</p>
-          <h2 class="reservation-card__name">Nour Bensaïd</h2>
-          <div class="reservation-card__pastry">
-            <img class="reservation-card__img" src="../assets/images/ribbon-cake.webp" alt="" width="72" height="72" loading="lazy">
-            <div>
-              <p class="reservation-card__title">A Ribbon of Joy</p>
-              <p class="reservation-card__size">Medium · 6–8 servings</p>
-            </div>
-          </div>
-          <p class="reservation-card__date"><time datetime="2026-10-28">28 Oct 2026</time></p>
-          <p class="reservation-card__time">10:00–12:00</p>
-          <div class="reservation-card__foot">
-            <span class="chip chip--status chip--cancelled">Cancelled</span>
-            <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0103, Nour Bensaïd">Review</button>
-          </div>
-        </li>
-
-      </ul>
-
-      <!-- Empty state (UI kit). Shown by the script when a filter has no results. -->
-      <div class="empty-state" id="empty-state" hidden>
-        <img class="empty-state__icon" src="../assets/icons/inbox.svg" alt="" width="28" height="28">
-        <h2 class="empty-state__title">A quiet moment in the kitchen</h2>
-        <p>No new reservations yet. Your next little moment of joy will appear here.</p>
-        <button class="btn btn--secondary" type="button" id="view-all">View all reservations <span class="btn__arrow" aria-hidden="true">↗</span></button>
+      <div class="list-head">
+        <p class="list-label" id="list-label" aria-live="polite">All reservations · Newest first</p>
+        <!-- Shown with the "Cancelled" filter -->
+        <button class="link-button" type="button" id="delete-cancelled" data-action="delete" hidden>Delete all cancelled</button>
       </div>
 
-      <!-- ============ A CLOSER LOOK ============ -->
-      <!-- Sample request SD-0107. admin-reservations.js fills this panel when "Review" is pressed
-           (every field with an id) and moves focus here. -->
-      <section class="closer-look" id="closer-look" tabindex="-1" aria-labelledby="closer-title" aria-live="polite" data-id="SD-0107">
-        <header class="closer-look__head">
-          <h2 class="closer-look__title" id="closer-title">A closer look · <span id="look-ref">SD-0107</span></h2>
-          <span class="chip chip--status chip--new" id="look-status">New</span>
-        </header>
+      <div class="desk">
+        <div class="desk__list">
+          <!-- ============ RESERVATIONS LIST ============ -->
+          <!-- Sample requests from the design. admin-reservations.js should build the list from
+               localStorage (reservations saved on reserve-review.html) and data/reservations.json. -->
+          <ul class="reservation-list" id="reservation-list">
 
-        <div class="closer-look__block">
-          <h3 class="closer-look__label" id="look-name">Yasmine Benali</h3>
-          <p id="look-phone">+213 555 010 107</p>
-          <p id="look-email">No email given</p>
-          <p id="look-where">Delivery · 12 Rue des Jasmins</p>
-          <p id="look-area">Hydra, Algiers</p>
-          <p id="look-when">7 Nov 2026 · 14:00–16:00</p>
-        </div>
+            <li class="reservation-card is-new" data-id="SD-0107" data-status="new">
+              <p class="reservation-card__ref">SD-0107</p>
+              <h2 class="reservation-card__name">Yasmine Benali</h2>
+              <div class="reservation-card__pastry">
+                <img class="reservation-card__img" src="../assets/images/fruit-cake.webp" alt="" width="72" height="72" loading="lazy">
+                <div>
+                  <p class="reservation-card__title">Fruit &amp; Flower Cream Cake</p>
+                  <p class="reservation-card__size">Medium · 6–8 servings</p>
+                </div>
+              </div>
+              <p class="reservation-card__date"><time datetime="2026-11-07">7 Nov 2026</time></p>
+              <p class="reservation-card__time">14:00–16:00</p>
+              <div class="reservation-card__foot">
+                <span class="chip chip--status chip--new">New</span>
+                <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0107, Yasmine Benali">Review</button>
+              </div>
+            </li>
 
-        <div class="closer-look__block">
-          <h3 class="closer-look__label" id="look-pastry">Fruit &amp; Flower Cream Cake · Medium</h3>
-          <p id="look-servings">6–8 servings · 1 cake</p>
-          <p id="look-idea" hidden></p>
-          <p id="look-message">Message: “Happy birthday, Lina”</p>
-          <p id="look-allergies">No nuts, please. Blush flowers.</p>
-          <p id="look-photo">Inspiration photo: not added</p>
-          <ul class="closer-look__photos" id="look-photos" aria-label="Inspiration photos, select to download"></ul>
-        </div>
+            <li class="reservation-card is-new" data-id="SD-0106" data-status="new">
+              <p class="reservation-card__ref">SD-0106</p>
+              <h2 class="reservation-card__name">Amira Haddad</h2>
+              <div class="reservation-card__pastry">
+                <img class="reservation-card__img" src="../assets/images/pavlova.webp" alt="" width="72" height="72" loading="lazy">
+                <div>
+                  <p class="reservation-card__title">Individual Pavlova</p>
+                  <p class="reservation-card__size">Box of 6 · 6 servings</p>
+                </div>
+              </div>
+              <p class="reservation-card__date"><time datetime="2026-11-06">6 Nov 2026</time></p>
+              <p class="reservation-card__time">10:00–12:00</p>
+              <div class="reservation-card__foot">
+                <span class="chip chip--status chip--new">New</span>
+                <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0106, Amira Haddad">Review</button>
+              </div>
+            </li>
 
-        <aside class="notice" aria-label="Allergy reminder">
-          <img class="notice__icon" src="../assets/icons/heart.svg" alt="" width="20" height="20">
-          <div>
-            <p class="notice__title">Check allergy requirements before confirming</p>
-            <p>This request has no final quote. Discuss safe preparation, availability and delivery with <span id="look-first-name">Yasmine</span> first.</p>
+            <li class="reservation-card" data-id="SD-0105" data-status="confirmed">
+              <p class="reservation-card__ref">SD-0105</p>
+              <h2 class="reservation-card__name">Lina Meziane</h2>
+              <div class="reservation-card__pastry">
+                <img class="reservation-card__img" src="../assets/images/ribbon-cake.webp" alt="" width="72" height="72" loading="lazy">
+                <div>
+                  <p class="reservation-card__title">Dome Cake</p>
+                  <p class="reservation-card__size">Small · 4–6 servings</p>
+                </div>
+              </div>
+              <p class="reservation-card__date"><time datetime="2026-11-05">5 Nov 2026</time></p>
+              <p class="reservation-card__time">14:00–16:00</p>
+              <div class="reservation-card__foot">
+                <span class="chip chip--status chip--confirmed">Confirmed</span>
+                <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0105, Lina Meziane">Review</button>
+              </div>
+            </li>
+
+            <li class="reservation-card" data-id="SD-0104" data-status="completed">
+              <p class="reservation-card__ref">SD-0104</p>
+              <h2 class="reservation-card__name">Sarah Aït Ali</h2>
+              <div class="reservation-card__pastry">
+                <img class="reservation-card__img" src="../assets/images/dessert-box.webp" alt="" width="72" height="72" loading="lazy">
+                <div>
+                  <p class="reservation-card__title">The Little Dessert Box</p>
+                  <p class="reservation-card__size">Box of 8 · 4 servings</p>
+                </div>
+              </div>
+              <p class="reservation-card__date"><time datetime="2026-10-30">30 Oct 2026</time></p>
+              <p class="reservation-card__time">16:00–18:00</p>
+              <div class="reservation-card__foot">
+                <span class="chip chip--status chip--completed">Completed</span>
+                <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0104, Sarah Aït Ali">Review</button>
+              </div>
+            </li>
+
+            <li class="reservation-card" data-id="SD-0103" data-status="cancelled">
+              <p class="reservation-card__ref">SD-0103</p>
+              <h2 class="reservation-card__name">Nour Bensaïd</h2>
+              <div class="reservation-card__pastry">
+                <img class="reservation-card__img" src="../assets/images/ribbon-cake.webp" alt="" width="72" height="72" loading="lazy">
+                <div>
+                  <p class="reservation-card__title">A Ribbon of Joy</p>
+                  <p class="reservation-card__size">Medium · 6–8 servings</p>
+                </div>
+              </div>
+              <p class="reservation-card__date"><time datetime="2026-10-28">28 Oct 2026</time></p>
+              <p class="reservation-card__time">10:00–12:00</p>
+              <div class="reservation-card__foot">
+                <span class="chip chip--status chip--cancelled">Cancelled</span>
+                <button class="link-button" type="button" data-action="review" aria-controls="closer-look" aria-label="Review request SD-0103, Nour Bensaïd">Review</button>
+              </div>
+            </li>
+
+          </ul>
+
+          <!-- Empty state (UI kit). Shown by the script when a filter has no results. -->
+          <div class="empty-state" id="empty-state" hidden>
+            <img class="empty-state__icon" src="../assets/icons/inbox.svg" alt="" width="28" height="28">
+            <h2 class="empty-state__title">A quiet moment in the kitchen</h2>
+            <p>No new reservations yet. Your next little moment of joy will appear here.</p>
+            <button class="btn btn--secondary" type="button" id="view-all">View all reservations <span class="btn__arrow" aria-hidden="true">↗</span></button>
           </div>
-        </aside>
-
-        <div class="closer-look__actions">
-          <!-- admin-reservations.js sets the href with whatsapp.js (client's number + request number) -->
-          <a class="btn btn--primary" id="look-whatsapp" href="https://wa.me/213555010107" target="_blank" rel="noopener">Message on WhatsApp <span class="btn__arrow" aria-hidden="true">↗</span></a>
-          <!-- admin-reservations.js names this button after the next status -->
-          <button class="btn btn--secondary" type="button" data-action="advance"><span id="advance-label">Mark confirmed</span> <span class="btn__arrow" aria-hidden="true">↗</span></button>
-          <button class="btn btn--ghost" type="button" data-action="cancel">Cancel request</button>
         </div>
-      </section>
 
-      <!-- ============ RESERVATION RULES ============ -->
-      <section class="form-card" aria-labelledby="rules-title">
-        <h2 class="form-card__title" id="rules-title">Your reservation rules</h2>
-        <form id="rules-form">
-          <div class="rules">
-            <div class="field">
-              <label class="field__label" for="rule-limit">Orders per day</label>
-              <input class="field__input" type="number" id="rule-limit" name="dailyLimit" min="1" max="50" required aria-describedby="rule-limit-help">
-              <p class="field__help" id="rule-limit-help">Full days close in the calendar.</p>
-            </div>
-            <div class="field">
-              <label class="field__label" for="rule-custom">Custom cake notice, in days</label>
-              <input class="field__input" type="number" id="rule-custom" name="customCakeNoticeDays" min="2" max="60" required aria-describedby="rule-custom-help">
-              <p class="field__help" id="rule-custom-help">Everything else needs 48 hours.</p>
-            </div>
-            <div class="field">
-              <label class="field__label" for="rule-deposit">Deposit, in %</label>
-              <input class="field__input" type="number" id="rule-deposit" name="depositPercent" min="1" max="100" required aria-describedby="rule-deposit-help">
-              <p class="field__help" id="rule-deposit-help">Asked for after you confirm.</p>
-            </div>
+        <!-- ============ A CLOSER LOOK ============ -->
+        <!-- Sample request SD-0107. admin-reservations.js fills this panel when "Review" is pressed
+             (every field with an id) and moves focus here. -->
+        <section class="panel closer-look" id="closer-look" tabindex="-1" aria-labelledby="closer-title" aria-live="polite" data-id="SD-0107">
+          <header class="closer-look__head">
+            <h2 class="closer-look__title" id="closer-title">A closer look · <span id="look-ref">SD-0107</span></h2>
+            <span class="chip chip--status chip--new" id="look-status">New</span>
+          </header>
+
+          <div class="closer-look__block">
+            <h3 class="closer-look__label" id="look-name">Yasmine Benali</h3>
+            <p id="look-phone">+213 555 010 107</p>
+            <p id="look-email">No email given</p>
+            <p id="look-where">Delivery · 12 Rue des Jasmins</p>
+            <p id="look-area">Hydra, Algiers</p>
+            <p id="look-when">7 Nov 2026 · 14:00–16:00</p>
           </div>
-          <button class="btn btn--secondary" type="submit">Save rules</button>
-          <p class="form-success" id="rules-status" role="status" hidden></p>
-        </form>
-      </section>
 
-    </div>
-  </main>
+          <div class="closer-look__block">
+            <h3 class="closer-look__label" id="look-pastry">Fruit &amp; Flower Cream Cake · Medium</h3>
+            <p id="look-servings">6–8 servings · 1 cake</p>
+            <p id="look-idea" hidden></p>
+            <p id="look-message">Message: “Happy birthday, Lina”</p>
+            <p id="look-allergies">No nuts, please. Blush flowers.</p>
+            <p id="look-photo">Inspiration photo: not added</p>
+            <ul class="closer-look__photos" id="look-photos" aria-label="Inspiration photos, select to download"></ul>
+          </div>
 
-  <!-- ============ FOOTER (owner studio) ============ -->
-  <footer class="site-footer site-footer--admin">
-    <div class="container">
-      <div class="site-footer__top">
-        <a class="brand brand--footer" href="../index.html" aria-label="Sodam Pastry, view the website">
-          <img class="brand__logo" src="../assets/icons/logo.webp" alt="" width="64" height="64">
-          <span>
-            <span class="site-footer__title">A Quiet Abundance of Joy</span>
-            <span class="site-footer__sub">Owner studio · Algiers</span>
-          </span>
-        </a>
+          <aside class="notice" aria-label="Allergy reminder">
+            <img class="notice__icon" src="../assets/icons/heart.svg" alt="" width="20" height="20">
+            <div>
+              <p class="notice__title">Check allergy requirements before confirming</p>
+              <p>This request has no final quote. Discuss safe preparation, availability and delivery with <span id="look-first-name">Yasmine</span> first.</p>
+            </div>
+          </aside>
 
-        <div class="site-footer__links">
-          <a href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener">Instagram · @sodam_pastry ↗</a>
-          <p>Private workspace · Sodam Pastry</p>
-        </div>
+          <div class="closer-look__actions">
+            <!-- admin-reservations.js sets the href with whatsapp.js (client's number + request number) -->
+            <a class="btn btn--primary" id="look-whatsapp" href="https://wa.me/213555010107" target="_blank" rel="noopener">Message on WhatsApp <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            <!-- admin-reservations.js names this button after the next status -->
+            <button class="btn btn--secondary" type="button" data-action="advance"><span id="advance-label">Mark confirmed</span> <span class="btn__arrow" aria-hidden="true">↗</span></button>
+            <button class="btn btn--ghost" type="button" data-action="cancel">Cancel request</button>
+            <!-- Only for cancelled and completed reservations -->
+            <button class="btn btn--ghost" type="button" data-action="delete" hidden>Delete reservation</button>
+          </div>
+        </section>
       </div>
+    </main>
+  </div>
 
-      <div class="site-footer__bottom">
-        <small>© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
-        <p class="site-footer__script">a little sweetness, a little joy.</p>
+  <!-- ============ DELETE CONFIRMATION (UI kit modal) ============ -->
+  <!-- admin-reservations.js writes the title and the text: one reservation, or all the cancelled ones -->
+  <dialog class="modal" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+    <form method="dialog" class="modal__box">
+      <button class="modal__close" type="submit" value="keep" aria-label="Close">×</button>
+      <p class="eyebrow">A little pause</p>
+      <h2 class="modal__title" id="delete-title">Delete this reservation?</h2>
+      <p id="delete-text">It will be removed from this browser for good, and the customer’s tracking link will no longer find it.</p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" type="submit" value="keep">Keep it <span class="btn__arrow" aria-hidden="true">↗</span></button>
+        <button class="btn btn--primary" type="submit" value="remove" id="confirm-delete">Delete <span class="btn__arrow" aria-hidden="true">↗</span></button>
       </div>
-    </div>
-  </footer>
+    </form>
+  </dialog>
+
   <script src="../js/utils/constant.js" defer></script>
   <script src="../js/utils/storage.js" defer></script>
   <script src="../js/services/config-service.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/utils/format.js" defer></script>
+  <script src="../js/services/auth-service.js" defer></script>
   <script src="../js/utils/validator.js" defer></script>
   <script src="../js/utils/whatsapp.js" defer></script>
-  <script src="../js/services/auth-service.js" defer></script>
   <script src="../js/services/creations-service.js" defer></script>
   <script src="../js/services/reservations-service.js" defer></script>
   <script src="../js/components/admin-navbar.js" defer></script>

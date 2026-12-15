@@ -5,7 +5,8 @@
     keys: Object.freeze({
       creations: 'sodam:creations', reservations: 'sodam:reservations',
       messages: 'sodam:messages', reservationDraft: 'sodam:reservation-draft',
-      adminSession: 'sodam:admin-session', lastReservation: 'sodam:last-reservation', config: 'sodam:config'
+      adminSession: 'sodam:admin-session', lastReservation: 'sodam:last-reservation', config: 'sodam:config',
+      demoAdded: 'sodam:demo-added'
     }),
     categories: Object.freeze({
       pavlova: 'Pavlova', 'dome-cakes': 'Dome cakes', 'custom-cakes': 'Custom cakes',
@@ -13,6 +14,7 @@
       cookies: 'Cookies & brownies', 'dessert-boxes': 'Dessert boxes', seasonal: 'Seasonal'
     }),
     categoriesByPiece: Object.freeze<CreationCategory[]>(['choux', 'macarons', 'cookies']),
+    timeSlots: Object.freeze(['10:00-12:00', '14:00-16:00', '16:00-18:00']),
     reservationStatuses: Object.freeze({
       new: 'New', confirmed: 'Confirmed', 'deposit-paid': 'Deposit paid', ready: 'Ready', completed: 'Completed', cancelled: 'Cancelled'
     })

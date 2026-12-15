@@ -1,7 +1,7 @@
 (function () {
   const form = document.getElementById('login-form');
   if (!form) return;
-  if (window.SodamAuth.isAuthenticated()) { location.replace('creations.html'); return; }
+  if (window.SodamAuth.isAuthenticated()) { location.replace(window.SodamAuth.nextPage()); return; }
   const email = document.getElementById('owner-email') as HTMLInputElement;
   const password = document.getElementById('owner-password') as HTMLInputElement;
   const error = document.getElementById('login-error')!;
@@ -22,6 +22,6 @@
     if (!emailValid || !passwordValid) { (emailValid ? password : email).focus(); return; }
     // Demo-only access: any valid email and non-empty password is accepted.
     if (!window.SodamAuth.signIn(email.value, password.value)) { error.hidden = false; return; }
-    location.href = 'creations.html';
+    location.href = window.SodamAuth.nextPage();
   });
 })();

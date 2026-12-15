@@ -20,6 +20,8 @@
   function dateProblem(draft: ReservationDraftData) {
     if (!draft.date || !draft.time) return 'missing';
     if (new Date(`${draft.date}T${draft.time.slice(0, 5)}:00`) < earliestStart(draft)) return 'notice';
+    if (window.SodamConfig.closedReason(draft.date)) return 'closed';
+    if (!window.SodamConfig.get('timeSlots').includes(draft.time)) return 'time';
     return window.ReservationsStore.fullDays().has(draft.date) ? 'full' : null;
   }
   /** Page of the first step that still needs attention, or null when the draft is complete. */

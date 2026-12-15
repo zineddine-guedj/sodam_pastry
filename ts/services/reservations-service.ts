@@ -24,6 +24,7 @@
     saveAll(items); return updated;
   }
   function find(id: string | null | undefined) { return all().find(item => item.id === id) || null; }
+  function remove(ids: string[]) { saveAll(all().filter(item => !ids.includes(item.id))); }
   // Only sees reservations made in this browser. The backend has to answer this for all customers.
   function fullDays() {
     const orders = new Map<string, number>();
@@ -33,5 +34,5 @@
     const limit = window.SodamConfig.get('dailyLimit');
     return new Set([...orders].filter(([, count]) => count >= limit).map(([date]) => date));
   }
-  window.ReservationsStore = { all, create, update, find, saveAll, fullDays, key: KEY };
+  window.ReservationsStore = { all, create, update, find, remove, saveAll, fullDays, key: KEY };
 })();

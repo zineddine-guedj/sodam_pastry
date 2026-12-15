@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-fixed-language="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservation rules · Owner Studio · Sodam Pastry</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/icons/favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/favicon/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+
+  <script src="../js/i18n/i18n.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base/variables.css">
+  <link rel="stylesheet" href="../css/base/reset.css">
+  <link rel="stylesheet" href="../css/base/typography.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/chips.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/admin-shell.css">
+  <link rel="stylesheet" href="../css/pages/admin-rules.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="page-admin page-admin-rules">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="studio">
+
+    <!-- ============ SIDE MENU (a top bar with a menu button on mobile) ============ -->
+    <header class="studio-side">
+      <div class="studio-side__bar">
+        <a class="studio-brand" href="index.html" aria-label="Owner Studio overview">
+          <img class="studio-brand__logo" src="../assets/icons/logo.webp" alt="" width="48" height="48">
+          <span class="studio-brand__text">
+            <span class="studio-brand__name">Owner Studio</span>
+            <span class="studio-brand__sub">Sodam Pastry · <span lang="ko">소담</span></span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="studio-nav" id="site-nav" aria-label="Owner menu">
+        <div>
+          <p class="eyebrow studio-nav__group">Studio</p>
+          <ul class="studio-nav__list">
+            <li><a class="studio-nav__link" href="index.html"><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
+            <li><a class="studio-nav__link" href="reservations.html"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="creations.html"><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
+            <li><a class="studio-nav__link" href="messages.html"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="rules.html" aria-current="page"><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
+          </ul>
+        </div>
+        <div class="studio-nav__foot">
+          <a class="studio-nav__link" href="../index.html"><span class="studio-icon studio-icon--website" aria-hidden="true"></span> View the website</a>
+          <!-- admin-navbar.js clears the "signed in" flag and goes back to login.html -->
+          <button class="btn btn--secondary" type="button" id="sign-out">Sign out</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="studio-main" id="main" tabindex="-1">
+      <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
+      <header class="studio-head">
+        <div class="studio-head__text">
+          <p class="eyebrow">Reservations</p>
+          <h1 class="studio-head__title" id="page-title">Reservation rules</h1>
+          <p class="studio-head__intro">Decide how many orders you take, how early people must book, and when the kitchen rests. The reservation calendar follows these rules as soon as you save.</p>
+        </div>
+      </header>
+
+      <form class="rules-layout" id="rules-form" novalidate>
+        <div class="rules-main">
+
+          <section class="panel" aria-labelledby="capacity-title">
+            <h2 class="panel__title" id="capacity-title">How many orders</h2>
+            <p class="panel__sub">A day closes in the calendar once it has this many orders. Cancelled ones do not count.</p>
+            <div class="field">
+              <label class="field__label" for="rule-limit">Orders per day</label>
+              <div class="stepper-input">
+                <button class="stepper-input__btn" type="button" data-step="-1" aria-controls="rule-limit" aria-label="One less">−</button>
+                <input class="field__input" type="number" id="rule-limit" name="dailyLimit" min="1" max="50" step="1" required inputmode="numeric" aria-describedby="rule-limit-help">
+                <button class="stepper-input__btn" type="button" data-step="1" aria-controls="rule-limit" aria-label="One more">+</button>
+                <span class="stepper-input__unit" aria-hidden="true">a day</span>
+              </div>
+              <p class="field__help" id="rule-limit-help">From 1 to 50.</p>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="notice-title">
+            <h2 class="panel__title" id="notice-title">How early</h2>
+            <p class="panel__sub">Everything needs at least 48 hours. This one is written in the texts of the website, so it stays as it is for now.</p>
+            <div class="field">
+              <label class="field__label" for="rule-custom">Custom cake notice</label>
+              <div class="stepper-input">
+                <button class="stepper-input__btn" type="button" data-step="-1" aria-controls="rule-custom" aria-label="One less">−</button>
+                <input class="field__input" type="number" id="rule-custom" name="customCakeNoticeDays" min="2" max="60" step="1" required inputmode="numeric" aria-describedby="rule-custom-help">
+                <button class="stepper-input__btn" type="button" data-step="1" aria-controls="rule-custom" aria-label="One more">+</button>
+                <span class="stepper-input__unit" aria-hidden="true">days</span>
+              </div>
+              <p class="field__help" id="rule-custom-help">From 2 to 60 days. A custom cake needs time to plan.</p>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="deposit-title">
+            <h2 class="panel__title" id="deposit-title">Deposit</h2>
+            <p class="panel__sub">Asked for once you have confirmed the order and its price.</p>
+            <div class="field">
+              <label class="field__label" for="rule-deposit">Deposit</label>
+              <div class="stepper-input">
+                <button class="stepper-input__btn" type="button" data-step="-1" aria-controls="rule-deposit" aria-label="One less">−</button>
+                <input class="field__input" type="number" id="rule-deposit" name="depositPercent" min="0" max="100" step="1" required inputmode="numeric" aria-describedby="rule-deposit-help">
+                <button class="stepper-input__btn" type="button" data-step="1" aria-controls="rule-deposit" aria-label="One more">+</button>
+                <span class="stepper-input__unit" aria-hidden="true">%</span>
+              </div>
+              <p class="field__help" id="rule-deposit-help">From 0 to 100%. 0 means no deposit.</p>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="slots-title">
+            <h2 class="panel__title" id="slots-title">Time windows</h2>
+            <p class="panel__sub" id="slots-help">The windows customers can choose. Keep at least one open.</p>
+            <ul class="slot-list" role="group" aria-labelledby="slots-title" aria-describedby="slots-help">
+              <li class="switch-row">
+                <span class="switch-row__text" id="slot-0">10:00–12:00</span>
+                <label class="switch">
+                  <input type="checkbox" role="switch" name="timeSlots" value="10:00-12:00" aria-labelledby="slot-0">
+                  <span class="switch__track" aria-hidden="true"></span>
+                </label>
+              </li>
+              <li class="switch-row">
+                <span class="switch-row__text" id="slot-1">14:00–16:00</span>
+                <label class="switch">
+                  <input type="checkbox" role="switch" name="timeSlots" value="14:00-16:00" aria-labelledby="slot-1">
+                  <span class="switch__track" aria-hidden="true"></span>
+                </label>
+              </li>
+              <li class="switch-row">
+                <span class="switch-row__text" id="slot-2">16:00–18:00</span>
+                <label class="switch">
+                  <input type="checkbox" role="switch" name="timeSlots" value="16:00-18:00" aria-labelledby="slot-2">
+                  <span class="switch__track" aria-hidden="true"></span>
+                </label>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel" aria-labelledby="weekdays-title">
+            <h2 class="panel__title" id="weekdays-title">Days off each week</h2>
+            <p class="panel__sub" id="weekdays-help">No orders on the days you choose, every week.</p>
+            <div class="chips" role="group" aria-labelledby="weekdays-title" aria-describedby="weekdays-help">
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="1">
+                <span class="chip">Monday</span>
+              </label>
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="2">
+                <span class="chip">Tuesday</span>
+              </label>
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="3">
+                <span class="chip">Wednesday</span>
+              </label>
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="4">
+                <span class="chip">Thursday</span>
+              </label>
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="5">
+                <span class="chip">Friday</span>
+              </label>
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="6">
+                <span class="chip">Saturday</span>
+              </label>
+              <label class="chip-radio">
+                <input type="checkbox" name="closedWeekdays" value="0">
+                <span class="chip">Sunday</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="closed-title">
+            <h2 class="panel__title" id="closed-title">Closed dates</h2>
+            <p class="panel__sub">Holidays, a trip, a full week of weddings: no orders on these days. Past dates leave the list by themselves.</p>
+            <div class="closed-add">
+              <div class="field">
+                <label class="field__label" for="closed-from">From</label>
+                <input class="field__input" type="date" id="closed-from">
+              </div>
+              <div class="field">
+                <label class="field__label" for="closed-to">To · optional</label>
+                <input class="field__input" type="date" id="closed-to" aria-describedby="closed-to-help">
+                <p class="field__help" id="closed-to-help">Leave empty for a single day.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="closed-note">Note · optional</label>
+                <input class="field__input" type="text" id="closed-note" maxlength="60" placeholder="Eid holidays">
+              </div>
+              <button class="btn btn--secondary" type="button" id="closed-add">Add closed dates</button>
+            </div>
+            <p class="field__message" id="closed-message" role="alert" hidden></p>
+            <ul class="closed-list" id="closed-list" aria-label="Closed dates"></ul>
+            <p class="panel__empty" id="closed-empty">No closed dates. The kitchen is open on every day that is not a day off.</p>
+          </section>
+        </div>
+
+        <aside class="panel rules-preview" aria-labelledby="preview-title">
+          <h2 class="panel__title" id="preview-title">What customers see</h2>
+          <p class="panel__sub">With the rules on this page, saved or not.</p>
+          <ul class="rules-preview__lines" id="preview-lines"></ul>
+          <div class="mini-calendar" id="preview-calendar" aria-label="The next five weeks"></div>
+          <ul class="capacity-legend" aria-label="Legend">
+            <li><span class="capacity-legend__swatch is-open" aria-hidden="true"></span> Open</li>
+            <li><span class="capacity-legend__swatch is-full" aria-hidden="true"></span> Full</li>
+            <li><span class="capacity-legend__swatch is-closed" aria-hidden="true"></span> Closed</li>
+          </ul>
+        </aside>
+
+        <div class="savebar" id="savebar">
+          <p class="savebar__status" id="rules-status" role="status">All changes are saved.</p>
+          <div class="savebar__actions">
+            <button class="btn btn--ghost" type="button" id="rules-undo" disabled>Undo changes</button>
+            <button class="btn btn--primary" type="submit">Save rules <span class="btn__arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="../js/utils/constant.js" defer></script>
+  <script src="../js/utils/storage.js" defer></script>
+  <script src="../js/services/config-service.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/utils/format.js" defer></script>
+  <script src="../js/services/auth-service.js" defer></script>
+  <script src="../js/services/reservations-service.js" defer></script>
+  <script src="../js/components/admin-navbar.js" defer></script>
+  <script src="../js/pages/admin-rules.js" defer></script>
+</body>
+</html>

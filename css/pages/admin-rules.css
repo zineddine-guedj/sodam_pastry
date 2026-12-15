@@ -1,0 +1,332 @@
+/* =========================================================
+   Sodam Pastry · owner reservation rules (css/pages/admin-rules.css)
+   Needs css/components/admin-shell.css, forms.css and chips.css.
+   One column of rule panels; the "What customers see" preview sits
+   beside them on wide screens. The save bar stays at the bottom.
+   ========================================================= */
+
+.rules-layout {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.rules-main {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.rules-main .panel__sub {
+  margin-bottom: var(--space-5);
+}
+
+.rules-main .field {
+  margin-bottom: 0;
+}
+
+
+/* ---------- Number with − and + ---------- */
+.stepper-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepper-input .field__input {
+  width: 5.5rem;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.stepper-input .field__input::-webkit-inner-spin-button,
+.stepper-input .field__input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.stepper-input__btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  font-size: 1.25rem;
+  color: var(--color-text);
+  border: var(--border-gold);
+  border-radius: 50%;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.stepper-input__btn:hover {
+  background: var(--color-surface-strong);
+}
+
+.stepper-input__unit {
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+
+/* ---------- Time windows ---------- */
+.slot-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.slot-list .switch-row {
+  padding: var(--space-3) 0;
+}
+
+.slot-list .switch-row + .switch-row {
+  border-top: var(--border-card);
+}
+
+.slot-list .switch-row__text {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+
+/* ---------- Closed dates ---------- */
+.closed-add {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.closed-add .field {
+  margin: 0;
+}
+
+.closed-add .btn {
+  justify-self: start;
+}
+
+
+.closed-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-6);
+}
+
+.closed-list:empty {
+  display: none;
+}
+
+.closed-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.closed-list__item + .closed-list__item {
+  margin-top: var(--space-2);
+}
+
+.closed-list__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.closed-list__when {
+  font-weight: var(--fw-semibold);
+}
+
+.closed-list__note {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.rules-main .panel__empty {
+  margin-top: var(--space-6);
+}
+
+#closed-message {
+  margin-top: var(--space-3);
+}
+
+
+/* ---------- What customers see ---------- */
+.rules-preview {
+  background: var(--color-surface-soft);
+  border-color: var(--color-line);
+}
+
+.rules-preview__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-6);
+  padding-inline-start: var(--space-5);
+  font-size: var(--fs-body);
+  list-style: disc;
+}
+
+.rules-preview__lines li::marker {
+  color: var(--color-rosewood);
+}
+
+.mini-calendar__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.mini-calendar__caption {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-small);
+  text-align: start;
+  color: var(--color-text-muted);
+}
+
+.mini-calendar__table th {
+  padding-bottom: var(--space-1);
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-label);
+}
+
+.mini-calendar__table abbr {
+  text-decoration: none;
+}
+
+.mini-calendar__day {
+  height: 2.25rem;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: 8px;
+}
+
+.mini-calendar__day.is-past {
+  color: var(--color-taupe);
+  font-weight: var(--fw-regular);
+  background: transparent;
+  border-color: transparent;
+}
+
+.mini-calendar__day.is-closed {
+  color: var(--color-text-muted);
+  background: repeating-linear-gradient(135deg, var(--color-beige) 0 2px, var(--color-surface-soft) 2px 5px);
+  border-color: var(--color-beige);
+}
+
+.mini-calendar__day.is-full {
+  color: var(--color-white);
+  background: var(--color-rosewood);
+  border-color: var(--color-rosewood);
+}
+
+.mini-calendar__day.is-today {
+  outline: 2px solid var(--color-line);
+  outline-offset: -2px;
+}
+
+
+/* ---------- Save bar: at the end of the form, and stuck to the bottom of the screen while changes wait ---------- */
+.savebar.is-dirty {
+  position: sticky;
+}
+
+.savebar {
+  position: relative;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-inline: calc(var(--container-pad) * -1);
+  padding: var(--space-4) var(--container-pad);
+  background: var(--color-bg);
+  border-top: var(--border-card);
+}
+
+.savebar.is-dirty {
+  background: var(--color-blush);
+  border-top: var(--border-gold);
+}
+
+.savebar__status {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.savebar.is-dirty .savebar__status {
+  color: var(--color-text-accent-strong);
+  font-weight: var(--fw-semibold);
+}
+
+.savebar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .rules-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  /* Two by two, then the longer panels take the whole row */
+  .rules-main > section:nth-child(n + 5) {
+    grid-column: 1 / -1;
+  }
+
+  /* From and To side by side, then the note and the button */
+  .closed-add {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .closed-add .field:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .savebar {
+    margin-inline: 0;
+    padding-inline: var(--space-6);
+    border: var(--border-card);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .rules-layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--space-6);
+  }
+
+  .rules-preview {
+    position: sticky;
+    top: var(--space-6);
+  }
+
+  .savebar {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1440px) {
+  .rules-layout {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+  }
+}

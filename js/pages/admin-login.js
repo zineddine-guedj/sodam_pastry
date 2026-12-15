@@ -4,7 +4,7 @@
     if (!form)
         return;
     if (window.SodamAuth.isAuthenticated()) {
-        location.replace('creations.html');
+        location.replace(window.SodamAuth.nextPage());
         return;
     }
     const email = document.getElementById('owner-email');
@@ -33,6 +33,6 @@
             error.hidden = false;
             return;
         }
-        location.href = 'creations.html';
+        location.href = window.SodamAuth.nextPage();
     });
 })();

@@ -3,45 +3,17 @@
    (css/pages/admin-reservations.css)
    Needs css/base/variables.css and the components:
    admin-navbar, section-heading, chips, cards, buttons.
-   Mobile-first. The tablet and desktop layouts are an assumption
-   (only the 390px frame was available): stats in one row,
-   reservation cards in 2 columns, and the "closer look" panel
-   keeps a comfortable width.
+   Mobile-first: cards one under the other, then one row per
+   reservation from 768px. From 1200px the "closer look" panel
+   sits beside the list (see .desk in admin-shell.css).
    ========================================================= */
 
-/* ---------- Page ---------- */
-.page-admin-reservations .admin {
-  padding-bottom: var(--space-16);
-}
-
-
-/* ---------- Summary numbers ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
-  margin: 0 0 var(--space-8);
-  padding: 0;
-  list-style: none;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 7.5rem;
-  padding: var(--space-5) var(--space-6);
-  background: var(--color-surface-soft);
-  border-radius: var(--radius-lg);
-}
-
-.stat__number {
-  font-family: var(--font-serif);
-  font-size: 2.5rem;
-  font-weight: var(--fw-regular);
-  line-height: 1;
-  color: var(--color-text-accent);
+/* ---------- Toolbar ---------- */
+.rules-strip {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
 }
 
 
@@ -50,8 +22,17 @@
   margin-bottom: var(--space-5);
 }
 
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
 .list-label {
-  margin: 0 0 var(--space-6);
+  margin: 0;
 }
 
 
@@ -99,7 +80,7 @@
 
 .reservation-card__name {
   margin-top: var(--space-2);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
@@ -190,12 +171,7 @@
 
 /* ---------- A closer look (details panel) ---------- */
 .closer-look {
-  margin-top: var(--space-10);
-  padding: var(--space-6) var(--space-6) var(--space-8);
-  background: var(--color-surface);
-  border: var(--border-card);
-  border-radius: var(--radius-lg);
-  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  scroll-margin-top: calc(4.25rem + var(--space-4));
 }
 
 .closer-look:focus {
@@ -274,32 +250,66 @@
 }
 
 
-/* ---------- Reservation rules ---------- */
-.rules {
-  display: grid;
-  gap: 0 var(--space-5);
-  align-items: start;
-  margin-bottom: var(--space-6);
-}
-
-
-/* ---------- Tablet ---------- */
+/* ---------- Tablet: one row per reservation ---------- */
 @media (min-width: 768px) {
-  .rules {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .stats {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .reservation-list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-3);
   }
 
-  .closer-look {
-    padding: var(--space-8) var(--space-8) var(--space-10);
+  /* Photo | reference, name, pastry | date, time, status */
+  .reservation-card {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "img ref  date"
+      "img name time"
+      "img info foot";
+    gap: var(--space-1) var(--space-5);
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .reservation-card__pastry {
+    display: contents;
+  }
+
+  .reservation-card__img {
+    grid-area: img;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .reservation-card__pastry > div {
+    grid-area: info;
+  }
+
+  .reservation-card__size {
+    margin: 0;
+  }
+
+  .reservation-card__ref { grid-area: ref; }
+
+  .reservation-card__name {
+    grid-area: name;
+    margin: 0;
+    font-size: 1.375rem;
+  }
+
+  .reservation-card__date,
+  .reservation-card__time {
+    margin: 0;
+    text-align: end;
+  }
+
+  .reservation-card__date { grid-area: date; }
+  .reservation-card__time { grid-area: time; }
+
+  .reservation-card__foot {
+    grid-area: foot;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin: 0;
   }
 
   .closer-look__block p {
@@ -308,13 +318,17 @@
 }
 
 
-/* ---------- Desktop ---------- */
-@media (min-width: 1024px) {
-  .closer-look {
-    max-width: 48rem;
+/* ---------- Phones: the status filters scroll sideways on one line ---------- */
+@media (max-width: 767px) {
+  .page-admin-reservations .chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--container-pad) * -1);
+    padding: 0 var(--container-pad) var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .reservation-card__name {
-    font-size: 1.875rem;
+  .page-admin-reservations .chips .chip {
+    flex: none;
   }
 }

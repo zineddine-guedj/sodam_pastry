@@ -19,6 +19,7 @@ What is left before the public pages are complete. Tick a box by changing `[ ]` 
 - [ ] 30% deposit
 - [ ] Boxes of 6, 12 or 24 for éclairs, macarons and cookies
 - [ ] Time windows: 10:00–12:00, 14:00–16:00, 16:00–18:00
+- [ ] Days off each week and planned holidays: the owner can set them in the studio (Reservation rules)
 
 **Products**
 - [ ] Which categories are really made

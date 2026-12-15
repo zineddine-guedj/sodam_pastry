@@ -20,12 +20,11 @@
   <link rel="stylesheet" href="../css/base/reset.css">
   <link rel="stylesheet" href="../css/base/typography.css">
   <link rel="stylesheet" href="../css/components/buttons.css">
-  <link rel="stylesheet" href="../css/components/admin-navbar.css">
-  <link rel="stylesheet" href="../css/components/section-heading.css">
-  <link rel="stylesheet" href="../css/components/forms.css">
   <link rel="stylesheet" href="../css/components/chips.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/admin-shell.css">
   <link rel="stylesheet" href="../css/components/modal.css">
-  <link rel="stylesheet" href="../css/components/footer.css">
   <link rel="stylesheet" href="../css/pages/admin-creations.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
@@ -33,54 +32,60 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ HEADER (owner studio) ============ -->
-  <header class="site-header site-header--admin">
-    <div class="container site-header__inner">
-      <a class="brand" href="../index.html" aria-label="Sodam Pastry, view the website">
-        <img class="brand__logo" src="../assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
-        <span class="brand__name">Owner Studio</span>
-      </a>
+  <div class="studio">
 
-      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
+    <!-- ============ SIDE MENU (a top bar with a menu button on mobile) ============ -->
+    <header class="studio-side">
+      <div class="studio-side__bar">
+        <a class="studio-brand" href="index.html" aria-label="Owner Studio overview">
+          <img class="studio-brand__logo" src="../assets/icons/logo.webp" alt="" width="48" height="48">
+          <span class="studio-brand__text">
+            <span class="studio-brand__name">Owner Studio</span>
+            <span class="studio-brand__sub">Sodam Pastry · <span lang="ko">소담</span></span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
 
-      <nav class="nav" id="site-nav" aria-label="Owner menu">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="creations.html" aria-current="page">Creations</a></li>
-          <li><a class="nav__link" href="reservations.html">Reservations</a></li>
-          <li><a class="nav__link" href="../index.html">View website</a></li>
-        </ul>
-        <!-- admin-navbar.js clears the "logged in" flag and goes back to login.html -->
-        <button class="btn btn--primary" type="button" id="sign-out">Sign out <span class="btn__arrow" aria-hidden="true">↗</span></button>
+      <nav class="studio-nav" id="site-nav" aria-label="Owner menu">
+        <div>
+          <p class="eyebrow studio-nav__group">Studio</p>
+          <ul class="studio-nav__list">
+            <li><a class="studio-nav__link" href="index.html"><span class="studio-icon studio-icon--overview" aria-hidden="true"></span> Overview</a></li>
+            <li><a class="studio-nav__link" href="reservations.html"><span class="studio-icon studio-icon--reservations" aria-hidden="true"></span> Reservations <span class="studio-nav__badge" data-badge="reservations" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="creations.html" aria-current="page"><span class="studio-icon studio-icon--creations" aria-hidden="true"></span> Creations</a></li>
+            <li><a class="studio-nav__link" href="messages.html"><span class="studio-icon studio-icon--messages" aria-hidden="true"></span> Messages <span class="studio-nav__badge" data-badge="messages" hidden></span></a></li>
+            <li><a class="studio-nav__link" href="rules.html"><span class="studio-icon studio-icon--rules" aria-hidden="true"></span> Reservation rules</a></li>
+          </ul>
+        </div>
+        <div class="studio-nav__foot">
+          <a class="studio-nav__link" href="../index.html"><span class="studio-icon studio-icon--website" aria-hidden="true"></span> View the website</a>
+          <!-- admin-navbar.js clears the "signed in" flag and goes back to login.html -->
+          <button class="btn btn--secondary" type="button" id="sign-out">Sign out</button>
+        </div>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
-
-  <main id="main" tabindex="-1">
-    <div class="container admin">
-
-      <!-- Studio tabs -->
-      <nav class="studio-tabs" aria-label="Studio sections">
-        <a class="chip is-active" href="creations.html" aria-current="page">Creations</a>
-        <a class="chip" href="reservations.html">Reservations</a>
-        <span class="studio-tabs__label">Private studio</span>
-      </nav>
-
-      <!-- ============ PAGE INTRO ============ -->
-      <header class="section-heading">
-        <p class="eyebrow">The owner’s little studio</p>
-        <img class="section-heading__flower" src="../assets/icons/flower.svg" alt="" width="20" height="20">
-        <h1 class="section-heading__title" id="page-title">Care for your creations</h1>
-        <p class="section-heading__intro">A new little masterpiece? Give it a place in the collection.</p>
+    <main class="studio-main" id="main" tabindex="-1">
+      <noscript><p class="no-script">Please turn on JavaScript in your browser to use the owner studio.</p></noscript>
+      <header class="studio-head">
+        <div class="studio-head__text">
+          <p class="eyebrow">Creations</p>
+          <h1 class="studio-head__title" id="page-title">Care for your creations</h1>
+          <p class="studio-head__intro">A new little masterpiece? Give it a place in the collection, then choose up to three signatures for the home page.</p>
+        </div>
+        <div class="studio-head__actions">
+          <a class="btn btn--secondary" href="../creations.html">See the gallery <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
+      <div class="creations-layout">
       <!-- ============ ADD / EDIT FORM ============ -->
       <!-- The same form is used to add a creation and to edit one (the Edit buttons below fill it).
            The design shows a filled example; this version starts empty. -->
-      <section class="form-card" aria-labelledby="form-title">
+      <section class="form-card panel" id="creation-editor" aria-labelledby="form-title">
         <h2 class="form-card__title" id="form-title">Add a new creation</h2>
 
         <form id="creation-form" novalidate>
@@ -177,7 +182,7 @@
       </section>
 
       <!-- ============ COLLECTION ============ -->
-      <section class="collection" aria-labelledby="collection-title">
+      <section class="collection panel" aria-labelledby="collection-title">
         <header class="collection__head">
           <h2 class="collection__title" id="collection-title" tabindex="-1">Your collection</h2>
           <p class="collection__count" id="collection-count" aria-live="polite">0 creations</p>
@@ -187,9 +192,9 @@
         <ul class="collection__list" id="collection-list" aria-live="polite"></ul>
         <p class="gallery__empty" id="collection-empty">No creations yet. Add your first one above.</p>
       </section>
-
-    </div>
-  </main>
+      </div>
+    </main>
+  </div>
 
   <!-- ============ DELETE CONFIRMATION (UI kit modal) ============ -->
   <dialog class="modal" id="delete-dialog" aria-labelledby="delete-title">
@@ -205,38 +210,14 @@
     </form>
   </dialog>
 
-  <!-- ============ FOOTER (owner studio) ============ -->
-  <footer class="site-footer site-footer--admin">
-    <div class="container">
-      <div class="site-footer__top">
-        <a class="brand brand--footer" href="../index.html" aria-label="Sodam Pastry, view the website">
-          <img class="brand__logo" src="../assets/icons/logo.webp" alt="" width="64" height="64">
-          <span>
-            <span class="site-footer__title">A Quiet Abundance of Joy</span>
-            <span class="site-footer__sub">Owner studio · Algiers</span>
-          </span>
-        </a>
-
-        <div class="site-footer__links">
-          <a href="https://www.instagram.com/sodam_pastry" target="_blank" rel="noopener">Instagram · @sodam_pastry ↗</a>
-          <p>Private workspace · Sodam Pastry</p>
-        </div>
-      </div>
-
-      <div class="site-footer__bottom">
-        <small>© 2026 Sodam Pastry · <span lang="ko">소담</span></small>
-        <p class="site-footer__script">a little sweetness, a little joy.</p>
-      </div>
-    </div>
-  </footer>
   <script src="../js/utils/constant.js" defer></script>
   <script src="../js/utils/storage.js" defer></script>
   <script src="../js/services/config-service.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/utils/format.js" defer></script>
+  <script src="../js/services/auth-service.js" defer></script>
   <script src="../js/utils/validator.js" defer></script>
   <script src="../js/utils/image-utils.js" defer></script>
-  <script src="../js/services/auth-service.js" defer></script>
   <script src="../js/services/creations-service.js" defer></script>
   <script src="../js/components/admin-navbar.js" defer></script>
   <script src="../js/pages/admin-creations.js" defer></script>

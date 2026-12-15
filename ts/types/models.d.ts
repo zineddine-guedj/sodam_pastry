@@ -87,6 +87,8 @@ interface ContactMessageInput {
 interface ContactMessage extends ContactMessageInput {
   id: string;
   createdAt: string;
+  /** Set once the owner has opened it. */
+  read?: boolean;
 }
 
 interface SiteConfig {
@@ -103,4 +105,21 @@ interface SiteConfig {
   dailyLimit: number;
   /** Asked for once the owner has confirmed the order and its price. */
   depositPercent: number;
+  /** The time windows offered, for example "14:00-16:00", in the order of the day. */
+  timeSlots: string[];
+  /** Days of the week without orders, as Date.getDay(): 0 is Sunday. */
+  closedWeekdays: number[];
+  /** Holidays and other days the kitchen is closed. */
+  closedDates: ClosedPeriod[];
 }
+
+interface ClosedPeriod {
+  /** YYYY-MM-DD, the first closed day */
+  from: string;
+  /** YYYY-MM-DD, the last closed day (the same as from for one day) */
+  to: string;
+  note?: string;
+}
+
+/** The part of SiteConfig the owner changes in admin/rules.html. */
+type ReservationRules = Pick<SiteConfig, 'customCakeNoticeDays' | 'dailyLimit' | 'depositPercent' | 'timeSlots' | 'closedWeekdays' | 'closedDates'>;

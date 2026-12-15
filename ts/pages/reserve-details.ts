@@ -18,7 +18,11 @@
   const minDate = new Date(minBookingAt.getFullYear(), minBookingAt.getMonth(), minBookingAt.getDate());
   let month = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
   let chosen = draft.date ? new Date(`${draft.date}T12:00:00`) : null;
-  if (chosen && (chosen < minDate || window.ReservationsStore.fullDays().has(toYmd(chosen)))) chosen = null;
+  const closedReason = window.SodamConfig.closedReason;
+  const timeSlots = window.SodamConfig.get('timeSlots');
+  // The day still has a free window when its last one starts after the notice period
+  const lastStartHour = Math.max(...timeSlots.map(slot => Number(slot.slice(0, 2))));
+  if (chosen && (chosen < minDate || closedReason(toYmd(chosen)) || window.ReservationsStore.fullDays().has(toYmd(chosen)))) chosen = null;
   if (chosen) month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
 
   const pastrySummary = document.getElementById('pastry-summary');
@@ -59,12 +63,15 @@
       button.type = 'button';
       button.dataset.date = toYmd(date);
       button.textContent = String(day);
-      const full = fullDays.has(toYmd(date));
+      const closed = Boolean(closedReason(toYmd(date)));
+      const full = !closed && fullDays.has(toYmd(date));
       button.classList.toggle('is-full', full);
-      button.setAttribute('aria-label', full ? t('{date}, fully booked', { date: formatDate(date) }) : formatDate(date));
+      button.classList.toggle('is-closed', closed);
+      button.setAttribute('aria-label', closed ? t('{date}, closed', { date: formatDate(date) })
+        : full ? t('{date}, fully booked', { date: formatDate(date) }) : formatDate(date));
       if (today === button.dataset.date) button.classList.add('is-today');
-      const latestSlot = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 16);
-      button.disabled = full || latestSlot < minBookingAt;
+      const latestSlot = new Date(date.getFullYear(), date.getMonth(), date.getDate(), lastStartHour);
+      button.disabled = closed || full || latestSlot < minBookingAt;
       if (chosen && toYmd(chosen) === button.dataset.date) {
         button.classList.add('is-selected');
         button.setAttribute('aria-pressed', 'true');
@@ -93,13 +100,20 @@
   });
   const problem = draft.date ? draftStore.dateProblem(draft) : null;
   note.textContent = problem === 'full' ? t('That day has just filled up. Please choose another one.')
+    : problem === 'closed' ? t('The kitchen is closed that day. Please choose another one.')
+    : problem === 'time' ? t('That time window is no longer offered. Please choose another one.')
     : problem === 'notice' ? t('Your earlier date is now too soon. Please choose a new date or time, at least {notice} from now.', { notice })
     : noteText;
   if (chosen) paintChosen();
   else { selectedDate.value = ''; dateValue.value = ''; }
   renderCalendar();
 
-  const time = form.querySelector<HTMLInputElement>(`[name="time"][value="${CSS.escape(draft.time || '14:00-16:00')}"]`);
+  // Only the windows the owner offers
+  form.querySelectorAll<HTMLInputElement>('[name="time"]').forEach(input => {
+    input.closest<HTMLElement>('.chip-radio')!.hidden = !timeSlots.includes(input.value);
+  });
+  const preferredTime = [draft.time, '14:00-16:00', timeSlots[0]].find(slot => slot && timeSlots.includes(slot));
+  const time = form.querySelector<HTMLInputElement>(`[name="time"][value="${CSS.escape(preferredTime || '')}"]`);
   if (time) time.checked = true;
   const fulfilment = form.querySelector<HTMLInputElement>(`[name="fulfilment"][value="${CSS.escape(draft.fulfilment || 'delivery')}"]`);
   if (fulfilment) fulfilment.checked = true;

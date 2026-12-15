@@ -1,3 +1,4 @@
+/* The owner studio's frame: sign-in check, sign out, and the counters in the side menu. */
 (function () {
   const body = document.body;
   if (!body.classList.contains('page-admin') || body.classList.contains('page-admin-login')) return;
@@ -7,4 +8,25 @@
     window.SodamAuth.signOut();
     location.href = loginPath;
   });
+
+  // Read straight from storage, so every studio page can show the counters without loading the stores
+  const { keys } = window.SodamConstants;
+  const list = <T>(key: string): T[] => { const value = window.SodamStorage.read<T[]>(key, []); return Array.isArray(value) ? value : []; };
+  function setBadge(name: string, count: number, label: string) {
+    const badge = document.querySelector<HTMLElement>(`[data-badge="${name}"]`);
+    if (!badge) return;
+    badge.hidden = count === 0;
+    const words = document.createElement('span');
+    words.className = 'visually-hidden';
+    words.textContent = ` ${label}`;
+    badge.replaceChildren(String(count), words);
+  }
+  function renderBadges() {
+    const fresh = list<Reservation>(keys.reservations).filter(item => item.status === 'new').length;
+    const unread = list<ContactMessage>(keys.messages).filter(item => !item.read).length;
+    setBadge('reservations', fresh, 'new');
+    setBadge('messages', unread, 'unread');
+  }
+  renderBadges();
+  document.addEventListener('sodam:data-changed', renderBadges);
 })();
