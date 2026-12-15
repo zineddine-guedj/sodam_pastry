@@ -48,8 +48,8 @@
         link.href = `creation-detail.html?id=${encodeURIComponent(item.id)}`;
         const image = el('img');
         image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg';
-        image.alt = item.title || 'Pastry';
-        image.loading = 'lazy';
+        image.alt = '';
+        image.loading = 'lazy'; // the caption names it
         const caption = el('span', 'polaroid__caption', item.title || t('Creation'));
         link.append(image, caption);
         li.append(link);

@@ -39,10 +39,11 @@
   <!-- include site-header -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html" aria-label="Sodam Pastry, home">
-        <img class="brand__logo" src="assets/icons/logo.webp" alt="Sodam Pastry logo" width="64" height="64">
-        <span class="brand__tagline">A Quiet Abundance of Joy</span>
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/icons/logo.webp" alt="" width="64" height="64">
+        <span class="brand__tagline" aria-hidden="true">A Quiet Abundance of Joy</span>
         <span class="brand__name" translate="no">Sodam Pastry</span>
+        <span class="visually-hidden">home page</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
@@ -57,9 +58,9 @@
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
         <div class="language" role="group" aria-label="Language">
-          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
-          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
-          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+          <button type="button" data-language="en" lang="en">EN<span class="visually-hidden"> English</span></button>
+          <button type="button" data-language="fr" lang="fr">FR<span class="visually-hidden"> Français</span></button>
+          <button type="button" data-language="ar" lang="ar">ع<span class="visually-hidden"> العربية</span></button>
         </div>
         <a class="btn btn--primary" href="reserve-pastry.html">Order now <span class="btn__arrow" aria-hidden="true">↗</span></a>
       </nav>
@@ -186,9 +187,9 @@
         <p class="site-footer__script">a little sweetness, a little joy.</p>
         <button class="motion-toggle" type="button" data-motion-toggle><span>Pause animations</span></button>
         <div class="language" role="group" aria-label="Language">
-          <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
-          <button type="button" data-language="fr" lang="fr" aria-label="Français">FR</button>
-          <button type="button" data-language="ar" lang="ar" aria-label="العربية">ع</button>
+          <button type="button" data-language="en" lang="en">EN<span class="visually-hidden"> English</span></button>
+          <button type="button" data-language="fr" lang="fr">FR<span class="visually-hidden"> Français</span></button>
+          <button type="button" data-language="ar" lang="ar">ع<span class="visually-hidden"> العربية</span></button>
         </div>
       </div>
     </div>
@@ -197,13 +198,13 @@
 
   <!-- Sticky reserve bar: visible on mobile and tablet, hidden from 1024px up -->
   <!-- include sticky-reserve -->
-  <div class="sticky-reserve">
+  <aside class="sticky-reserve" aria-label="Quick reservation">
     <p class="sticky-reserve__text">
       <span class="sticky-reserve__title">Made just for you</span>
       <span class="sticky-reserve__sub" data-notice="{notice} notice">48h notice</span>
     </p>
     <a class="btn btn--primary" href="reserve-pastry.html">Reserve <span class="btn__arrow" aria-hidden="true">↗</span></a>
-  </div>
+  </aside>
   <!-- /include sticky-reserve -->
   <script src="js/components/preferences.js" defer></script>
   <script src="js/utils/constant.js" defer></script>

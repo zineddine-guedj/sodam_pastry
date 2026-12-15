@@ -16,6 +16,13 @@
   const todayYmd = ymd(today);
   const active = (record: Reservation) => !['cancelled', 'completed'].includes(record.status);
   const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+  /** The full sentence for screen readers, as hidden text: the short visible text stays out of the way (aria-hidden). */
+  function describe(link: HTMLElement, text: string) {
+    const hidden = document.createElement('span');
+    hidden.className = 'visually-hidden';
+    hidden.textContent = text;
+    link.append(hidden);
+  }
 
   // ---------- Heading ----------
   const hour = today.getHours();
@@ -114,7 +121,7 @@
       link.className = `capacity__day${closed ? ' is-closed' : ''}${full ? ' is-full' : ''}${index === 0 ? ' is-today' : ''}`;
       link.href = `reservations.html?date=${key}`;
       const long = format.date(date, { weekday: 'long', day: 'numeric', month: 'long' });
-      link.setAttribute('aria-label', closed ? `${long}: closed, ${closed}${count ? `, ${plural(count, 'order', 'orders')}` : ''}`
+      describe(link, closed ? `${long}: closed, ${closed}${count ? `, ${plural(count, 'order', 'orders')}` : ''}`
         : `${long}: ${count} of ${rules.dailyLimit} orders${full ? ', full' : ''}`);
       const bar = document.createElement('span');
       bar.className = 'capacity__bar';
@@ -218,7 +225,7 @@
       link.className = `month__day${closed ? ' is-closed' : full ? ' is-full' : count ? ' is-booked' : ''}${key < todayYmd ? ' is-past' : ''}${key === todayYmd ? ' is-today' : ''}`;
       link.href = `reservations.html?date=${key}`;
       const long = format.date(date, { weekday: 'long', day: 'numeric', month: 'long' });
-      link.setAttribute('aria-label', closed ? `${long}: closed, ${closed}${count ? `, ${plural(count, 'order', 'orders')}` : ''}`
+      describe(link, closed ? `${long}: closed, ${closed}${count ? `, ${plural(count, 'order', 'orders')}` : ''}`
         : `${long}: ${count} of ${rules.dailyLimit} orders${full ? ', full' : ''}`);
       if (key === todayYmd) link.setAttribute('aria-current', 'date');
       const number = document.createElement('span');

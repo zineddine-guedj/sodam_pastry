@@ -59,13 +59,13 @@ Requires [Node.js](https://nodejs.org/). Run `npm install` once, then:
 | `npm run typecheck` | Type-check only |
 | `npm run check:i18n` | Build, then list every text without a French or Arabic translation |
 | `npm test` | Build, then try the site in Chrome and Safari's engine, at computer and phone sizes |
-| `npm run serve` | Open the site at `http://localhost:8790/` without MAMP |
+| `npm run serve` | Open the site at `http://localhost:8790/` without MAMP, with files compressed like on the real host |
 
 Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committed so the site can be served without a build, so run `npm run build` before committing.
 
 ### Tests
 
-`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. The tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's overview, reservations, messages and rules, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
+`npm test` uses [Playwright](https://playwright.dev/). Run `npx playwright install chromium webkit` once to download its browsers. `tests/accessibility.spec.ts` runs [axe-core](https://github.com/dequelabs/axe-core) on every page in the three languages and on the owner studio, at computer and phone sizes, and fails on any problem it finds: missing names and labels, wrong roles, low contrast. It cannot judge everything: a person with VoiceOver still checks the site before launch. The other tests in `tests/` cover the reservation steps, custom cakes, tracking, the signature creations, the owner's overview, reservations, messages and rules, and every page in the three languages. Run them before committing. With the backend, replace the data they put in `localStorage`.
 
 ## Project structure
 

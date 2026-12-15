@@ -116,7 +116,7 @@ test('the month calendar shows the busy days and opens one', async ({ page }) =>
   for (let step = 0; step < steps; step++) await page.locator('#month-next').click();
   const cell = page.locator(`#month-grid a[href$="date=${day}"]`);
   await expect(cell).toHaveClass(/is-full/);
-  await expect(cell).toHaveAttribute('aria-label', /3 of 3 orders, full/);
+  await expect(cell).toContainText('3 of 3 orders, full');
   await expect(page.locator('#month-total')).toContainText('3 orders this month · 1 full day');
   // A reload keeps the month
   await page.reload();
