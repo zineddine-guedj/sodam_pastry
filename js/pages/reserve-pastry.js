@@ -114,6 +114,24 @@
         document.getElementById('qty-plus').disabled = number >= 20;
     }
     radios.forEach(radio => radio.addEventListener('change', updateSelection));
+    // On phones the size and quantity are below the list: a tap on a pastry goes down to them.
+    // Not with the arrow keys, which move through the list one pastry at a time.
+    const selection = document.querySelector('.selection');
+    const phone = window.matchMedia('(max-width: 767.98px)');
+    let tapped = false;
+    options.addEventListener('pointerdown', () => { tapped = true; });
+    options.addEventListener('keydown', () => { tapped = false; });
+    options.addEventListener('change', () => {
+        if (!tapped || !phone.matches)
+            return;
+        tapped = false;
+        const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+        const box = selection.getBoundingClientRect();
+        if (box.top >= header && box.bottom <= window.innerHeight)
+            return; // already in sight
+        const still = window.SodamI18n.isPaused() || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + box.top - Math.max(header, 0) - 16, behavior: still ? 'auto' : 'smooth' });
+    });
     document.getElementById('qty-minus')?.addEventListener('click', () => updateQuantity(Number(qty.value) - 1));
     document.getElementById('qty-plus')?.addEventListener('click', () => updateQuantity(Number(qty.value) + 1));
     qty.addEventListener('change', () => updateQuantity(Number(qty.value))); // given back after a change of language

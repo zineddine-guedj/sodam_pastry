@@ -141,3 +141,12 @@ test('a creation is reserved from the gallery', async ({ page }) => {
   await expect(page.locator('#selection-title')).toHaveText('Pastry b');
   await expect(page.locator('.size-options')).toContainText('Box of 12');
 });
+
+test('on a phone, choosing a pastry goes down to its size and quantity', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the size is beside the list on wider screens');
+  await save(page, { motion: 'paused' });
+  await page.goto('/reserve-pastry.html');
+  await page.locator('.pastry-option', { hasText: 'Dome cake' }).first().click();
+  await expect(page.locator('#selection-title')).toBeInViewport();
+  await expect(page.locator('#selection-title')).toHaveText(/Dome cake/i);
+});
