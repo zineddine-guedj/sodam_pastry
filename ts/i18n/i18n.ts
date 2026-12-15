@@ -29,21 +29,18 @@
   if (saved(MOTION_KEY) === 'paused') root.dataset.motion = 'paused';
 
   // Arabic needs its own fonts. The handwriting font has no accents, so French uses another one.
-  const extraFonts: Partial<Record<Language, string>> = {
-    ar: 'family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400&family=Tajawal:wght@400;500;700',
-    fr: 'family=Patrick+Hand'
-  };
-  if (extraFonts[language]) {
+  // They are kept on the site, in css/fonts/, next to the fonts of every page.
+  const scriptFolder = (document.currentScript as HTMLScriptElement).src.replace(/[^/]*$/, '');
+  if (language === 'ar' || language === 'fr') {
     const fonts = document.createElement('link');
     fonts.rel = 'stylesheet';
-    fonts.href = `https://fonts.googleapis.com/css2?${extraFonts[language]}&display=swap`;
+    fonts.href = new URL(`../../css/fonts/${language}.css`, scriptFolder).href;
     document.head.append(fonts);
   }
   // Only the dictionary of this language is downloaded. It is written into the page, so it runs in order,
   // before the other deferred scripts. Wait for it instead of flashing the English text, but never for long.
   if (language !== 'en') {
-    const folder = (document.currentScript as HTMLScriptElement).src.replace(/[^/]*$/, '');
-    document.write(`<script defer src="${folder}${language}.js"></script>`);
+    document.write(`<script defer src="${scriptFolder}${language}.js"></script>`);
     root.classList.add('is-translating');
     setTimeout(() => root.classList.remove('is-translating'), 2500);
   }

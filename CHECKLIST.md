@@ -61,7 +61,7 @@ What is left before the public pages are complete. Tick a box by changing `[ ]` 
 
 `npm test` already checks Chrome and Safari's engine, at computer and phone sizes. It does not replace real devices.
 
-On each device: send a reservation, track it, change the language, pause the animations.
+On each device: send a reservation, add it to the calendar, track it, change the language, pause the animations. On the phones, also add the site to the home screen and look at its icon.
 
 - [ ] Safari on a Mac
 - [ ] A real iPhone

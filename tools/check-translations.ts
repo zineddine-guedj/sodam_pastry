@@ -30,6 +30,8 @@ for (const page of pages) {
     else if (tag !== '!') {
       const lines = /data-lines="([^"]*)"/.exec(rest)?.[1];
       if (lines) add(lines, page);
+      const notice = /data-notice="([^"]*)"/.exec(rest)?.[1];
+      if (notice) add(notice, page);
       const leaveAlone = Boolean(lines) || /translate="no"|\slang="/.test(rest);
       if (!open.some(Boolean) && !/translate="no"|\slang="/.test(rest)) for (const [, , value = ''] of rest.matchAll(attributes)) add(value, page);
       if (!empty.has(tag) && !rest.endsWith('/')) open.push(leaveAlone);

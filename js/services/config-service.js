@@ -14,13 +14,15 @@
     const isDay = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
     const whole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
     function rules() {
-        const { customCakeNoticeDays, dailyLimit, depositPercent, timeSlots, closedWeekdays, closedDates } = current;
-        return { customCakeNoticeDays, dailyLimit, depositPercent, timeSlots: [...timeSlots], closedWeekdays: [...closedWeekdays], closedDates: closedDates.map(period => ({ ...period })) };
+        const { noticeHours, customCakeNoticeDays, dailyLimit, depositPercent, timeSlots, closedWeekdays, closedDates } = current;
+        return { noticeHours, customCakeNoticeDays, dailyLimit, depositPercent, timeSlots: [...timeSlots], closedWeekdays: [...closedWeekdays], closedDates: closedDates.map(period => ({ ...period })) };
     }
     /** The same checks for what the owner types and for what was saved before. */
     function problem(value) {
         if (!whole(value.dailyLimit, 1, 50))
             return 'Orders per day must be a whole number from 1 to 50.';
+        if (!whole(value.noticeHours, 12, 168))
+            return 'The standard notice must be from 12 to 168 hours.';
         if (!whole(value.customCakeNoticeDays, 2, 60))
             return 'The custom cake notice must be from 2 to 60 days.';
         if (!whole(value.depositPercent, 0, 100))
@@ -37,7 +39,7 @@
     }
     const saved = window.SodamStorage.read(KEY, null);
     if (saved && typeof saved === 'object') {
-        // Older saves only have the first three rules
+        // Older saves miss the rules added later: those keep their defaults
         const merged = { ...rules(), ...saved };
         if (!problem(merged))
             Object.assign(current, merged);
@@ -71,8 +73,9 @@
     function noticeFor(category) {
         const { t } = window.SodamI18n;
         const hours = category === 'custom-cakes' ? Math.max(current.noticeHours, current.customCakeNoticeDays * 24) : current.noticeHours;
-        const label = hours > 48 && hours % 24 === 0 ? t('{count} days', { count: hours / 24 }) : t('{count} hours', { count: hours });
-        return { hours, label };
+        const inDays = hours > 48 && hours % 24 === 0;
+        const label = inDays ? t('{count} days', { count: hours / 24 }) : t('{count} hours', { count: hours });
+        return { hours, label, short: inDays ? label : t('{count}h', { count: hours }) };
     }
     window.SodamConfig = { get, rules, setRules, closedReason, noticeFor };
 })();

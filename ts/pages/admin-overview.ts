@@ -161,7 +161,7 @@
     const upcomingClosed = rules.closedDates.filter(period => period.to >= todayYmd);
     facts('rules-summary', [
       ['Orders per day', String(rules.dailyLimit)],
-      ['Notice', `48 hours · custom cakes ${rules.customCakeNoticeDays} days`],
+      ['Notice', `${rules.noticeHours > 48 && rules.noticeHours % 24 === 0 ? `${rules.noticeHours / 24} days` : `${rules.noticeHours} hours`} · custom cakes ${Math.max(rules.customCakeNoticeDays, Math.ceil(rules.noticeHours / 24))} days`],
       ['Deposit', rules.depositPercent ? `${rules.depositPercent}%` : 'None'],
       ['Time windows', rules.timeSlots.map(slot => format.timeRange(slot)).join(', ')],
       ['Days off', rules.closedWeekdays.length ? rules.closedWeekdays.map(day => days[day]).join(', ') : 'None'],

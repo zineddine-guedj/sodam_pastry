@@ -8,13 +8,14 @@
   <link rel="icon" href="../assets/icons/favicon/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="../assets/icons/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="../assets/icons/favicon/favicon-16.png?v=2" sizes="16x16" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=2">
 
   <script src="../js/i18n/i18n.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gaegu:wght@400;700&family=Montserrat:wght@400;500;600&family=Nunito:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Fonts kept on the site: css/fonts/fonts.css. The two most used start loading at once. -->
+  <link rel="preload" href="../assets/fonts/nunito-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/cormorant-garamond-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fonts/fonts.css">
 
   <link rel="stylesheet" href="../css/base/variables.css">
   <link rel="stylesheet" href="../css/base/reset.css">
@@ -97,7 +98,17 @@
 
           <section class="panel" aria-labelledby="notice-title">
             <h2 class="panel__title" id="notice-title">How early</h2>
-            <p class="panel__sub">Everything needs at least 48 hours. This one is written in the texts of the website, so it stays as it is for now.</p>
+            <p class="panel__sub">The website texts, the calendar and the order form all follow these two.</p>
+            <div class="field">
+              <label class="field__label" for="rule-notice">Standard notice</label>
+              <div class="stepper-input">
+                <button class="stepper-input__btn" type="button" data-step="-12" aria-controls="rule-notice" aria-label="12 hours less">−</button>
+                <input class="field__input" type="number" id="rule-notice" name="noticeHours" min="12" max="168" step="12" required inputmode="numeric" aria-describedby="rule-notice-help">
+                <button class="stepper-input__btn" type="button" data-step="12" aria-controls="rule-notice" aria-label="12 hours more">+</button>
+                <span class="stepper-input__unit" aria-hidden="true">hours</span>
+              </div>
+              <p class="field__help" id="rule-notice-help">From 12 to 168 hours (one week), for everything except custom cakes.</p>
+            </div>
             <div class="field">
               <label class="field__label" for="rule-custom">Custom cake notice</label>
               <div class="stepper-input">

@@ -71,3 +71,17 @@ test('a wrong address shows the "page not found" page', async ({ page }) => {
   await page.locator('main a', { hasText: 'See creations' }).click();
   await expect(page).toHaveURL(/\/creations\.html$/);
 });
+
+test('the fonts come from this website, in every language', async ({ page }) => {
+  const missing: string[] = [];
+  page.on('response', response => { if (response.url().endsWith('.woff2') && !response.ok()) missing.push(response.url()); });
+  const loaded = () => page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family.replace(/"/g, ''));
+  });
+  await page.goto('/index.html?lang=en');
+  expect(await loaded()).toEqual(expect.arrayContaining(['Nunito', 'Cormorant Garamond', 'Noto Serif KR']));
+  await page.goto('/index.html?lang=ar');
+  expect(await loaded()).toEqual(expect.arrayContaining(['Tajawal', 'Amiri']));
+  expect(missing).toEqual([]);
+});

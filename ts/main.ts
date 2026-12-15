@@ -114,7 +114,19 @@ function showPhone() {
 }
 
 
+/* ---------- 6. Notice texts ---------- */
+// The English text in the HTML is written for the default 48 hours. data-notice holds the same sentence with
+// {notice} (48h), {hours} (48 hours) and {custom} (5 days), filled from the owner's rules.
+function fillNotices() {
+  const { t } = window.SodamI18n;
+  const standard = window.SodamConfig.noticeFor();
+  const values = { notice: standard.short, hours: standard.label, custom: window.SodamConfig.noticeFor('custom-cakes').label };
+  document.querySelectorAll<HTMLElement>('[data-notice]').forEach(node => { node.textContent = t(node.dataset.notice!, values); });
+}
+
+
 /* ---------- Start ---------- */
+fillNotices();
 showPhone();
 initMobileMenu();
 warnIfStorageBlocked();

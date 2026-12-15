@@ -106,6 +106,32 @@ test('the confirmation page without an order', async ({ page }) => {
   await expect(page.locator('.tracker')).toBeHidden();
 });
 
+test('the confirmation page saves the order in a calendar and copies the reference', async ({ page }) => {
+  const day = inDays(10);
+  await save(page, { reservations: [reservation('SD-777777', { date: day, time: '14:00-16:00' })] });
+  await page.goto('/thank-you.html?ref=SD-777777');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#add-calendar').click()]);
+  expect(download.suggestedFilename()).toBe('sodam-SD-777777.ics');
+  const file = await (await import('node:fs/promises')).readFile(await download.path(), 'utf8');
+  // 14:00 in Algiers is 13:00 UTC
+  expect(file).toContain(`DTSTART:${day.replace(/-/g, '')}T130000Z`);
+  expect(file).toContain(`DTEND:${day.replace(/-/g, '')}T150000Z`);
+  expect(file).toContain('SUMMARY:Sodam Pastry · Individual Pavlova');
+  expect(file.replace(/\r\n /g, '')).toContain('track-order.html?ref=SD-777777');
+  expect(file.split('\r\n').every(line => new TextEncoder().encode(line).length <= 75)).toBe(true);
+  await expect(page.locator('#keep-status')).toContainText('Calendar file saved');
+
+  await page.locator('#copy-ref').click();
+  await expect(page.locator('#keep-status')).toContainText('SD-777777');
+});
+
+test('no calendar file without a date', async ({ page }) => {
+  await save(page, { reservations: [reservation('SD-888888', { date: undefined, time: undefined })] });
+  await page.goto('/thank-you.html?ref=SD-888888');
+  await expect(page.locator('#copy-ref')).toBeVisible();
+  await expect(page.locator('#add-calendar')).toBeHidden();
+});
+
 test('a creation is reserved from the gallery', async ({ page }) => {
   await save(page, { creations: [creation('a', '2026-01-01'), creation('b', '2026-01-02', { category: 'macarons' })] });
   await page.goto('/creations.html');

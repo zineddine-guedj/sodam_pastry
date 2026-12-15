@@ -127,6 +127,27 @@ test('the rules reach the reservation calendar', async ({ page }) => {
   if (month !== new Date().getMonth()) await page.locator('#cal-next').click();
   await expect(page.locator(`[data-date="${closed}"]`)).toBeDisabled();
   await expect(page.locator(`[data-date="${closed}"]`)).toHaveAttribute('aria-label', /closed/);
+  await expect(page.locator('.calendar__legend')).toContainText('Fully booked');
+  await expect(page.locator('.calendar__legend')).toContainText('Closed');
+});
+
+test('the standard notice reaches the texts of the website', async ({ page }) => {
+  await signedIn(page);
+  await page.goto('/admin/rules.html');
+  await expect(page.locator('#rule-notice')).toHaveValue('48');
+  await page.locator('[aria-controls="rule-notice"][data-step="12"]').click();
+  await page.locator('[aria-controls="rule-notice"][data-step="12"]').click();
+  await expect(page.locator('#preview-lines')).toContainText('Book at least 3 days ahead, and 5 days for a custom cake.');
+  await page.locator('#rules-form button[type="submit"]').click();
+  await expect(page.locator('#rules-status')).toContainText('Saved');
+  expect((await read(page, 'config')).noticeHours).toBe(72);
+
+  await page.goto('/index.html');
+  await expect(page.locator('.site-footer__sub').first()).toHaveText('Orders require 3 days notice');
+  await expect(page.locator('.hero__note')).toContainText('Small batches · 3 days notice');
+  await page.goto('/questions.html?lang=fr');
+  await expect(page.locator('.site-footer__sub').first()).toHaveText('Commandes 3 jours à l’avance');
+  await expect(page.locator('main')).toContainText('Au moins 3 jours, et 5 jours pour un gâteau sur mesure.');
 });
 
 test('the owner returns to the page they asked for after signing in', async ({ page }) => {

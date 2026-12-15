@@ -26,6 +26,12 @@
 }
 
 
+/* Two numbers in one panel */
+.rules-main .field + .field {
+  margin-top: var(--space-5);
+}
+
+
 /* ---------- Number with − and + ---------- */
 .stepper-input {
   display: flex;
@@ -34,7 +40,8 @@
 }
 
 .stepper-input .field__input {
-  width: 5.5rem;
+  flex: 0 1 5.5rem;
+  min-width: 3.5rem;
   text-align: center;
   -moz-appearance: textfield;
   appearance: textfield;
@@ -65,6 +72,7 @@
 
 .stepper-input__unit {
   margin-inline-start: var(--space-2);
+  white-space: nowrap;
   color: var(--color-text-muted);
 }
 

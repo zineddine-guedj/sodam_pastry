@@ -122,4 +122,4 @@ interface ClosedPeriod {
 }
 
 /** The part of SiteConfig the owner changes in admin/rules.html. */
-type ReservationRules = Pick<SiteConfig, 'customCakeNoticeDays' | 'dailyLimit' | 'depositPercent' | 'timeSlots' | 'closedWeekdays' | 'closedDates'>;
+type ReservationRules = Pick<SiteConfig, 'noticeHours' | 'customCakeNoticeDays' | 'dailyLimit' | 'depositPercent' | 'timeSlots' | 'closedWeekdays' | 'closedDates'>;

@@ -71,12 +71,13 @@ Edit files in `ts/`, never in `js/`: the build overwrites them. `js/` is committ
 ├── index.html, creations.html, ...   # public pages
 ├── admin/                            # owner interface pages
 ├── assets/
-│   ├── fonts/                        # optional self-hosted web fonts
+│   ├── fonts/                        # the web fonts, kept on the site
 │   ├── icons/                        # SVG icons and logo
 │   ├── images/                       # pastry photos: .webp on the pages, .jpg originals
 │   └── patterns/                     # optional decorative patterns
 ├── css/
 │   ├── base/                         # reset, variables, typography
+│   ├── fonts/                        # @font-face rules: every page, French, Arabic
 │   ├── components/                   # shared component styles
 │   ├── pages/                        # page-specific styles
 │   ├── languages.css                 # Arabic fonts and right-to-left details
@@ -120,7 +121,7 @@ The pages use 1200 px WebP files of about 30 KB. Make one from a new photo with 
 cwebp -q 80 -resize 1200 0 photo.jpg -o assets/images/photo.webp
 ```
 
-`logo.webp` and `apple-touch-icon.png` in `assets/icons/` are made from `sodam_logo.svg`. The tab icon lives in `assets/icons/favicon/`: `favicon.svg` for browsers that take SVG, and `favicon-32.png` and `favicon-16.png` for the others.
+`logo.webp` in `assets/icons/` is made from `sodam_logo.svg`. The tab icon lives in `assets/icons/favicon/`: `favicon.svg` for browsers that take SVG, and `favicon-32.png` and `favicon-16.png` for the others. `apple-touch-icon.png` (180 px, the phone home screen) is the same blossom on a full square, because phones round the corners themselves. After changing an icon, raise `?v=2` in the links of every page so browsers load the new one.
 
 ## Design system
 
@@ -141,7 +142,7 @@ The gradients (`--gradient-*` and `--color-blush*` in `css/base/variables.css`) 
 
 Small text needs a contrast of 4.5 with what is behind it. Use `--color-text-label` instead of taupe, and `--color-text-accent-strong` instead of rosewood on linen or blush.
 
-Fonts are currently loaded from Google Fonts: Cormorant Garamond for headings and intro lines, Montserrat for labels and navigation, Nunito for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. `ts/i18n/i18n.ts` adds Patrick Hand for French handwriting, and Amiri, Tajawal and Aref Ruqaa for Arabic. The `assets/fonts/` folder can remain empty unless the fonts need to be self-hosted.
+The fonts are kept on the site, in `assets/fonts/`, and described in `css/fonts/fonts.css`: Cormorant Garamond for headings and intro lines, Montserrat for labels and navigation, Nunito for body text, Noto Serif KR for Korean text, and Gaegu for handwritten accents. `ts/i18n/i18n.ts` adds `css/fonts/fr.css` (Patrick Hand for French handwriting) or `css/fonts/ar.css` (Amiri, Tajawal and Aref Ruqaa) for those languages only. Only the Latin, Latin Extended and Arabic letters are kept, and the Korean font holds just the two letters 소담: a new Korean word needs a new file from Google Fonts (`&text=` in the address). All are under the SIL Open Font License.
 
 ## Languages
 
@@ -206,15 +207,15 @@ There is no backend. Everything is stored in the visitor's own browser, so:
 |---|---|---|
 | `dailyLimit` | 3 | Orders per day, cancelled ones not counted. Full days close in the calendar. |
 | `customCakeNoticeDays` | 5 | Notice for the custom cakes category |
-| `noticeHours` | 48 | Notice for everything else. "48h" is also written in the page text. |
+| `noticeHours` | 48 | Notice for everything else, from 12 to 168 hours. |
 | `depositPercent` | 30 | Shown to the customer, and asked for after the owner confirms. No payment is taken on the site. |
 | `timeSlots` | all three | The time windows offered: 10:00–12:00, 14:00–16:00, 16:00–18:00 (`timeSlots` in `ts/utils/constant.ts`). |
 | `closedWeekdays` | none | Days of the week without orders, as `Date.getDay()`: 0 is Sunday. |
 | `closedDates` | none | Holidays and other closed periods: `{ from, to, note }`. |
 
-The owner edits all of them except `noticeHours` in `admin/rules.html`. Closed days and the time windows also apply to the customer calendar in `reserve-details.html`. `SodamConfig.setRules()` checks the values and `closedReason()` says why a day is closed. The defaults need the client's approval.
+The owner edits all of them in `admin/rules.html`. The texts that name the notice carry a `data-notice` sentence, such as `data-notice="Orders require {notice} notice"`: `main.ts` fills `{notice}` (48h), `{hours}` (48 hours) and `{custom}` (5 days) from the rules. The English text written in the element is the one for 48 hours. Each `data-notice` sentence needs its French and Arabic translation; `npm run check:i18n` finds them. Closed days and the time windows also apply to the customer calendar in `reserve-details.html`. `SodamConfig.setRules()` checks the values and `closedReason()` says why a day is closed. The defaults need the client's approval.
 
-An order goes through `new` → `confirmed` → `deposit-paid` → `ready` → `completed`, or `cancelled`. The admin moves it one step at a time, and `thank-you.html?ref=…` shows the customer where it is.
+An order goes through `new` → `confirmed` → `deposit-paid` → `ready` → `completed`, or `cancelled`. The admin moves it one step at a time, and `thank-you.html?ref=…` shows the customer where it is. That page also downloads a calendar file (`.ics`) for the order day and time window, written in UTC because Algiers stays on UTC+1 all year, and copies the reference.
 
 The reservation in progress is also saved when the visitor leaves the details or contact step, so "Back" loses nothing. `firstIncompletePage()` checks it again before the review.
 
@@ -250,7 +251,6 @@ The public pages come first: everything left to do is in [CHECKLIST.md](CHECKLIS
 - [ ] Notify the owner of each reservation and contact message.
 - [ ] Remove the demo reservations from `admin/reservations.html` and `ts/pages/admin-reservations.ts`.
 - [ ] Update the privacy page: reservations will no longer stay in the visitor's browser.
-- [ ] Optionally self-host the Google Fonts in `assets/fonts/`.
 - [ ] Shared templates for the header and footer, which are now copied into every page.
 
 ## Credits

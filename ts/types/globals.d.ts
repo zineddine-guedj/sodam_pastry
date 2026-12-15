@@ -88,7 +88,8 @@ interface SodamConfigApi {
   /** Why the kitchen takes no orders that day (YYYY-MM-DD): the owner's note, "Day off", or null when open. */
   closedReason(date: string, rules?: ReservationRules): string | null;
   /** Notice needed for a category, as hours and as text ("48 hours", "5 days"). */
-  noticeFor(category?: CreationCategory): { hours: number; label: string };
+  /** label: "48 hours" or "5 days"; short: "48h" or "5 days", for the small notes. */
+  noticeFor(category?: CreationCategory): { hours: number; label: string; short: string };
 }
 
 interface SodamAuthApi {

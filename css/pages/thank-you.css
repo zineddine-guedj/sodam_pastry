@@ -85,6 +85,28 @@
   white-space: nowrap;
 }
 
+/* Add to my calendar, copy reference */
+.thanks__keep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.thanks__keep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.thanks__keep-status {
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
 /* Request received note */
 .thanks__notice {
   width: 100%;

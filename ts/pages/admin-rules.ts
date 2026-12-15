@@ -41,7 +41,7 @@
     const number = (name: string) => Number(numbers.find(input => input.name === name)!.value);
     const checked = (name: string) => [...form!.querySelectorAll<HTMLInputElement>(`[name="${name}"]:checked`)].map(input => input.value);
     return {
-      dailyLimit: number('dailyLimit'), customCakeNoticeDays: number('customCakeNoticeDays'), depositPercent: number('depositPercent'),
+      dailyLimit: number('dailyLimit'), noticeHours: number('noticeHours'), customCakeNoticeDays: number('customCakeNoticeDays'), depositPercent: number('depositPercent'),
       timeSlots: window.SodamConstants.timeSlots.filter(slot => checked('timeSlots').includes(slot)),
       closedWeekdays: checked('closedWeekdays').map(Number).sort(),
       closedDates: [...closedDates].sort((a, b) => a.from.localeCompare(b.from))
@@ -155,14 +155,16 @@
       return 'none in the next four months';
     };
     const upcoming = rules.closedDates.filter(item => item.to >= today);
+    const customHours = Math.max(rules.noticeHours, rules.customCakeNoticeDays * 24);
+    const duration = (hours: number) => (hours > 48 && hours % 24 === 0 ? `${hours / 24} days` : `${hours} hours`);
     const lines = [
       `Up to ${rules.dailyLimit} ${rules.dailyLimit === 1 ? 'order' : 'orders'} a day.`,
-      `Book at least 48 hours ahead, and ${rules.customCakeNoticeDays} days for a custom cake.`,
+      `Book at least ${duration(rules.noticeHours)} ahead, and ${duration(customHours)} for a custom cake.`,
       rules.depositPercent ? `A ${rules.depositPercent}% deposit once you confirm the price.` : 'No deposit.',
       `Time windows: ${list(rules.timeSlots.map(slot => format.timeRange(slot)))}.`,
       rules.closedWeekdays.length ? `No orders on ${list(rules.closedWeekdays.map(day => plural(dayNames[day]!)))}.` : 'Open every day of the week.',
       upcoming.length ? `Closed ${list(upcoming.slice(0, 3).map(item => period(item) + (item.note ? ` (${item.note})` : '')))}${upcoming.length > 3 ? ', and more' : ''}.` : 'No closed dates planned.',
-      `Earliest date for a new order: ${earliest(48)}. For a custom cake: ${earliest(rules.customCakeNoticeDays * 24)}.`
+      `Earliest date for a new order: ${earliest(rules.noticeHours)}. For a custom cake: ${earliest(customHours)}.`
     ];
     document.getElementById('preview-lines')!.replaceChildren(...lines.map(text => {
       const li = document.createElement('li');
