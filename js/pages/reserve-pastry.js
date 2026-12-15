@@ -114,15 +114,14 @@
         document.getElementById('qty-plus').disabled = number >= 20;
     }
     radios.forEach(radio => radio.addEventListener('change', updateSelection));
-    // On phones the size and quantity are below the list: a tap on a pastry goes down to them.
+    // The size and quantity are below the list: a click or tap on a pastry goes down to them.
     // Not with the arrow keys, which move through the list one pastry at a time.
     const selection = document.querySelector('.selection');
-    const phone = window.matchMedia('(max-width: 767.98px)');
     let tapped = false;
     options.addEventListener('pointerdown', () => { tapped = true; });
     options.addEventListener('keydown', () => { tapped = false; });
     options.addEventListener('change', () => {
-        if (!tapped || !phone.matches)
+        if (!tapped)
             return;
         tapped = false;
         const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
