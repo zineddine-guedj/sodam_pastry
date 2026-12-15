@@ -13,8 +13,9 @@ export const test = base.extend({
   }
 });
 
-/** Puts data in the browser before the first page opens. */
+/** Puts data in the browser before the first page opens. The sample creations stay out unless asked for. */
 export async function save(page: Page, values: Record<string, unknown>) {
+  values = { 'samples-added': true, ...values };
   await page.goto('/about.html');
   await page.evaluate(items => {
     for (const [key, value] of Object.entries(items)) {

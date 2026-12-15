@@ -257,7 +257,8 @@
       if (monthKey !== todayYmd.slice(0, 7)) next.set('month', monthKey);
     }
     const query = next.toString();
-    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+    const address = `${location.pathname}${query ? `?${query}` : ''}${location.hash}`; // the hash: a link to a panel still lands on it
+    if (address !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, '', address);
   }
   document.querySelectorAll<HTMLElement>('[data-view]').forEach(button => button.addEventListener('click', () => {
     view = button.dataset.view as typeof view;

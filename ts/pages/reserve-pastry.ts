@@ -21,20 +21,21 @@
     input.type = 'radio';
     input.name = 'pastry';
     input.value = item.id;
-    input.dataset.name = item.title;
+    input.dataset.name = item.title; // kept as written: the owner reads it
+    const shown = window.CreationsStore.text(item, 'title');
     input.dataset.creationId = item.id;
     input.dataset.category = item.category;
-    input.setAttribute('aria-label', item.title);
+    input.setAttribute('aria-label', shown);
     const card = document.createElement('span');
     card.className = 'pastry-option__card';
     const image = document.createElement('img');
     image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg';
-    image.alt = item.title;
+    image.alt = shown;
     image.width = 640;
     image.height = 360;
     const name = document.createElement('span');
     name.className = 'pastry-option__title';
-    name.textContent = item.title;
+    name.textContent = shown;
     const cta = document.createElement('span');
     cta.className = 'pastry-option__cta';
     cta.textContent = t('Choose this');

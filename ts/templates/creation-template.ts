@@ -1,6 +1,7 @@
 (function () {
   const { t } = window.SodamI18n;
   const labels = window.SodamConstants.categories;
+  const { text } = window.CreationsStore;
   function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: unknown) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -12,11 +13,11 @@
     const article = el('article', 'gallery-card');
     const detailHref = `creation-detail.html?id=${encodeURIComponent(item.id)}`;
     const media = el('a', 'gallery-card__media'); media.href = detailHref;
-    const img = el('img'); img.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg'; img.alt = item.title || 'Pastry'; img.width = 640; img.height = 480; img.loading = 'lazy';
+    const img = el('img'); img.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg'; img.alt = text(item, 'title') || 'Pastry'; img.width = 640; img.height = 480; img.loading = 'lazy';
     media.append(img);
     const category = el('p', 'gallery-card__category', t(labels[item.category] || item.category || 'Creation'));
-    const heading = el('h2', 'gallery-card__title'); const title = el('a', '', item.title); title.href = detailHref; heading.append(title);
-    const description = el('p', 'gallery-card__text', item.description || '');
+    const heading = el('h2', 'gallery-card__title'); const title = el('a', '', text(item, 'title')); title.href = detailHref; heading.append(title);
+    const description = el('p', 'gallery-card__text', text(item, 'description'));
     article.append(media, category, heading, description);
     if (item.date) { const time = el('time', 'gallery-card__date', window.SodamFormat.date(item.date)); time.dateTime = item.date; article.append(time); }
     const reserve = el('a', 'gallery-card__link', t('Reserve this')); reserve.href = `reserve-pastry.html?creation=${encodeURIComponent(item.id)}`; article.append(reserve);
@@ -26,7 +27,7 @@
     const li = el('li', 'polaroid polaroid--small');
     const link = el('a'); link.href = `creation-detail.html?id=${encodeURIComponent(item.id)}`;
     const image = el('img'); image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg'; image.alt = ''; image.loading = 'lazy'; // the caption names it
-    const caption = el('span', 'polaroid__caption', item.title || t('Creation'));
+    const caption = el('span', 'polaroid__caption', text(item, 'title') || t('Creation'));
     link.append(image, caption); li.append(link); return li;
   }
   function signatureCard(item: Creation) {
@@ -34,10 +35,10 @@
     const article = el('article', 'pastry-card');
     const image = el('img', 'pastry-card__img');
     image.src = item.photos?.[0] || 'assets/icons/sodam_logo.svg';
-    image.alt = item.title || 'Pastry';
+    image.alt = text(item, 'title') || 'Pastry';
     image.loading = 'lazy';
-    const heading = el('h3', 'pastry-card__title', item.title || t('Creation'));
-    const description = el('p', 'pastry-card__text', item.description || t('Handmade with care.'));
+    const heading = el('h3', 'pastry-card__title', text(item, 'title') || t('Creation'));
+    const description = el('p', 'pastry-card__text', text(item, 'description') || t('Handmade with care.'));
     const reserve = el('a', 'pastry-card__link', t('Reserve this'));
     reserve.href = `reserve-pastry.html?creation=${encodeURIComponent(item.id)}`;
     article.append(image, heading, description, reserve);

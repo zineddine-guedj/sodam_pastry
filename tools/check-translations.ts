@@ -57,6 +57,7 @@ for (const name of scripts) {
 
 /* ---------- Texts kept in data ---------- */
 const list = (code: string, pattern: RegExp) => [...(pattern.exec(code)?.[1] ?? '').matchAll(literal)].map(match => match[1] ?? '');
+list(read('ts/services/creations-service.ts'), /const samples[^=]*= \[([\s\S]*?)\];/).filter(text => text.includes(' ')).forEach(text => add(text, 'creations-service.ts'));
 list(read('ts/utils/constant.ts'), /\scategories: Object\.freeze\(\{([\s\S]*?)\}\)/).filter(text => /^[A-ZÉ]/.test(text)).forEach(text => add(text, 'constant.ts'));
 list(read('ts/services/config-service.ts'), /hours: \[([^\]]*)\]/).forEach(text => add(text, 'config-service.ts'));
 list(read('ts/templates/order-tracker.ts'), /steps[^=]*= \[([\s\S]*?)\n  \];/).filter(text => /^[A-Z]/.test(text)).forEach(text => add(text, 'order-tracker.ts'));

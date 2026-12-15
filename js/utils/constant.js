@@ -7,7 +7,7 @@
             creations: 'sodam:creations', reservations: 'sodam:reservations',
             messages: 'sodam:messages', reservationDraft: 'sodam:reservation-draft',
             adminSession: 'sodam:admin-session', lastReservation: 'sodam:last-reservation', config: 'sodam:config',
-            demoAdded: 'sodam:demo-added', lastBackup: 'sodam:last-backup'
+            demoAdded: 'sodam:demo-added', samplesAdded: 'sodam:samples-added', lastBackup: 'sodam:last-backup'
         }),
         categories: Object.freeze({
             pavlova: 'Pavlova', 'dome-cakes': 'Dome cakes', 'custom-cakes': 'Custom cakes',

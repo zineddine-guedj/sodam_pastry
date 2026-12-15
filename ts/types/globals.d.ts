@@ -4,7 +4,7 @@ interface SodamConstantsApi {
   readonly storagePrefix: string;
   readonly events: { readonly dataChanged: 'sodam:data-changed' };
   readonly keys: Readonly<Record<
-    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config' | 'demoAdded' | 'lastBackup',
+    'creations' | 'reservations' | 'messages' | 'reservationDraft' | 'adminSession' | 'lastReservation' | 'config' | 'demoAdded' | 'samplesAdded' | 'lastBackup',
     string
   >>;
   /** In display order. The gallery filters and the owner's form are built from this list. */
@@ -104,6 +104,8 @@ interface SodamAuthApi {
 }
 
 interface CreationsStoreApi {
+  /** The title or description to show: a sample's translated, the owner's as written. */
+  text(item: Creation, field: 'title' | 'description'): string;
   readonly maxSignatures: number;
   /** For the home page: the ones the owner chose, or the newest while none is chosen. */
   signatures(): Creation[];

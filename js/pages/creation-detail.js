@@ -24,11 +24,12 @@
         return;
     }
     const labels = window.SodamConstants.categories;
+    const name = window.CreationsStore.text(item, 'title');
     const title = document.getElementById('creation-title');
-    title.textContent = item.title;
-    document.title = `${item.title} · Sodam Pastry`;
+    title.textContent = name;
+    document.title = `${name} · Sodam Pastry`;
     document.getElementById('creation-category').textContent = `${t(labels[item.category] || item.category)} · ${t('Made to order')}`;
-    document.getElementById('creation-tagline').textContent = item.description;
+    document.getElementById('creation-tagline').textContent = window.CreationsStore.text(item, 'description');
     const date = document.getElementById('creation-date');
     if (item.date) {
         date.dateTime = item.date;
@@ -38,7 +39,7 @@
     const reserveLink = document.getElementById('reserve-link');
     reserveLink.href = `reserve-pastry.html?creation=${encodeURIComponent(item.id)}`;
     const preselect = document.getElementById('preselect-text');
-    preselect.textContent = `${item.title}. ${t('You can change your selection at step 1. Please reserve at least {notice} ahead.', { notice: window.SodamConfig.noticeFor(item.category).label })}`;
+    preselect.textContent = `${name}. ${t('You can change your selection at step 1. Please reserve at least {notice} ahead.', { notice: window.SodamConfig.noticeFor(item.category).label })}`;
     const track = document.getElementById('carousel-track');
     const thumbs = document.querySelector('.carousel__thumbs');
     const dots = document.querySelector('.carousel__dots');
@@ -54,7 +55,7 @@
         slide.setAttribute('aria-label', t('Photo {number} of {total}', { number: index + 1, total: photos.length }));
         const image = document.createElement('img');
         image.src = src;
-        image.alt = `${item.title} · ${t('photo {number}', { number: index + 1 })}`;
+        image.alt = `${name} · ${t('photo {number}', { number: index + 1 })}`;
         image.width = 800;
         image.height = 800;
         slide.append(image);

@@ -268,6 +268,10 @@ The category list lives in `ts/utils/constant.ts`, with its type in `ts/types/mo
 
 "Our signatures" on the home page shows up to three creations chosen by the owner with ☆ in the admin collection. While none is chosen, it shows the three newest.
 
+### Sample creations
+
+Three creations with the client's photos (a fig cream cake, a flower birthday cake and fig mini pavlovas) are added once in each browser, after the creations already there, by `ts/services/creations-service.ts`. Their texts are translated; what the owner writes is shown as written. The owner can change or delete them, and they don't come back, nor on top of a restored copy. With the backend, they become ordinary creations in the database.
+
 ### Business settings
 
 The phone, WhatsApp number, email and hours are in `ts/services/config-service.ts`. Change them there and run `npm run build`. The rules saved in the admin replace the defaults, in that browser only.

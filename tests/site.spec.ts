@@ -135,3 +135,16 @@ test('Android finds the home-screen icons in the manifest', async ({ page }) => 
     }
   }
 });
+
+test('the sample creations are added once, after the ones already there, in the chosen language', async ({ page }) => {
+  await save(page, { language: 'fr', creations: [creation('a', '2026-01-01')], 'samples-added': false });
+  await page.goto('/creations.html');
+  await expect(page.locator('.gallery__item')).toHaveCount(4);
+  const card = page.locator('.gallery-card', { hasText: 'Mini-pavlovas aux figues et aux raisins' });
+  await expect(card).toContainText('zeste de citron vert');
+  await expect.poll(() => card.locator('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBeGreaterThan(0);
+  // Deleted by the owner, they never come back
+  await page.evaluate(() => localStorage.setItem('sodam:creations', '[]'));
+  await page.reload();
+  await expect(page.locator('.gallery__item')).toHaveCount(0);
+});

@@ -111,7 +111,8 @@
       storage.write(keys.reservations, backup.reservations);
       storage.write(keys.creations, backup.creations);
       storage.write(keys.messages, backup.messages);
-      storage.write(keys.demoAdded, true); // the sample requests never come back on top of a copy
+      storage.write(keys.demoAdded, true); // the sample requests and creations never come back on top of a copy
+      storage.write(keys.samplesAdded, true);
       status.textContent = `Copy of ${format.date(backup.exportedAt)} restored: ${describe(backup)}.`;
     } catch (error) {
       saved.forEach(([key, value]) => { try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch { /* already as it was */ } });

@@ -596,5 +596,12 @@
         'You can add up to {max} photos. Remove one to add another.': 'يمكنكم إضافة {max} صور كحد أقصى. احذفوا واحدة لإضافة أخرى.',
         'Change my idea': 'تعديل فكرتي',
         'Skip to content': 'انتقلوا إلى المحتوى',
+        // Sample creations (ts/services/creations-service.ts)
+        'Fig and blackberry cream cake': 'كعكة الكريمة بالتين والتوت الأسود',
+        'Soft sponge in a ring of whipped cream, heaped with fresh figs, blackberries, grapes, peaches and plums, mint and rose petals.': 'كعكة إسفنجية طرية داخل تاج من الكريمة المخفوقة، مغطاة بالتين الطازج والتوت الأسود والعنب والخوخ والبرقوق، مع النعناع وبتلات الورد.',
+        'Flower birthday cake': 'كعكة عيد ميلاد بالزهور',
+        'A blush dome cake for an 18th birthday, piped in pinks with cherries and dried raspberries, and dressed with fresh roses and chrysanthemums.': 'كعكة قبة وردية فاتحة لعيد ميلاد الثامنة عشرة، مزيّنة بكريمة وردية وبالكرز والتوت المجفف، ومحاطة بالورود والأقحوان الطازج.',
+        'Fig and grape mini pavlovas': 'بافلوفا صغيرة بالتين والعنب',
+        'Crisp meringue clouds with whipped cream, fresh figs, red grapes, thin apple slices and a little lime zest.': 'غيوم من المرنغ المقرمش مع الكريمة المخفوقة والتين الطازج والعنب الأحمر وشرائح التفاح الرقيقة وقليل من قشر الليمون الأخضر.',
     });
 })();
