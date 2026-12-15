@@ -139,7 +139,7 @@ The pages use 1200 px WebP files of about 30 KB. Make one from a new photo with 
 cwebp -q 80 -resize 1200 0 photo.jpg -o assets/images/photo.webp
 ```
 
-`logo.webp` in `assets/icons/` is made from `sodam_logo.svg`. The tab icon lives in `assets/icons/favicon/`: `favicon.svg` for browsers that take SVG, and `favicon-32.png` and `favicon-16.png` for the others. `apple-touch-icon.png` (180 px, the phone home screen) is the same blossom on a full square, because phones round the corners themselves. After changing an icon, raise `?v=2` in the links of every page so browsers load the new one.
+`logo.webp` in `assets/icons/` is made from `sodam_logo.svg`. The tab icon lives in `assets/icons/favicon/`: `favicon.svg` for browsers that take SVG, and `favicon-32.png` and `favicon-16.png` for the others. `apple-touch-icon.png` (180 px, the iPhone home screen) is the same blossom on a full square, because phones round the corners themselves. Android reads `site.webmanifest`: `icon-192.png` and `icon-512.png` are the same drawing, and `icon-maskable-512.png` keeps it inside the middle 80%, the part Android never crops into a circle or squircle. After changing an icon, raise `?v=2` in `partials/head.html` and run `npm run build`, so browsers load the new one.
 
 ## Design system
 

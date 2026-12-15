@@ -1,5 +1,6 @@
 # Apache (MAMP and most hosts): the page shown for a wrong address
 ErrorDocument 404 /404.html
 
-# Older Apache versions do not know the font files
+# Older Apache versions do not know the font and manifest files
 AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest

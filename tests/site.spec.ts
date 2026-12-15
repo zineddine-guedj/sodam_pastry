@@ -118,3 +118,20 @@ test('the notice is written with the right Arabic and French plural', async ({ p
   await page.goto('/questions.html?lang=fr');
   await expect(footer).toHaveText('Commandes 7 jours à l’avance');
 });
+
+test('Android finds the home-screen icons in the manifest', async ({ page }) => {
+  for (const address of ['/index.html', '/admin/login.html', '/a-page-that-does-not-exist']) {
+    await page.goto(address);
+    const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+    const manifestUrl = new URL(href!, page.url()).href;
+    const response = await page.request.get(manifestUrl);
+    expect(response.ok(), manifestUrl).toBe(true);
+    const manifest = await response.json();
+    expect(manifest.icons.map((icon: { sizes: string; purpose: string }) => `${icon.sizes} ${icon.purpose}`))
+      .toEqual(['192x192 any', '512x512 any', '512x512 maskable']);
+    for (const icon of manifest.icons) {
+      const image = await page.request.get(new URL(icon.src, manifestUrl).href);
+      expect(image.headers()['content-type']).toBe('image/png');
+    }
+  }
+});

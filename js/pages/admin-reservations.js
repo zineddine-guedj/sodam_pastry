@@ -154,7 +154,8 @@
         document.getElementById('look-area').hidden = pickup;
         set('look-when', `${showDate(record.date)} · ${(record.time || '').replace('-', '–')}`);
         set('look-pastry', `${record.pastryName || 'Pastry'} · ${record.size || ''}`);
-        set('look-servings', `${record.servings || record.size || ''} · ${record.quantity || 1} ${Number(record.quantity) === 1 ? 'item' : 'items'}`);
+        const quantity = Number(record.quantity) || 1;
+        set('look-servings', `${record.servings || record.size || ''} · ${quantity} ${quantity === 1 ? 'item' : 'items'}`);
         const idea = document.getElementById('look-idea');
         idea.hidden = !record.idea;
         idea.textContent = `Idea: ${[record.occasion, record.flavours, record.idea].filter(Boolean).join(' · ')}`;

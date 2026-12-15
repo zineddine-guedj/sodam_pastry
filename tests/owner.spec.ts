@@ -198,12 +198,15 @@ test('the day sheet lists one day for the kitchen', async ({ page }) => {
 });
 
 test('reservations can be searched', async ({ page }) => {
-  await save(page, { reservations: [reservation('SD-1'), reservation('SD-2', { name: 'Karim Ouali' })] });
+  await save(page, { reservations: [reservation('SD-1', { quantity: undefined }), reservation('SD-2', { name: 'Karim Ouali' })] });
   await signedIn(page);
   await page.goto('/admin/reservations.html');
   await page.locator('#reservation-search').fill('karim');
   await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(1);
   await expect(page.locator('#look-name')).toHaveText('Karim Ouali');
+  // A reservation saved without a quantity is one item
+  await page.locator('#reservation-search').fill('SD-1');
+  await expect(page.locator('#look-servings')).toHaveText('6–8 · 1 item');
 });
 
 test('the owner keeps the price, the deposit and private notes on an order', async ({ page }) => {
