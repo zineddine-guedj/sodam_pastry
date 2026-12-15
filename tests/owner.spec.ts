@@ -171,3 +171,15 @@ test('the owner deletes a finished reservation, then all the cancelled ones', as
   await page.goto('/admin/reservations.html');
   await expect(page.locator('#reservation-list .reservation-card')).toHaveCount(0);
 });
+
+test('a click anywhere on a reservation opens it beside the list', async ({ page }) => {
+  await save(page, { reservations: [reservation('SD-1'), reservation('SD-2', { name: 'Karim Ouali' })] });
+  await signedIn(page);
+  await page.goto('/admin/reservations.html');
+  const card = page.locator('.reservation-card[data-id="SD-2"]');
+  await card.locator('.reservation-card__name').click();
+  await expect(card).toHaveClass(/is-selected/);
+  await expect(card).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('.reservation-card[data-id="SD-1"]')).not.toHaveClass(/is-selected/);
+  await expect(page.locator('#look-name')).toHaveText('Karim Ouali');
+});

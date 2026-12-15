@@ -202,7 +202,14 @@
         document.getElementById('date-filter-text').textContent = day ? `Only ${showDate(day)}` : '';
         const selected = visible.find(record => record.id === selectedId) || visible[0] || null;
         selectedId = selected?.id || null;
-        list.querySelectorAll('.reservation-card').forEach(card => card.classList.toggle('is-selected', card.dataset.id === selectedId));
+        list.querySelectorAll('.reservation-card').forEach(card => {
+            const chosen = card.dataset.id === selectedId;
+            card.classList.toggle('is-selected', chosen);
+            if (chosen)
+                card.setAttribute('aria-current', 'true');
+            else
+                card.removeAttribute('aria-current');
+        });
         renderPanel(selected);
     }
     function paintFilters() {
@@ -240,15 +247,28 @@
         remember();
         document.getElementById('reservation-search').focus();
     });
+    // A click anywhere on a card opens it beside the list; "Review" does the same from the keyboard
+    const sideBySide = window.matchMedia('(min-width: 1200px)');
     list.addEventListener('click', event => {
-        const button = event.target.closest('[data-action="review"]');
-        if (!button)
+        const target = event.target;
+        const card = target.closest('.reservation-card');
+        if (!card || (target.closest('a, button') && !target.closest('[data-action="review"]')))
             return;
-        selectedId = button.closest('[data-id]').dataset.id;
-        list.querySelectorAll('.reservation-card').forEach(card => card.classList.toggle('is-selected', card.dataset.id === selectedId));
+        selectedId = card.dataset.id;
+        list.querySelectorAll('.reservation-card').forEach(item => {
+            const chosen = item.dataset.id === selectedId;
+            item.classList.toggle('is-selected', chosen);
+            if (chosen)
+                item.setAttribute('aria-current', 'true');
+            else
+                item.removeAttribute('aria-current');
+        });
         renderPanel(store.find(selectedId));
         remember();
-        document.getElementById('closer-look').focus();
+        const panel = document.getElementById('closer-look');
+        panel.scrollTop = 0;
+        // Beside the list the panel is already in view; on smaller screens it is below, so go to it
+        panel.focus({ preventScroll: sideBySide.matches });
     });
     // ---------- Deleting: one finished reservation, or every cancelled one ----------
     const dialog = document.getElementById('delete-dialog');

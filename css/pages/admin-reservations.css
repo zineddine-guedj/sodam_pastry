@@ -55,8 +55,10 @@
   border: var(--border-card);
   border-radius: var(--radius-lg);
   transition:
+    background-color var(--duration-fast) var(--ease),
     border-color var(--duration-fast) var(--ease),
-    box-shadow var(--duration-base) var(--ease);
+    box-shadow var(--duration-base) var(--ease),
+    transform var(--duration-base) var(--ease);
 }
 
 /* New requests get the gold line */
@@ -64,14 +66,26 @@
   border-color: var(--color-line);
 }
 
-.reservation-card:hover {
-  box-shadow: var(--shadow-soft);
+.reservation-card {
+  cursor: pointer;
 }
 
-/* The request currently shown in "A closer look" */
-.reservation-card.is-selected {
-  border-color: var(--color-rosewood);
+.reservation-card:hover {
+  border-color: var(--color-dusty-rose);
   box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+/* The request currently shown in "A closer look": it keeps the hover look, in blush */
+.reservation-card.is-selected {
+  background: var(--color-blush);
+  border-color: var(--color-rosewood);
+  box-shadow: var(--shadow-soft), inset 4px 0 0 var(--color-rosewood);
+  transform: translateY(-2px);
+}
+
+[dir="rtl"] .reservation-card.is-selected {
+  box-shadow: var(--shadow-soft), inset -4px 0 0 var(--color-rosewood);
 }
 
 .reservation-card__ref {
